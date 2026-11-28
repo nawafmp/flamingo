@@ -962,7 +962,7 @@
                         <button class="btn-clear-search" onclick="clearSearchField()" title="Clear Search">✕</button>
                         <button class="btn-scan-barcode" onclick="triggerBarcodeScanner()" title="Scan Barcode">
                             <svg viewBox="0 0 24 24">
-                                <path d="M4 4h3V2H4c-1.1.0-2 .9-2 2v3h2V4zm16-2h-3v2h3v3h2V4c0-1.1-.9-2-2-2zm2 16h-2v3h-3v2h4c1.1 0 2-.9 2-2v-3zM4 17H2v4c0 1.1.9 2 2 2h3v-2H4v-3zM6 6h2v12H6zm3 0h1v12H9zm3 0h2v12h-2zm3 0h3v12h-3zm4 0h1v12h-1z"/>
+                                <path d="M4 4h3V2H4c-1.1.0-2 .9-2 2v3h2V4zm16-2h-3v2h3v3h2V4c0-1.1-.9-2-2-2zm2 16h-2v3h-3v2h4c1.1 0 2-.9 2-2v-3zM4 17H2v4c1.1.9 2 2 2 2h3v-2H4v-3zM6 6h2v12H6zm3 0h1v12H9zm3 0h2v12h-2zm3 0h3v12h-3zm4 0h1v12h-1z"/>
                             </svg>
                         </button>
                     </div>
@@ -1018,6 +1018,10 @@
                                     </div>
                                 </div>
                                 <button class="btn" style="background: var(--md-sys-color-surface-variant); color: var(--md-sys-color-primary);" onclick="promptSaveCurrentOrder()">💾 Save</button>
+                                <label class="btn btn-excel" title="Import Order CSV" style="cursor: pointer; margin: 0;">
+                                    📥 Import CSV
+                                    <input type="file" id="orderCsvInput" accept=".csv" style="display:none;" onchange="importOrderCSV(event)">
+                                </label>
                                 <button class="btn btn-excel" onclick="exportToExcel()">📈 Export CSV</button>
                                 <button class="btn" style="background:var(--md-sys-color-surface-variant); color:var(--md-sys-color-primary);" onclick="confirmClearTransactions()">Clear</button>
                             </div>
@@ -1180,6 +1184,7 @@
         footerVatVal: document.getElementById('footerVatVal'),
         footerGrandTotalVal: document.getElementById('footerGrandTotalVal'),
         csvInput: document.getElementById('csvInput'),
+        orderCsvInput: document.getElementById('orderCsvInput'),
         toolkitExcelInput: document.getElementById('toolkitExcelInput'),
         themeSelector: document.getElementById('themeSelector'),
         fontSelector: document.getElementById('fontSelector'),
@@ -1815,8 +1820,7 @@
         let filename = prompt("Enter Order Filename:", "Order_Worksheet");
         if (!filename) return; 
 
-        let csvContent = "\uFEFF"; 
-        csvContent += "Code,Description,Quantity\n"; 
+        let csvContent = "Code,Description,Quantity\n"; 
         let sortedTransactions = [...transactions].sort((a, b) => Number(b.qty) - Number(a.qty));
 
         sortedTransactions.forEach(t => {
@@ -1831,6 +1835,65 @@
         link.click();
         URL.revokeObjectURL(link.href);
         showToast("Order exported successfully!", "success");
+    }
+
+    function importOrderCSV(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const cleanText = e.target.result.replace(/^\uFEFF/, '');
+            const lines = cleanText.split(/\r?\n/);
+            if (lines.length <= 1) {
+                showToast("Order CSV file is empty", "error");
+                if (elements.orderCsvInput) elements.orderCsvInput.value = "";
+                return;
+            }
+
+            let importedCount = 0;
+            let timestampBase = Date.now();
+
+            for (let i = 1; i < lines.length; i++) {
+                const lineClean = lines[i].trim();
+                if (!lineClean) continue;
+
+                const c = parseCSVLine(lineClean);
+                if (c.length >= 3) {
+                    const code = (c[0] || "").trim().toUpperCase();
+                    const descFromCsv = (c[1] || "").replace(/""/g, '"').trim();
+                    const qty = parseInt((c[2] || "0").trim(), 10);
+
+                    if (!code || isNaN(qty) || qty <= 0) continue;
+
+                    const catalogItem = inventory.find(item => item.code === code);
+                    const finalDesc = catalogItem ? catalogItem.desc : descFromCsv;
+                    const finalPrice = catalogItem ? catalogItem.price : "0.00";
+
+                    const existingIndex = transactions.findIndex(t => t.code === code);
+                    if (existingIndex !== -1) {
+                        transactions[existingIndex].qty = (Number(transactions[existingIndex].qty) || 0) + qty;
+                    } else {
+                        transactions.push({
+                            code: code,
+                            desc: finalDesc,
+                            qty: qty,
+                            price: finalPrice,
+                            ref: timestampBase + i + Math.random()
+                        });
+                    }
+                    importedCount++;
+                }
+            }
+
+            if (importedCount > 0) {
+                syncTransactions();
+                showToast(`Imported ${importedCount} order items!`, "success");
+            } else {
+                showToast("No valid order rows found", "error");
+            }
+            if (elements.orderCsvInput) elements.orderCsvInput.value = "";
+        };
+        reader.readAsText(file);
     }
 
     function parseCSVLine(text) {
