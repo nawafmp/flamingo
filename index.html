@@ -356,23 +356,100 @@
             font-weight: 700;
         }
 
-        /* Saved Orders Custom Dropdown with Delete Option per item */
-        .saved-orders-dropdown-wrap { position: relative; display: inline-block; }
-        .saved-orders-trigger {
-            height: 34px;
-            background: var(--md-sys-color-surface);
+        /* Order Action Rows Styling */
+        .order-controls-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 100%;
+        }
+        .order-action-row-1 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            width: 100%;
+        }
+        .order-action-row-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            width: 100%;
+        }
+        .btn-order-primary-row {
+            width: 100%;
+            height: 36px;
+            min-height: 36px;
+            background: var(--md-sys-color-surface-variant);
+            color: var(--md-sys-color-primary);
             border: 1px solid var(--md-sys-color-outline);
-            border-radius: 6px;
+            border-radius: 8px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            padding: 0 8px;
+            white-space: nowrap;
+        }
+        .btn-order-primary-row:hover {
+            filter: brightness(0.96);
+        }
+        .btn-order-primary-row:active {
+            transform: scale(0.98);
+        }
+
+        .btn-order-csv-row {
+            width: 100%;
+            height: 36px;
+            min-height: 36px;
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            border: 1px solid var(--md-sys-color-accent-container);
+            border-radius: 8px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
             padding: 0 10px;
-            font-size: 0.72rem;
+            margin: 0;
+            white-space: nowrap;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+        .btn-order-csv-row:hover {
+            filter: brightness(0.96);
+        }
+        .btn-order-csv-row:active {
+            transform: scale(0.98);
+        }
+
+        /* Saved Orders Custom Dropdown with Delete Option per item */
+        .saved-orders-dropdown-wrap { position: relative; width: 100%; }
+        .saved-orders-trigger {
+            width: 100%;
+            height: 36px;
+            min-height: 36px;
+            background: var(--md-sys-color-surface-variant);
+            border: 1px solid var(--md-sys-color-outline);
+            border-radius: 8px;
+            padding: 0 8px;
+            font-size: 0.74rem;
             font-weight: 600;
             color: var(--md-sys-color-primary);
             display: inline-flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 6px;
+            justify-content: center;
+            gap: 5px;
             cursor: pointer;
             white-space: nowrap;
+        }
+        .saved-orders-trigger:hover {
+            filter: brightness(0.96);
         }
         .saved-orders-trigger::after {
             content: '';
@@ -380,13 +457,14 @@
             border-left: 3px solid transparent;
             border-right: 3px solid transparent;
             border-top: 4px solid var(--md-sys-color-primary);
+            flex-shrink: 0;
         }
         .saved-orders-panel {
             display: none;
             position: absolute;
-            top: 38px;
+            top: 40px;
             left: 0;
-            min-width: 200px;
+            min-width: 210px;
             max-height: 220px;
             overflow-y: auto;
             background: var(--md-sys-color-surface);
@@ -490,11 +568,19 @@
         }
         .btn-scan-barcode svg { width: 18px; height: 18px; fill: var(--md-sys-color-primary); }
 
+        /* Tab Header Row with Grand Total on Right */
+        .tab-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--md-sys-color-surface-variant);
+            margin-bottom: 10px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
         .tab-container {
             display: flex;
             gap: 4px;
-            border-bottom: 1px solid var(--md-sys-color-surface-variant);
-            margin-bottom: 10px;
             overflow-x: auto;
         }
         .tab-btn {
@@ -511,6 +597,7 @@
             align-items: center;
             justify-content: center;
             gap: 4px;
+            white-space: nowrap;
         }
         .tab-btn.active { color: var(--md-sys-color-accent); font-weight: 700; }
         .tab-btn.active::after {
@@ -529,6 +616,30 @@
             padding: 1px 5px;
             border-radius: 10px;
             font-weight: 700;
+        }
+
+        .header-grand-total-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--md-sys-color-primary-container);
+            border: 1px solid var(--md-sys-color-accent-container);
+            padding: 4px 10px;
+            border-radius: 8px;
+            margin-bottom: 3px;
+        }
+        .header-grand-total-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--md-sys-color-on-primary-container);
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+        .header-grand-total-val {
+            font-weight: 700;
+            color: var(--md-sys-color-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84rem;
         }
 
         .form-grid { display: flex; flex-direction: column; gap: 10px; width: 100%; }
@@ -602,9 +713,9 @@
         .order-tab-header {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
             margin-bottom: 10px;
-            padding-bottom: 8px;
+            padding-bottom: 10px;
             border-bottom: 1px dashed var(--md-sys-color-surface-variant);
         }
         .order-tab-title { font-size: 0.8rem; font-weight: 700; color: var(--md-sys-color-primary); }
@@ -709,16 +820,38 @@
             font-size: 0.78rem;
         }
 
-        tfoot {
-            position: sticky;
-            bottom: 0;
-            background: var(--md-sys-color-bg);
-            z-index: 10;
+        /* Stacked Order List Cells */
+        .order-code-desc-cell {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
         }
-        tfoot td { border-top: 1px solid var(--md-sys-color-surface-variant); padding: 6px 10px; }
-        .footer-metric-label { font-size: 0.65rem; text-transform: uppercase; color: var(--md-sys-color-text-secondary); font-weight: 700; }
-        .footer-metric-val { font-weight: 700; color: var(--md-sys-color-primary); font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
-        .grand-total-row td { background: var(--md-sys-color-primary-container); }
+        .order-item-code {
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            color: var(--md-sys-color-primary);
+        }
+        .order-item-desc {
+            font-size: 0.73rem;
+            color: var(--md-sys-color-text-secondary);
+            line-height: 1.3;
+            white-space: normal;
+            word-break: break-word;
+        }
+
+        .order-qty-total-cell {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .order-item-total {
+            font-weight: 700;
+            color: var(--price-highlight-text);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+        }
 
         .btn { 
             cursor: pointer; 
@@ -746,7 +879,6 @@
         .action-cell { display: flex; gap: 4px; align-items: center; }
         .desc-flex-cell { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
         
-        .order-summary-wrapper { display: flex; align-items: center; gap: 6px; width: 100%; justify-content: space-between; flex-wrap: wrap; }
         .text-right { text-align: right; }
         .text-center { text-align: center; }
 
@@ -831,33 +963,38 @@
         .custom-dialog p { margin: 0 0 12px 0; font-size: 0.78rem; color: var(--md-sys-color-text-secondary); line-height: 1.35; }
         .custom-dialog-actions { display: flex; gap: 8px; justify-content: flex-end; }
 
+        /* Bigger Round Delete Button on Far Right */
         .btn-order-delete {
-            background: transparent;
-            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--md-sys-color-error-container);
+            border: 1px solid rgba(225, 29, 72, 0.2);
             cursor: pointer;
             color: var(--md-sys-color-error);
-            font-size: 0.85rem;
-            padding: 2px 4px;
-            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 0;
             line-height: 1;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            opacity: 0.7;
-            transition: opacity 0.15s, background-color 0.15s;
+            transition: transform 0.15s, background-color 0.15s, color 0.15s;
         }
         .btn-order-delete:hover {
-            opacity: 1;
-            background-color: var(--md-sys-color-error-container);
+            background-color: var(--md-sys-color-error);
+            color: #ffffff;
+            transform: scale(1.06);
+        }
+        .btn-order-delete:active {
+            transform: scale(0.95);
         }
 
         @media (min-width: 768px) {
             body { padding: 14px; }
             .form-grid { flex-direction: row; flex-wrap: wrap; }
             .form-unit { flex: 1 1 calc(25% - 10px); }
-            .order-tab-header { flex-direction: row; justify-content: space-between; align-items: center; }
-            .order-summary-wrapper { width: auto; }
         }
     </style>
 </head>
@@ -943,8 +1080,6 @@
                     </div>
                 </div>
             </div>
-
-            <button class="btn btn-header-shortcut" onclick="scrollToOrders()">Orders</button>
         </div>
     </div>
 
@@ -995,20 +1130,26 @@
     <div class="workspace-row">
         <div id="targetWorkspaceCard" class="top-full">
             <div class="card" style="padding-bottom: 10px;">
-                <div class="tab-container">
-                    <button class="tab-btn active" id="tabOrderBtn" onclick="switchWorkspaceTab('order')">
-                        📋 Order <span class="tab-badge" id="orderCountBadge">0</span>
-                    </button>
-                    <button class="tab-btn" id="tabEntryBtn" onclick="switchWorkspaceTab('entry')">➕ Product</button>
-                    <button class="tab-btn" id="tabToolkitBtn" onclick="switchWorkspaceTab('toolkit')">🖨️ Barcode</button>
+                <div class="tab-header-bar">
+                    <div class="tab-container">
+                        <button class="tab-btn active" id="tabOrderBtn" onclick="switchWorkspaceTab('order')">
+                            📋 Order <span class="tab-badge" id="orderCountBadge">0</span>
+                        </button>
+                        <button class="tab-btn" id="tabEntryBtn" onclick="switchWorkspaceTab('entry')">➕ Product</button>
+                        <button class="tab-btn" id="tabToolkitBtn" onclick="switchWorkspaceTab('toolkit')">🖨️ Barcode</button>
+                    </div>
+                    <div class="header-grand-total-badge" title="Grand Total (incl. 5% VAT)">
+                        <span class="header-grand-total-label">Grand Total:</span>
+                        <span class="header-grand-total-val" id="footerGrandTotalVal">0.00</span>
+                    </div>
                 </div>
                 
                 <div id="orderTabPanel" class="tab-panel active">
                     <div class="order-tab-header">
                         <div class="order-tab-title">Procurement Order Items</div>
-                        <div class="order-summary-wrapper">
-                            <!-- Custom Saved Orders Dropdown Panel with inline delete buttons -->
-                            <div style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap;">
+                        <div class="order-controls-grid">
+                            <!-- Row 1: Saved Orders, Save, Clear (Same Width & Styling) -->
+                            <div class="order-action-row-1">
                                 <div class="saved-orders-dropdown-wrap">
                                     <div class="saved-orders-trigger" onclick="toggleSavedOrdersPanel(event)">
                                         <span id="savedOrdersTriggerLabel">📂 Saved Orders</span>
@@ -1017,13 +1158,16 @@
                                         <div id="savedOrdersListContainer"></div>
                                     </div>
                                 </div>
-                                <button class="btn" style="background: var(--md-sys-color-surface-variant); color: var(--md-sys-color-primary);" onclick="promptSaveCurrentOrder()">💾 Save</button>
-                                <label class="btn btn-excel" title="Import Order CSV" style="cursor: pointer; margin: 0;">
+                                <button class="btn-order-primary-row" onclick="promptSaveCurrentOrder()">💾 Save</button>
+                                <button class="btn-order-primary-row" onclick="confirmClearTransactions()">🗑️ Clear</button>
+                            </div>
+                            <!-- Row 2: Import CSV, Export CSV (Same Width & Different Styling) -->
+                            <div class="order-action-row-2">
+                                <label class="btn-order-csv-row" title="Import Order CSV">
                                     📥 Import CSV
                                     <input type="file" id="orderCsvInput" accept=".csv" style="display:none;" onchange="importOrderCSV(event)">
                                 </label>
-                                <button class="btn btn-excel" onclick="exportToExcel()">📈 Export CSV</button>
-                                <button class="btn" style="background:var(--md-sys-color-surface-variant); color:var(--md-sys-color-primary);" onclick="confirmClearTransactions()">Clear</button>
+                                <button class="btn-order-csv-row" onclick="exportToExcel()">📈 Export CSV</button>
                             </div>
                         </div>
                     </div>
@@ -1031,40 +1175,13 @@
                         <table id="transactionTable">
                             <thead>
                                 <tr>
-                                    <th style="width: 5%; text-align: center;">#</th>
-                                    <th style="width: 25%;">Code</th>
-                                    <th style="width: 40%;">Description</th>
-                                    <th style="width: 15%;" class="text-center">Qty</th>
-                                    <th style="width: 15%;" class="text-right">Total</th>
+                                    <th style="width: 8%; text-align: center;">#</th>
+                                    <th style="width: 54%;">Code / Description</th>
+                                    <th style="width: 26%;" class="text-center">Qty / Total</th>
+                                    <th style="width: 12%;" class="text-right"></th>
                                 </tr>
                             </thead>
                             <tbody></tbody>
-                            <tfoot>
-                                <tr>
-                                    <td colspan="5" class="text-center">
-                                        <div style="display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
-                                            <span class="footer-metric-label">Subtotal:</span>
-                                            <span class="footer-metric-val" id="footerTotalVal">0.00</span>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td colspan="5" class="text-center">
-                                        <div style="display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
-                                            <span class="footer-metric-label">VAT (5%):</span>
-                                            <span class="footer-metric-val" id="footerVatVal">0.00</span>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr class="grand-total-row">
-                                    <td colspan="5" class="text-center">
-                                        <div style="display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
-                                            <span class="footer-metric-label" style="color:var(--md-sys-color-primary); font-weight:700;">Grand Total:</span>
-                                            <span class="footer-metric-val" id="footerGrandTotalVal">0.00</span>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tfoot>
                         </table>
                     </div>
                 </div>
@@ -1180,8 +1297,6 @@
         lotSizeSelector: document.getElementById('lotSizeSelector'),
         inventoryTbody: document.querySelector("#inventoryTable tbody"),
         transactionTbody: document.querySelector("#transactionTable tbody"),
-        footerTotalVal: document.getElementById('footerTotalVal'),
-        footerVatVal: document.getElementById('footerVatVal'),
         footerGrandTotalVal: document.getElementById('footerGrandTotalVal'),
         csvInput: document.getElementById('csvInput'),
         orderCsvInput: document.getElementById('orderCsvInput'),
@@ -1678,23 +1793,25 @@
             
             return `
                 <tr>
-                    <td class="text-center" style="color: var(--md-sys-color-text-secondary); font-weight: 700; font-size: 0.7rem;">${index + 1}</td>
-                    <td style="font-weight:700; font-family:'JetBrains Mono', monospace; font-size:0.75rem;">${t.code}</td>
-                    <td class="wrap-cell">
-                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
-                            <span>${t.desc}</span>
-                            <button class="btn-order-delete" title="Remove Item" onclick="remTrans(${t.ref})">✕</button>
+                    <td class="text-center" style="color: var(--md-sys-color-text-secondary); font-weight: 700; font-size: 0.72rem; vertical-align: middle;">${index + 1}</td>
+                    <td class="wrap-cell" style="vertical-align: middle;">
+                        <div class="order-code-desc-cell">
+                            <span class="order-item-code">${t.code}</span>
+                            <span class="order-item-desc">${t.desc}</span>
                         </div>
                     </td>
-                    <td class="text-center">
-                        <div class="stepper-container">
-                            <button class="stepper-btn" onclick="changeQtyStep(${t.ref}, -1)">−</button>
-                            <input type="number" id="qty-input-${t.ref}" class="stepper-input" value="${t.qty}" min="1" onchange="updateQty(${t.ref}, this.value)">
-                            <button class="stepper-btn" onclick="changeQtyStep(${t.ref}, 1)">+</button>
+                    <td class="text-center" style="vertical-align: middle;">
+                        <div class="order-qty-total-cell">
+                            <div class="stepper-container">
+                                <button class="stepper-btn" onclick="changeQtyStep(${t.ref}, -1)">−</button>
+                                <input type="number" id="qty-input-${t.ref}" class="stepper-input" value="${t.qty}" min="1" onchange="updateQty(${t.ref}, this.value)">
+                                <button class="stepper-btn" onclick="changeQtyStep(${t.ref}, 1)">+</button>
+                            </div>
+                            <span class="order-item-total" id="row-total-${t.ref}">${lineTotal.toFixed(2)}</span>
                         </div>
                     </td>
-                    <td class="text-right" style="font-weight:700; color:var(--md-sys-color-primary); font-family:'JetBrains Mono', monospace;">
-                        <span id="row-total-${t.ref}">${lineTotal.toFixed(2)}</span>
+                    <td class="text-right" style="vertical-align: middle;">
+                        <button class="btn-order-delete" title="Remove Item" onclick="remTrans(${t.ref})">✕</button>
                     </td>
                 </tr>`;
         }).join('');
@@ -1713,8 +1830,6 @@
         const vatTotal = subtotal * 0.05;
         const netGrandTotal = subtotal + vatTotal;
 
-        if (elements.footerTotalVal) elements.footerTotalVal.innerText = subtotal.toFixed(2);
-        if (elements.footerVatVal) elements.footerVatVal.innerText = vatTotal.toFixed(2);
         if (elements.footerGrandTotalVal) elements.footerGrandTotalVal.innerText = netGrandTotal.toFixed(2);
     }
 
