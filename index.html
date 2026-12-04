@@ -14,8 +14,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
         :root {
@@ -404,15 +402,9 @@
             gap: 6px;
             width: 100%;
         }
-        .order-action-row-2 {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 6px;
-            width: 100%;
-        }
         .order-action-row-3 {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 6px;
             width: 100%;
         }
@@ -438,34 +430,6 @@
             filter: brightness(0.96);
         }
         .btn-order-primary-row:active {
-            transform: scale(0.98);
-        }
-
-        .btn-order-csv-row {
-            width: 100%;
-            height: 36px;
-            min-height: 36px;
-            background: var(--md-sys-color-primary-container);
-            color: var(--md-sys-color-on-primary-container);
-            border: 1px solid var(--md-sys-color-accent-container);
-            border-radius: 8px;
-            font-size: 0.74rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            cursor: pointer;
-            padding: 0 10px;
-            margin: 0;
-            white-space: nowrap;
-            text-transform: none;
-            letter-spacing: normal;
-        }
-        .btn-order-csv-row:hover {
-            filter: brightness(0.96);
-        }
-        .btn-order-csv-row:active {
             transform: scale(0.98);
         }
 
@@ -634,7 +598,7 @@
         }
         .btn-scan-barcode svg { width: 18px; height: 18px; fill: var(--md-sys-color-primary); }
 
-        /* Tab Header Row with Grand Total on Right */
+        /* Tab Header Row with Import Excel + Grand Total on Right (Equal Width) */
         .tab-header-bar {
             display: flex;
             align-items: center;
@@ -684,15 +648,56 @@
             font-weight: 700;
         }
 
-        .header-grand-total-badge {
+        .header-right-tools {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            align-items: stretch;
+            margin-bottom: 4px;
+        }
+
+        .btn-header-import-excel {
+            width: 100%;
+            min-width: 124px;
+            height: 32px;
+            background: var(--md-sys-color-accent);
+            color: #ffffff;
+            border: 1px solid var(--md-sys-color-accent);
+            padding: 0 10px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            margin: 0;
+            text-transform: none;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+        }
+        .btn-header-import-excel:hover {
+            filter: brightness(0.95);
+        }
+        .btn-header-import-excel:active {
+            transform: scale(0.98);
+        }
+
+        .header-grand-total-badge {
+            width: 100%;
+            min-width: 124px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
             background: var(--md-sys-color-primary-container);
             border: 1px solid var(--md-sys-color-accent-container);
-            padding: 4px 10px;
+            padding: 0 10px;
             border-radius: 8px;
-            margin-bottom: 3px;
+            margin: 0;
+            white-space: nowrap;
         }
         .header-grand-total-label {
             font-size: 0.65rem;
@@ -705,7 +710,7 @@
             font-weight: 700;
             color: var(--md-sys-color-primary);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
         }
 
         .form-grid { display: flex; flex-direction: column; gap: 10px; width: 100%; }
@@ -1328,9 +1333,15 @@
                         <button class="tab-btn" id="tabEntryBtn" onclick="switchWorkspaceTab('entry')">➕ Product</button>
                         <button class="tab-btn" id="tabToolkitBtn" onclick="switchWorkspaceTab('toolkit')">🖨️ Barcode</button>
                     </div>
-                    <div class="header-grand-total-badge" title="Grand Total (incl. 5% VAT)">
-                        <span class="header-grand-total-label">Grand Total:</span>
-                        <span class="header-grand-total-val" id="footerGrandTotalVal">0.00</span>
+                    <div class="header-right-tools">
+                        <label class="btn-header-import-excel" title="Import Order Excel (.xlsx / .xls / .csv)">
+                            📥 Import Excel
+                            <input type="file" id="orderExcelInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importOrderExcel(event)">
+                        </label>
+                        <div class="header-grand-total-badge" title="Grand Total (incl. 5% VAT)">
+                            <span class="header-grand-total-label">Grand Total:</span>
+                            <span class="header-grand-total-val" id="footerGrandTotalVal">0.00</span>
+                        </div>
                     </div>
                 </div>
                 
@@ -1363,27 +1374,17 @@
                             <div class="text-center">Qty / Total</div>
                         </div>
                         <div id="transactionListBody">
-						
-						</div>
+                        
+                        </div>
                     </div>
-					<br>
-					<div>	
-                            <!-- Row 2: Import CSV, Export CSV (Same Width & Different Styling) -->
-                            <div class="order-action-row-2">
-                                <label class="btn-order-csv-row" title="Import Order CSV">
-                                    📥 Import CSV
-                                    <input type="file" id="orderCsvInput" accept=".csv" style="display:none;" onchange="importOrderCSV(event)">
-                                </label>
-                                <button class="btn-order-csv-row" onclick="exportToExcel()">📈 Export CSV</button>
-                            </div>
-							<br>
-                            <!-- Row 3: Share Excel, PDF Itemlist, Print Order Barcodes -->
-                            <div class="order-action-row-3">
-                                <button class="btn-order-share-row" onclick="shareOrderSummary()" title="Share Order as Excel (.xlsx)">📤 Share</button>
-                                <button class="btn-order-share-row" onclick="exportOrderPDF()" title="Download PDF Purchase Order">📄 PDF</button>
-                                <button class="btn-order-share-row" onclick="sendOrderToBarcodeLabels()" title="Load Order Items into Barcode Label Printer">🏷️ Labels</button>
-                            </div>
-					</div>
+                    <br>
+                    <div>	
+                        <!-- Share Excel & Print Order Barcodes -->
+                        <div class="order-action-row-3">
+                            <button class="btn-order-share-row" onclick="shareOrderSummary()" title="Share Order as Excel (.xlsx)">📤 Share</button>
+                            <button class="btn-order-share-row" onclick="sendOrderToBarcodeLabels()" title="Load Order Items into Barcode Label Printer">🏷️ Labels</button>
+                        </div>
+                    </div>
                 </div>
 
                 <div id="entryTabPanel" class="tab-panel">
@@ -1502,7 +1503,7 @@
         transactionListBody: document.getElementById('transactionListBody'),
         footerGrandTotalVal: document.getElementById('footerGrandTotalVal'),
         csvInput: document.getElementById('csvInput'),
-        orderCsvInput: document.getElementById('orderCsvInput'),
+        orderExcelInput: document.getElementById('orderExcelInput'),
         toolkitExcelInput: document.getElementById('toolkitExcelInput'),
         themeSelector: document.getElementById('themeSelector'),
         fontSelector: document.getElementById('fontSelector'),
@@ -2385,104 +2386,6 @@
         showToast(`Excel file "${fileName}" downloaded!`, "success");
     }
 
-    function exportOrderPDF() {
-        if (!transactions.length) {
-            showToast("No items in active order", "error");
-            return;
-        }
-        if (!window.jspdf || !window.jspdf.jsPDF) {
-            showToast("PDF library not loaded yet", "error");
-            return;
-        }
-
-        let poRef = prompt("Enter Branch Code / Name:", "FST" + new Date().toISOString().slice(0, 10));
-        if (!poRef) return;
-        poRef = poRef.trim();
-
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-
-        doc.setFillColor(15, 23, 42);
-        doc.rect(0, 0, 210, 26, 'F');
-        doc.setTextColor(255, 255, 255);
-        doc.setFontSize(16);
-        doc.setFont("helvetica", "bold");
-        doc.text("FLAMINGO STATIONERY", 14, 12);
-
-        doc.setFontSize(9);
-        doc.setFont("helvetica", "normal");
-        doc.text(`Supplier Code: 1000003373   Branch :  ${poRef}`, 14, 19);
-        doc.text(`Date: ${new Date().toLocaleDateString()}`, 196, 12, { align: 'right' });
-        doc.text(`Total Line Items: ${transactions.length}`, 196, 19, { align: 'right' });
-
-        let subtotal = 0;
-        let totalQty = 0;
-
-        const tableRows = transactions.map((t, idx) => {
-            const currentItem = inventory.find(i => i.code === t.code);
-            const barcode = currentItem ? currentItem.barcode : "-";
-            const unitPrice = currentItem ? Number(currentItem.price) : (Number(t.price) || 0);
-            const qty = Number(t.qty) || 0;
-            const lineTotal = unitPrice * qty;
-            subtotal += lineTotal;
-            totalQty += qty;
-
-            return [
-                idx + 1,
-                t.code,
-                barcode,
-                t.desc,
-                qty,
-                unitPrice.toFixed(2),
-                lineTotal.toFixed(2)
-            ];
-        });
-
-        const vatTotal = subtotal * 0.05;
-        const grandTotal = subtotal + vatTotal;
-
-        doc.autoTable({
-            startY: 32,
-            head: [['#', 'Code', 'Barcode', 'Description', 'Qty', 'Unit Price', 'Total']],
-            body: tableRows,
-            theme: 'grid',
-            headStyles: { fillColor: [15, 23, 42], textColor: 255, fontSize: 8, fontStyle: 'bold' },
-            bodyStyles: { fontSize: 8, textColor: [30, 41, 59] },
-            columnStyles: {
-                0: { halign: 'center', cellWidth: 10 },
-                1: { fontStyle: 'bold', cellWidth: 26 },
-                2: { cellWidth: 28 },
-                3: { cellWidth: 'auto' },
-                4: { halign: 'center', cellWidth: 16 },
-                5: { halign: 'right', cellWidth: 22 },
-                6: { halign: 'right', fontStyle: 'bold', cellWidth: 24 }
-            },
-            margin: { left: 14, right: 14 }
-        });
-
-        const finalY = (doc.lastAutoTable && doc.lastAutoTable.finalY) ? doc.lastAutoTable.finalY + 8 : 120;
-
-        doc.setFontSize(9);
-        doc.setTextColor(71, 85, 105);
-        doc.text(`Total Quantity: ${totalQty} pcs`, 14, finalY + 5);
-
-        doc.setFont("helvetica", "normal");
-        doc.text("Subtotal:", 150, finalY);
-        doc.text(subtotal.toFixed(2), 196, finalY, { align: 'right' });
-
-        doc.text("VAT (5%):", 150, finalY + 6);
-        doc.text(vatTotal.toFixed(2), 196, finalY + 6, { align: 'right' });
-
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(11);
-        doc.setTextColor(15, 23, 42);
-        doc.text("Grand Total:", 150, finalY + 13);
-        doc.text(grandTotal.toFixed(2), 196, finalY + 13, { align: 'right' });
-
-        const safeFile = poRef.replace(/[\/\?<>\\:\*\|"]/g, '_');
-        doc.save(`${safeFile}.pdf`);
-        showToast("PDF Purchase Order exported!", "success");
-    }
 
     function sendOrderToBarcodeLabels() {
         if (!transactions.length) {
@@ -2592,66 +2495,78 @@
         showToast("Filtered inventory exported", "success");
     }
 
-    function exportToExcel() {
-        if (!transactions.length) return showToast("No items in active order", "error");
-        let filename = prompt("Enter Order Filename:", "Order_Worksheet");
-        if (!filename) return; 
-
-        let csvContent = "Code,Description,Quantity\n"; 
-        let sortedTransactions = [...transactions].sort((a, b) => Number(b.qty) - Number(a.qty));
-
-        sortedTransactions.forEach(t => {
-            const cleanedDescription = t.desc.replace(/"/g, '""');
-            csvContent += `"${t.code}","${cleanedDescription}",${t.qty}\n`; 
-        });
-
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = `${filename.trim().replace(/[\/\?<>\\:\*\|"]/g, '_')}.csv`;
-        link.click();
-        URL.revokeObjectURL(link.href);
-        showToast("Order exported successfully!", "success");
-    }
-
-    function importOrderCSV(event) {
+    function importOrderExcel(event) {
         const file = event.target.files[0];
         if (!file) return;
+
+        if (typeof XLSX === 'undefined') {
+            showToast("Excel library not loaded yet", "error");
+            if (elements.orderExcelInput) elements.orderExcelInput.value = "";
+            return;
+        }
+
         const reader = new FileReader();
         reader.onload = (e) => {
-            const cleanText = e.target.result.replace(/^\uFEFF/, '');
-            const lines = cleanText.split(/\r?\n/);
-            if (lines.length <= 1) {
-                showToast("Order CSV file is empty", "error");
-                if (elements.orderCsvInput) elements.orderCsvInput.value = "";
-                return;
-            }
+            try {
+                const data = new Uint8Array(e.target.result);
+                const workbook = XLSX.read(data, { type: 'array' });
+                const firstSheetName = workbook.SheetNames[0];
+                const worksheet = workbook.Sheets[firstSheetName];
+                const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: "" });
 
-            let importedCount = 0;
-            let timestampBase = Date.now();
+                if (!rows || rows.length === 0) {
+                    showToast("Excel file is empty", "error");
+                    if (elements.orderExcelInput) elements.orderExcelInput.value = "";
+                    return;
+                }
 
-            for (let i = 1; i < lines.length; i++) {
-                const lineClean = lines[i].trim();
-                if (!lineClean) continue;
+                // Auto-detect header row (supports Code, Description, Qty/Quantity or headerless 3-column sheets)
+                let startRow = 0;
+                let codeCol = 0;
+                let descCol = 1;
+                let qtyCol = 2;
 
-                const c = parseCSVLine(lineClean);
-                if (c.length >= 3) {
-                    const code = (c[0] || "").trim().toUpperCase();
-                    const descFromCsv = (c[1] || "").replace(/""/g, '"').trim();
-                    const qty = parseInt((c[2] || "0").trim(), 10);
+                const firstRowLower = rows[0].map(cell => String(cell).trim().toLowerCase());
+                const hasHeader = firstRowLower.some(h =>
+                    h === 'code' || h === 'item code' || h === 'sku' ||
+                    h === 'qty' || h === 'quantity' || h === 'description'
+                );
+
+                if (hasHeader) {
+                    startRow = 1;
+                    const foundCode = firstRowLower.findIndex(h => h === 'code' || h === 'item code' || h === 'sku');
+                    const foundDesc = firstRowLower.findIndex(h => h === 'description' || h === 'desc' || h === 'item name' || h === 'name');
+                    const foundQty = firstRowLower.findIndex(h => h === 'qty' || h === 'quantity' || h === 'order qty');
+                    if (foundCode !== -1) codeCol = foundCode;
+                    if (foundDesc !== -1) descCol = foundDesc;
+                    if (foundQty !== -1) qtyCol = foundQty;
+                }
+
+                let importedCount = 0;
+                const timestampBase = Date.now();
+
+                for (let i = startRow; i < rows.length; i++) {
+                    const row = rows[i];
+                    if (!row || row.length === 0) continue;
+
+                    const code = String(row[codeCol] || "").trim().toUpperCase();
+                    const descFromSheet = String(row[descCol] || "").trim();
+                    const rawQty = String(row[qtyCol] || "").replace(/,/g, '').trim();
+                    const qty = parseInt(parseFloat(rawQty), 10);
 
                     if (!code || isNaN(qty) || qty <= 0) continue;
 
-                    const catalogItem = inventory.find(item => item.code === code);
-                    const finalDesc = catalogItem ? catalogItem.desc : descFromCsv;
+                    const catalogItem = inventory.find(item => item.code === code || item.barcode === code);
+                    const finalCode = catalogItem ? catalogItem.code : code;
+                    const finalDesc = catalogItem ? catalogItem.desc : descFromSheet;
                     const finalPrice = catalogItem ? catalogItem.price : "0.00";
 
-                    const existingIndex = transactions.findIndex(t => t.code === code);
+                    const existingIndex = transactions.findIndex(t => t.code === finalCode);
                     if (existingIndex !== -1) {
                         transactions[existingIndex].qty = (Number(transactions[existingIndex].qty) || 0) + qty;
                     } else {
                         transactions.push({
-                            code: code,
+                            code: finalCode,
                             desc: finalDesc,
                             qty: qty,
                             price: finalPrice,
@@ -2660,17 +2575,19 @@
                     }
                     importedCount++;
                 }
-            }
 
-            if (importedCount > 0) {
-                syncTransactions();
-                showToast(`Imported ${importedCount} order items!`, "success");
-            } else {
-                showToast("No valid order rows found", "error");
+                if (importedCount > 0) {
+                    syncTransactions();
+                    showToast(`Imported ${importedCount} items from Excel!`, "success");
+                } else {
+                    showToast("No valid order rows found in Excel", "error");
+                }
+            } catch (err) {
+                showToast("Failed to read Excel file", "error");
             }
-            if (elements.orderCsvInput) elements.orderCsvInput.value = "";
+            if (elements.orderExcelInput) elements.orderExcelInput.value = "";
         };
-        reader.readAsText(file);
+        reader.readAsArrayBuffer(file);
     }
 
     function parseCSVLine(text) {
