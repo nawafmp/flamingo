@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+    <meta name="theme-color" content="#0f172a" id="metaThemeColor">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Order Form">
     <title>Order Form</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,6 +14,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
     <style>
         :root {
             /* Default Theme (Ocean Indigo) */
@@ -167,16 +173,44 @@
             flex-wrap: wrap;
             gap: 8px;
         }
+        .header-title-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
         .header h2 { margin: 0; font-size: 0.95rem; color: var(--md-sys-color-primary); font-weight: 700; display: flex; align-items: center; gap: 6px; }
 
-        .btn-header-shortcut {
-            background: var(--md-sys-color-primary);
+        .pwa-status-pill {
+            font-size: 0.62rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .pwa-status-pill.offline {
+            background: var(--md-sys-color-error-container);
+            color: var(--md-sys-color-error);
+        }
+
+        .btn-install-pwa {
+            background: var(--md-sys-color-accent);
             color: #ffffff;
-            min-height: 32px !important;
+            border: none;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0 10px;
             height: 32px;
-            padding: 0 12px !important;
-            font-size: 0.75rem !important;
             border-radius: 8px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            gap: 4px;
+        }
+        .btn-install-pwa:hover {
+            filter: brightness(0.95);
         }
 
         /* Actions Dropdown Wrapper in Header */
@@ -375,6 +409,12 @@
             gap: 6px;
             width: 100%;
         }
+        .order-action-row-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            width: 100%;
+        }
         .btn-order-primary-row {
             width: 100%;
             height: 36px;
@@ -425,6 +465,31 @@
             filter: brightness(0.96);
         }
         .btn-order-csv-row:active {
+            transform: scale(0.98);
+        }
+
+        .btn-order-share-row {
+            width: 100%;
+            height: 34px;
+            min-height: 34px;
+            background: var(--md-sys-color-primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 0 6px;
+            white-space: nowrap;
+        }
+        .btn-order-share-row:hover {
+            filter: brightness(1.1);
+        }
+        .btn-order-share-row:active {
             transform: scale(0.98);
         }
 
@@ -718,7 +783,21 @@
             padding-bottom: 10px;
             border-bottom: 1px dashed var(--md-sys-color-surface-variant);
         }
+        .order-tab-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
         .order-tab-title { font-size: 0.8rem; font-weight: 700; color: var(--md-sys-color-primary); }
+        .swipe-hint-badge {
+            font-size: 0.65rem;
+            color: var(--md-sys-color-text-secondary);
+            font-weight: 600;
+            background: var(--md-sys-color-bg);
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
 
         .table-container, .inventory-table-container { 
             overflow-x: auto; 
@@ -820,11 +899,98 @@
             font-size: 0.78rem;
         }
 
+        /* Gmail-Style Swipe-to-Delete Order List */
+        .order-list-container {
+            max-height: 480px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            border-radius: 10px;
+            border: 1px solid var(--md-sys-color-surface-variant);
+            background: var(--md-sys-color-surface);
+        }
+        .order-list-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 36px 1fr 112px;
+            align-items: center;
+            background: var(--md-sys-color-bg);
+            padding: 8px 10px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--md-sys-color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border-bottom: 1px solid var(--md-sys-color-surface-variant);
+        }
+        .swipe-order-row {
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--md-sys-color-surface-variant);
+            background-color: var(--md-sys-color-error);
+            touch-action: pan-y;
+            user-select: none;
+        }
+        .swipe-order-row:last-child {
+            border-bottom: none;
+        }
+        .swipe-delete-bg {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 18px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 0.02em;
+            pointer-events: none;
+        }
+        .swipe-delete-action-cue {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0.65;
+            transform: scale(0.92);
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+        .swipe-order-row.threshold-reached .swipe-delete-action-cue {
+            opacity: 1;
+            transform: scale(1.06);
+        }
+        .swipe-order-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 36px 1fr 112px;
+            align-items: center;
+            padding: 8px 10px;
+            background: var(--md-sys-color-surface);
+            will-change: transform;
+            cursor: grab;
+        }
+        .swipe-order-content:active {
+            cursor: grabbing;
+        }
+        .swipe-order-content.is-animating {
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .order-row-index {
+            text-align: center;
+            color: var(--md-sys-color-text-secondary);
+            font-weight: 700;
+            font-size: 0.72rem;
+        }
+
         /* Stacked Order List Cells */
         .order-code-desc-cell {
             display: flex;
             flex-direction: column;
             gap: 3px;
+            padding-right: 8px;
+            min-width: 0;
         }
         .order-item-code {
             font-weight: 700;
@@ -841,9 +1007,10 @@
         }
 
         .order-qty-total-cell {
-            display: inline-flex;
+            display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             gap: 4px;
         }
         .order-item-total {
@@ -907,7 +1074,7 @@
             transform: scale(1.08);
         }
 
-        /* Toast Notifications */
+        /* Toast Notifications with Undo Button */
         #toastContainer {
             position: fixed;
             bottom: 12px;
@@ -920,19 +1087,40 @@
         }
         .toast {
             pointer-events: auto;
-            min-width: 200px;
+            min-width: 220px;
+            max-width: 340px;
             padding: 8px 12px;
             border-radius: 8px;
             background: var(--md-sys-color-primary);
             color: #ffffff;
             font-size: 0.75rem;
             font-weight: 600;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
             animation: slideUp 0.2s ease-out;
         }
         .toast.success { background: #059669; }
         .toast.error { background: #e11d48; }
         .toast.info { background: #0284c7; }
+        .toast-undo-btn {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 6px;
+            padding: 3px 9px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .toast-undo-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
 
         @keyframes slideUp {
             from { opacity: 0; transform: translateY(10px); }
@@ -963,32 +1151,26 @@
         .custom-dialog p { margin: 0 0 12px 0; font-size: 0.78rem; color: var(--md-sys-color-text-secondary); line-height: 1.35; }
         .custom-dialog-actions { display: flex; gap: 8px; justify-content: flex-end; }
 
-        /* Bigger Round Delete Button on Far Right */
-        .btn-order-delete {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background-color: var(--md-sys-color-error-container);
-            border: 1px solid rgba(225, 29, 72, 0.2);
-            cursor: pointer;
-            color: var(--md-sys-color-error);
-            font-size: 0.95rem;
-            font-weight: 700;
-            padding: 0;
-            line-height: 1;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            transition: transform 0.15s, background-color 0.15s, color 0.15s;
-        }
-        .btn-order-delete:hover {
-            background-color: var(--md-sys-color-error);
-            color: #ffffff;
-            transform: scale(1.06);
-        }
-        .btn-order-delete:active {
-            transform: scale(0.95);
+        /* Print Media Query for Thermal / Barcode Sheet Printing */
+        @media print {
+            body * { visibility: hidden; }
+            #toolkitOutput, #toolkitOutput * { visibility: visible; }
+            #toolkitOutput {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                padding: 4mm;
+                background: #fff;
+            }
+            .barcode-container {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                page-break-inside: avoid;
+            }
         }
 
         @media (min-width: 768px) {
@@ -1002,9 +1184,16 @@
 
 <div class="container">
     <div class="header">
-        <h2>📦 ORDER FORM</h2>
+        <div class="header-title-group">
+            <h2>📦 ORDER FORM</h2>
+            <span class="pwa-status-pill" id="networkStatusPill">Online</span>
+        </div>
         
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-install-pwa" id="btnInstallPwa" onclick="triggerPwaInstall()" title="Install Offline App">
+                📲 Install App
+            </button>
+
             <!-- Actions Dropdown containing Lot, Theme, Font, CSV, and Controls -->
             <div class="header-actions-wrapper">
                 <button class="btn-toggle-actions" id="btnToggleControls" onclick="toggleControlPanel(event)" title="Toggle Action Panel">
@@ -1146,7 +1335,10 @@
                 
                 <div id="orderTabPanel" class="tab-panel active">
                     <div class="order-tab-header">
-                        <div class="order-tab-title">Procurement Order Items</div>
+                        <div class="order-tab-title-row">
+                            <span class="order-tab-title">Procurement Order Items</span>
+                            <span class="swipe-hint-badge">⇄ Slide row to delete</span>
+                        </div>
                         <div class="order-controls-grid">
                             <!-- Row 1: Saved Orders, Save, Clear (Same Width & Styling) -->
                             <div class="order-action-row-1">
@@ -1161,6 +1353,20 @@
                                 <button class="btn-order-primary-row" onclick="promptSaveCurrentOrder()">💾 Save</button>
                                 <button class="btn-order-primary-row" onclick="confirmClearTransactions()">🗑️ Clear</button>
                             </div>
+                        </div>
+                    </div>
+                    <div class="order-list-container" id="transactionTable">
+                        <div class="order-list-header">
+                            <div class="text-center">#</div>
+                            <div>Code / Description</div>
+                            <div class="text-center">Qty / Total</div>
+                        </div>
+                        <div id="transactionListBody">
+						
+						</div>
+                    </div>
+					</br>
+					<div>	
                             <!-- Row 2: Import CSV, Export CSV (Same Width & Different Styling) -->
                             <div class="order-action-row-2">
                                 <label class="btn-order-csv-row" title="Import Order CSV">
@@ -1169,21 +1375,14 @@
                                 </label>
                                 <button class="btn-order-csv-row" onclick="exportToExcel()">📈 Export CSV</button>
                             </div>
-                        </div>
-                    </div>
-                    <div class="table-container">
-                        <table id="transactionTable">
-                            <thead>
-                                <tr>
-                                    <th style="width: 8%; text-align: center;">#</th>
-                                    <th style="width: 54%;">Code / Description</th>
-                                    <th style="width: 26%;" class="text-center">Qty / Total</th>
-                                    <th style="width: 12%;" class="text-right"></th>
-                                </tr>
-                            </thead>
-                            <tbody></tbody>
-                        </table>
-                    </div>
+							</br>
+                            <!-- Row 3: Share Order, PDF PO, Print Order Barcodes -->
+                            <div class="order-action-row-3">
+                                <button class="btn-order-share-row" onclick="shareOrderSummary()" title="Share or Copy Order Text">📤 Share</button>
+                                <button class="btn-order-share-row" onclick="exportOrderPDF()" title="Download PDF Purchase Order">📄 PDF PO</button>
+                                <button class="btn-order-share-row" onclick="sendOrderToBarcodeLabels()" title="Load Order Items into Barcode Label Printer">🏷️ Labels</button>
+                            </div>
+					</div>
                 </div>
 
                 <div id="entryTabPanel" class="tab-panel">
@@ -1231,8 +1430,9 @@
                             <textarea id="barcodeInput" rows="3" placeholder="Scanned items appear here..."></textarea>
                         </div>
                         
-                        <div class="header-controls-left" style="gap: 8px; display: flex;">
+                        <div class="header-controls-left" style="gap: 8px; display: flex; flex-wrap: wrap;">
                             <button class="btn btn-save" style="flex: 2; height: 38px; background: var(--md-sys-color-accent);" onclick="generateBarcodes()">⚙️ Render Barcodes</button>
+                            <button class="btn btn-excel" style="flex: 1; height: 38px;" onclick="printBarcodes()">🖨️ Print</button>
                             <button class="btn" style="flex: 1; height: 38px; background: var(--md-sys-color-error-container); color: var(--md-sys-color-error);" onclick="clearToolkitBox()">🗑️ Reset</button>
                         </div>
 
@@ -1277,6 +1477,8 @@
     let editingUniqueRef = null;
     let searchDebounceTimer = null;
     let pendingConfirmCallback = null;
+    let lastDeletedStack = [];
+    let deferredPwaPrompt = null;
 
     let visibleColumns = {
         id: false,
@@ -1296,7 +1498,7 @@
         statusFilter: document.getElementById('statusFilter'),
         lotSizeSelector: document.getElementById('lotSizeSelector'),
         inventoryTbody: document.querySelector("#inventoryTable tbody"),
-        transactionTbody: document.querySelector("#transactionTable tbody"),
+        transactionListBody: document.getElementById('transactionListBody'),
         footerGrandTotalVal: document.getElementById('footerGrandTotalVal'),
         csvInput: document.getElementById('csvInput'),
         orderCsvInput: document.getElementById('orderCsvInput'),
@@ -1307,7 +1509,9 @@
         btnSaveItem: document.getElementById('btnSaveItem'),
         btnCancelEdit: document.getElementById('btnCancelEdit'),
         savedOrdersListContainer: document.getElementById('savedOrdersListContainer'),
-        regularQuickActionPanel: document.getElementById('regularQuickActionPanel')
+        regularQuickActionPanel: document.getElementById('regularQuickActionPanel'),
+        networkStatusPill: document.getElementById('networkStatusPill'),
+        btnInstallPwa: document.getElementById('btnInstallPwa')
     };
 
     const calcEl = {
@@ -1325,7 +1529,104 @@
     let lastScannedCode = "";
     let throttleTimeout = null;
 
+    function initOfflinePWA() {
+        try {
+            const svgIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#006039"/><text x="96" y="122" font-size="92" text-anchor="middle" fill="#ffffff">📦</text></svg>';
+            const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgIcon)));
+            const manifestObj = {
+                name: "Order Form & Inventory Manager",
+                short_name: "Order Form",
+                start_url: window.location.href,
+                display: "standalone",
+                background_color: "#f0f4f8",
+                theme_color: "#006039",
+                icons: [
+                    { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                    { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                ]
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            const manifestLink = document.createElement('link');
+            manifestLink.rel = 'manifest';
+            manifestLink.href = URL.createObjectURL(manifestBlob);
+            document.head.appendChild(manifestLink);
+        } catch (err) {}
+
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+            const swCode = [
+                "const CACHE_NAME = 'order-form-offline-v1';",
+                "self.addEventListener('install', (e) => {",
+                "    self.skipWaiting();",
+                "    e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll([self.location.href]).catch(() => {})));",
+                "});",
+                "self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });",
+                "self.addEventListener('fetch', (e) => {",
+                "    if (e.request.method !== 'GET') return;",
+                "    e.respondWith(",
+                "        caches.match(e.request).then((cached) => {",
+                "            const networkFetch = fetch(e.request).then((resp) => {",
+                "                if (resp && (resp.status === 200 || resp.type === 'opaque')) {",
+                "                    const copy = resp.clone();",
+                "                    caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));",
+                "                }",
+                "                return resp;",
+                "            }).catch(() => cached);",
+                "            return cached || networkFetch;",
+                "        })",
+                "    );",
+                "});"
+            ].join('\n');
+            try {
+                const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(swBlob);
+                navigator.serviceWorker.register(swUrl).catch(() => {});
+            } catch (err) {}
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPwaPrompt = e;
+            if (elements.btnInstallPwa) {
+                elements.btnInstallPwa.style.display = 'inline-flex';
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredPwaPrompt = null;
+            if (elements.btnInstallPwa) {
+                elements.btnInstallPwa.style.display = 'none';
+            }
+            showToast("App installed for offline use!", "success");
+        });
+
+        const updateOnlineState = () => {
+            if (!elements.networkStatusPill) return;
+            if (navigator.onLine) {
+                elements.networkStatusPill.innerText = "Online";
+                elements.networkStatusPill.classList.remove("offline");
+            } else {
+                elements.networkStatusPill.innerText = "Offline Ready";
+                elements.networkStatusPill.classList.add("offline");
+            }
+        };
+        window.addEventListener('online', updateOnlineState);
+        window.addEventListener('offline', updateOnlineState);
+        updateOnlineState();
+    }
+
+    async function triggerPwaInstall() {
+        if (!deferredPwaPrompt) return;
+        deferredPwaPrompt.prompt();
+        const { outcome } = await deferredPwaPrompt.userChoice;
+        if (outcome === 'accepted') {
+            deferredPwaPrompt = null;
+            if (elements.btnInstallPwa) elements.btnInstallPwa.style.display = 'none';
+        }
+    }
+
     window.onload = () => { 
+        initOfflinePWA();
+
         if (elements.statusFilter) elements.statusFilter.value = "Active";
 
         const savedTheme = localStorage.getItem('flamingo_app_theme') || 'default';
@@ -1384,18 +1685,39 @@
         });
     };
 
-    function showToast(message, type = 'info') {
+    function showToast(message, type = 'info', undoCallback = null) {
         const container = document.getElementById('toastContainer');
         const toast = document.createElement('div');
         toast.className = `toast ${type}`;
-        toast.innerText = message;
-        container.appendChild(toast);
 
-        setTimeout(() => {
+        const textSpan = document.createElement('span');
+        textSpan.innerText = message;
+        toast.appendChild(textSpan);
+
+        let dismissed = false;
+        const removeToast = () => {
+            if (dismissed) return;
+            dismissed = true;
             toast.style.opacity = '0';
             toast.style.transform = 'translateY(8px)';
             setTimeout(() => toast.remove(), 200);
-        }, 2500);
+        };
+
+        if (typeof undoCallback === 'function') {
+            const undoBtn = document.createElement('button');
+            undoBtn.className = 'toast-undo-btn';
+            undoBtn.innerText = 'Undo';
+            undoBtn.onclick = () => {
+                undoCallback();
+                removeToast();
+            };
+            toast.appendChild(undoBtn);
+        }
+
+        container.appendChild(toast);
+
+        const duration = typeof undoCallback === 'function' ? 4500 : 2500;
+        setTimeout(removeToast, duration);
     }
 
     function openConfirmDialog(title, message, callback) {
@@ -1437,6 +1759,11 @@
         }
         localStorage.setItem('flamingo_app_theme', themeName);
         if (elements.themeSelector) elements.themeSelector.value = themeName;
+        const metaTheme = document.getElementById('metaThemeColor');
+        if (metaTheme) {
+            const primaryColor = getComputedStyle(document.body).getPropertyValue('--md-sys-color-primary').trim();
+            if (primaryColor) metaTheme.setAttribute('content', primaryColor);
+        }
     }
 
     function setFont(fontName) {
@@ -1786,21 +2113,32 @@
             elements.orderCountBadge.innerText = transactions.length;
         }
 
-        elements.transactionTbody.innerHTML = transactions.map((t, index) => {
+        if (!transactions.length) {
+            elements.transactionListBody.innerHTML = `
+                <div style="padding: 18px 12px; text-align: center; font-size: 0.75rem; color: var(--md-sys-color-text-secondary);">
+                    No items in order yet. Tap ➕ on a product above to add.
+                </div>`;
+            calculateGrandTotal();
+            return;
+        }
+
+        elements.transactionListBody.innerHTML = transactions.map((t, index) => {
             const currentItem = inventory.find(i => i.code === t.code);
             const unitPrice = currentItem ? Number(currentItem.price) : (Number(t.price) || 0);
             const lineTotal = unitPrice * Number(t.qty);
             
             return `
-                <tr>
-                    <td class="text-center" style="color: var(--md-sys-color-text-secondary); font-weight: 700; font-size: 0.72rem; vertical-align: middle;">${index + 1}</td>
-                    <td class="wrap-cell" style="vertical-align: middle;">
+                <div class="swipe-order-row" data-ref="${t.ref}">
+                    <div class="swipe-delete-bg">
+                        <span class="swipe-delete-action-cue">🗑️ Delete</span>
+                        <span class="swipe-delete-action-cue">Delete 🗑️</span>
+                    </div>
+                    <div class="swipe-order-content">
+                        <div class="order-row-index">${index + 1}</div>
                         <div class="order-code-desc-cell">
                             <span class="order-item-code">${t.code}</span>
                             <span class="order-item-desc">${t.desc}</span>
                         </div>
-                    </td>
-                    <td class="text-center" style="vertical-align: middle;">
                         <div class="order-qty-total-cell">
                             <div class="stepper-container">
                                 <button class="stepper-btn" onclick="changeQtyStep(${t.ref}, -1)">−</button>
@@ -1809,14 +2147,121 @@
                             </div>
                             <span class="order-item-total" id="row-total-${t.ref}">${lineTotal.toFixed(2)}</span>
                         </div>
-                    </td>
-                    <td class="text-right" style="vertical-align: middle;">
-                        <button class="btn-order-delete" title="Remove Item" onclick="remTrans(${t.ref})">✕</button>
-                    </td>
-                </tr>`;
+                    </div>
+                </div>`;
         }).join('');
         
+        initSwipeToDelete();
         calculateGrandTotal();
+    }
+
+    function initSwipeToDelete() {
+        const rows = document.querySelectorAll('.swipe-order-row');
+        rows.forEach(row => {
+            const content = row.querySelector('.swipe-order-content');
+            const ref = parseFloat(row.dataset.ref);
+            let startX = 0;
+            let startY = 0;
+            let currentX = 0;
+            let isDragging = false;
+            let isHorizontalSwipe = null;
+            let vibrated = false;
+
+            const onStart = (clientX, clientY, target) => {
+                if (target.closest('.stepper-container')) return;
+                startX = clientX;
+                startY = clientY;
+                currentX = 0;
+                isDragging = true;
+                isHorizontalSwipe = null;
+                vibrated = false;
+                content.classList.remove('is-animating');
+            };
+
+            const onMove = (clientX, clientY, e) => {
+                if (!isDragging) return;
+                const deltaX = clientX - startX;
+                const deltaY = clientY - startY;
+
+                if (isHorizontalSwipe === null) {
+                    if (Math.abs(deltaX) > 6 || Math.abs(deltaY) > 6) {
+                        isHorizontalSwipe = Math.abs(deltaX) > Math.abs(deltaY);
+                    }
+                }
+
+                if (!isHorizontalSwipe) return;
+                if (e && e.cancelable) e.preventDefault();
+
+                currentX = deltaX;
+                content.style.transform = `translateX(${currentX}px)`;
+
+                const threshold = row.offsetWidth * 0.35;
+                if (Math.abs(currentX) >= threshold) {
+                    if (!row.classList.contains('threshold-reached')) {
+                        row.classList.add('threshold-reached');
+                        if (!vibrated && navigator.vibrate) {
+                            navigator.vibrate(15);
+                            vibrated = true;
+                        }
+                    }
+                } else {
+                    row.classList.remove('threshold-reached');
+                    vibrated = false;
+                }
+            };
+
+            const onEnd = () => {
+                if (!isDragging) return;
+                isDragging = false;
+
+                if (!isHorizontalSwipe) {
+                    row.classList.remove('threshold-reached');
+                    return;
+                }
+
+                const threshold = row.offsetWidth * 0.35;
+                content.classList.add('is-animating');
+
+                if (Math.abs(currentX) >= threshold) {
+                    const exitDirection = currentX < 0 ? -row.offsetWidth : row.offsetWidth;
+                    content.style.transform = `translateX(${exitDirection}px)`;
+                    setTimeout(() => {
+                        remTrans(ref);
+                    }, 210);
+                } else {
+                    content.style.transform = 'translateX(0px)';
+                    row.classList.remove('threshold-reached');
+                }
+            };
+
+            content.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    onStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
+                }
+            }, { passive: true });
+
+            content.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1) {
+                    onMove(e.touches[0].clientX, e.touches[0].clientY, e);
+                }
+            }, { passive: false });
+
+            content.addEventListener('touchend', onEnd);
+            content.addEventListener('touchcancel', onEnd);
+
+            content.addEventListener('mousedown', (e) => {
+                if (e.button !== 0) return;
+                onStart(e.clientX, e.clientY, e.target);
+                const handleMouseMove = (ev) => onMove(ev.clientX, ev.clientY, ev);
+                const handleMouseUp = () => {
+                    onEnd();
+                    window.removeEventListener('mousemove', handleMouseMove);
+                    window.removeEventListener('mouseup', handleMouseUp);
+                };
+                window.addEventListener('mousemove', handleMouseMove);
+                window.addEventListener('mouseup', handleMouseUp);
+            });
+        });
     }
 
     function calculateGrandTotal() {
@@ -1834,17 +2279,41 @@
     }
 
     function remTrans(ref) { 
-        transactions = transactions.filter(t => t.ref !== ref); 
+        const removedIndex = transactions.findIndex(t => t.ref === ref);
+        if (removedIndex === -1) return;
+
+        const removedItem = JSON.parse(JSON.stringify(transactions[removedIndex]));
+        lastDeletedStack.push({ item: removedItem, index: removedIndex });
+
+        transactions.splice(removedIndex, 1);
         syncTransactions(); 
-        showToast("Removed from Order", "info");
+
+        showToast(`Removed ${removedItem.code}`, "info", () => {
+            const entry = lastDeletedStack.pop();
+            if (!entry) return;
+            const existingIdx = transactions.findIndex(t => t.code === entry.item.code);
+            if (existingIdx !== -1) {
+                transactions[existingIdx].qty = (Number(transactions[existingIdx].qty) || 0) + (Number(entry.item.qty) || 0);
+            } else {
+                const insertAt = Math.min(entry.index, transactions.length);
+                transactions.splice(insertAt, 0, entry.item);
+            }
+            syncTransactions();
+            showToast(`Restored ${entry.item.code}`, "success");
+        });
     }
 
     function confirmClearTransactions() {
         if (!transactions.length) return;
         openConfirmDialog("Clear Order", "Clear all items from the active order?", () => {
+            const backupSnapshot = JSON.parse(JSON.stringify(transactions));
             transactions = [];
             syncTransactions();
-            showToast("Order cleared", "info");
+            showToast("Order cleared", "info", () => {
+                transactions = backupSnapshot;
+                syncTransactions();
+                showToast("Order restored", "success");
+            });
         });
     }
 
@@ -1858,7 +2327,202 @@
         });
     }
 
-    // Multiple Saved Orders Logic with In-dropdown Delete Buttons
+    async function shareOrderSummary() {
+        if (!transactions.length) {
+            showToast("Order is empty!", "error");
+            return;
+        }
+
+        let subtotal = 0;
+        let totalUnits = 0;
+        const lines = transactions.map((t, idx) => {
+            const currentItem = inventory.find(i => i.code === t.code);
+            const unitPrice = currentItem ? Number(currentItem.price) : (Number(t.price) || 0);
+            const qty = Number(t.qty) || 0;
+            const lineTotal = unitPrice * qty;
+            subtotal += lineTotal;
+            totalUnits += qty;
+            return `${idx + 1}. ${t.code} - ${t.desc} | Qty: ${qty} | ${lineTotal.toFixed(2)}`;
+        });
+
+        const vatTotal = subtotal * 0.05;
+        const grandTotal = subtotal + vatTotal;
+        const dateStr = new Date().toLocaleDateString();
+
+        const summaryText = [
+            `📦 ORDER SUMMARY (${dateStr})`,
+            `Items: ${transactions.length} | Total Qty: ${totalUnits}`,
+            `--------------------------------`,
+            ...lines,
+            `--------------------------------`,
+            `Subtotal: ${subtotal.toFixed(2)}`,
+            `VAT (5%): ${vatTotal.toFixed(2)}`,
+            `Grand Total: ${grandTotal.toFixed(2)}`
+        ].join('\n');
+
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    title: `Order Summary - ${dateStr}`,
+                    text: summaryText
+                });
+                return;
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+            }
+        }
+
+        try {
+            await navigator.clipboard.writeText(summaryText);
+            showToast("Order summary copied to clipboard!", "success");
+        } catch (err) {
+            const ta = document.createElement("textarea");
+            ta.value = summaryText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast("Order summary copied to clipboard!", "success");
+        }
+    }
+
+    function exportOrderPDF() {
+        if (!transactions.length) {
+            showToast("No items in active order", "error");
+            return;
+        }
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+            showToast("PDF library not loaded yet", "error");
+            return;
+        }
+
+        let poRef = prompt("Enter PO Reference / Supplier Name:", "PO_" + new Date().toISOString().slice(0, 10));
+        if (!poRef) return;
+        poRef = poRef.trim();
+
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+        doc.setFillColor(15, 23, 42);
+        doc.rect(0, 0, 210, 26, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(16);
+        doc.setFont("helvetica", "bold");
+        doc.text("PURCHASE ORDER", 14, 12);
+
+        doc.setFontSize(9);
+        doc.setFont("helvetica", "normal");
+        doc.text(`Ref: ${poRef}`, 14, 19);
+        doc.text(`Date: ${new Date().toLocaleDateString()}`, 196, 12, { align: 'right' });
+        doc.text(`Total Line Items: ${transactions.length}`, 196, 19, { align: 'right' });
+
+        let subtotal = 0;
+        let totalQty = 0;
+
+        const tableRows = transactions.map((t, idx) => {
+            const currentItem = inventory.find(i => i.code === t.code);
+            const barcode = currentItem ? currentItem.barcode : "-";
+            const unitPrice = currentItem ? Number(currentItem.price) : (Number(t.price) || 0);
+            const qty = Number(t.qty) || 0;
+            const lineTotal = unitPrice * qty;
+            subtotal += lineTotal;
+            totalQty += qty;
+
+            return [
+                idx + 1,
+                t.code,
+                barcode,
+                t.desc,
+                qty,
+                unitPrice.toFixed(2),
+                lineTotal.toFixed(2)
+            ];
+        });
+
+        const vatTotal = subtotal * 0.05;
+        const grandTotal = subtotal + vatTotal;
+
+        doc.autoTable({
+            startY: 32,
+            head: [['#', 'Code', 'Barcode', 'Description', 'Qty', 'Unit Price', 'Total']],
+            body: tableRows,
+            theme: 'grid',
+            headStyles: { fillColor: [15, 23, 42], textColor: 255, fontSize: 8, fontStyle: 'bold' },
+            bodyStyles: { fontSize: 8, textColor: [30, 41, 59] },
+            columnStyles: {
+                0: { halign: 'center', cellWidth: 10 },
+                1: { fontStyle: 'bold', cellWidth: 26 },
+                2: { cellWidth: 28 },
+                3: { cellWidth: 'auto' },
+                4: { halign: 'center', cellWidth: 16 },
+                5: { halign: 'right', cellWidth: 22 },
+                6: { halign: 'right', fontStyle: 'bold', cellWidth: 24 }
+            },
+            margin: { left: 14, right: 14 }
+        });
+
+        const finalY = (doc.lastAutoTable && doc.lastAutoTable.finalY) ? doc.lastAutoTable.finalY + 8 : 120;
+
+        doc.setFontSize(9);
+        doc.setTextColor(71, 85, 105);
+        doc.text(`Total Quantity: ${totalQty} pcs`, 14, finalY + 5);
+
+        doc.setFont("helvetica", "normal");
+        doc.text("Subtotal:", 150, finalY);
+        doc.text(subtotal.toFixed(2), 196, finalY, { align: 'right' });
+
+        doc.text("VAT (5%):", 150, finalY + 6);
+        doc.text(vatTotal.toFixed(2), 196, finalY + 6, { align: 'right' });
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        doc.setTextColor(15, 23, 42);
+        doc.text("Grand Total:", 150, finalY + 13);
+        doc.text(grandTotal.toFixed(2), 196, finalY + 13, { align: 'right' });
+
+        const safeFile = poRef.replace(/[\/\?<>\\:\*\|"]/g, '_');
+        doc.save(`${safeFile}.pdf`);
+        showToast("PDF Purchase Order exported!", "success");
+    }
+
+    function sendOrderToBarcodeLabels() {
+        if (!transactions.length) {
+            showToast("Order is empty!", "error");
+            return;
+        }
+
+        const labelCodes = [];
+        transactions.forEach(t => {
+            const catalogItem = inventory.find(i => i.code === t.code);
+            const targetBarcode = (catalogItem && catalogItem.barcode) ? catalogItem.barcode : t.code;
+            if (targetBarcode) {
+                labelCodes.push(targetBarcode);
+            }
+        });
+
+        if (!labelCodes.length) {
+            showToast("No valid barcodes found in order", "error");
+            return;
+        }
+
+        switchWorkspaceTab('toolkit');
+        toolkitTextarea.value = labelCodes.join('\n') + '\n';
+        generateBarcodes();
+        showToast(`Loaded ${labelCodes.length} order barcodes for printing`, "success");
+    }
+
+    function printBarcodes() {
+        const outputDiv = document.getElementById('toolkitOutput');
+        if (!outputDiv || !outputDiv.children.length) {
+            generateBarcodes();
+        }
+        if (!outputDiv || !outputDiv.children.length) {
+            showToast("No barcodes rendered to print", "error");
+            return;
+        }
+        window.print();
+    }
+
     function promptSaveCurrentOrder() {
         if (!transactions.length) {
             showToast("Order is empty!", "error");
@@ -1914,7 +2578,6 @@
         });
     }
 
-    // Export Filtered Backup Only
     function exportInventoryCSV() {
         const filtered = getFilteredInventory();
         if (!filtered.length) return showToast("No inventory items matching current filter to export!", "error");
