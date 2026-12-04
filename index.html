@@ -16,6 +16,7 @@
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
         :root {
             /* Default Theme (Ocean Indigo) */
@@ -1365,7 +1366,7 @@
 						
 						</div>
                     </div>
-					</br>
+					<br>
 					<div>	
                             <!-- Row 2: Import CSV, Export CSV (Same Width & Different Styling) -->
                             <div class="order-action-row-2">
@@ -1375,11 +1376,11 @@
                                 </label>
                                 <button class="btn-order-csv-row" onclick="exportToExcel()">📈 Export CSV</button>
                             </div>
-							</br>
-                            <!-- Row 3: Share Order, PDF PO, Print Order Barcodes -->
+							<br>
+                            <!-- Row 3: Share Excel, PDF Itemlist, Print Order Barcodes -->
                             <div class="order-action-row-3">
-                                <button class="btn-order-share-row" onclick="shareOrderSummary()" title="Share or Copy Order Text">📤 Share</button>
-                                <button class="btn-order-share-row" onclick="exportOrderPDF()" title="Download PDF Purchase Order">📄 PDF PO</button>
+                                <button class="btn-order-share-row" onclick="shareOrderSummary()" title="Share Order as Excel (.xlsx)">📤 Share</button>
+                                <button class="btn-order-share-row" onclick="exportOrderPDF()" title="Download PDF Purchase Order">📄 PDF</button>
                                 <button class="btn-order-share-row" onclick="sendOrderToBarcodeLabels()" title="Load Order Items into Barcode Label Printer">🏷️ Labels</button>
                             </div>
 					</div>
@@ -2332,39 +2333,39 @@
             showToast("Order is empty!", "error");
             return;
         }
+        if (typeof XLSX === 'undefined') {
+            showToast("Excel library not loaded yet", "error");
+            return;
+        }
 
-        let subtotal = 0;
-        let totalUnits = 0;
-        const lines = transactions.map((t, idx) => {
-            const currentItem = inventory.find(i => i.code === t.code);
-            const unitPrice = currentItem ? Number(currentItem.price) : (Number(t.price) || 0);
-            const qty = Number(t.qty) || 0;
-            const lineTotal = unitPrice * qty;
-            subtotal += lineTotal;
-            totalUnits += qty;
-            return `${idx + 1}. ${t.code} - ${t.desc} | Qty: ${qty} | ${lineTotal.toFixed(2)}`;
-        });
+        const dateStr = new Date().toISOString().slice(0, 10);
+        const fileName = `Order_List_${dateStr}.xlsx`;
 
-        const vatTotal = subtotal * 0.05;
-        const grandTotal = subtotal + vatTotal;
-        const dateStr = new Date().toLocaleDateString();
+        const sheetData = transactions.map(t => ({
+            Code: t.code,
+            Description: t.desc,
+            Qty: Number(t.qty) || 0
+        }));
 
-        const summaryText = [
-            `📦 ORDER SUMMARY (${dateStr})`,
-            `Items: ${transactions.length} | Total Qty: ${totalUnits}`,
-            `--------------------------------`,
-            ...lines,
-            `--------------------------------`,
-            `Subtotal: ${subtotal.toFixed(2)}`,
-            `VAT (5%): ${vatTotal.toFixed(2)}`,
-            `Grand Total: ${grandTotal.toFixed(2)}`
-        ].join('\n');
+        const worksheet = XLSX.utils.json_to_sheet(sheetData);
+        worksheet['!cols'] = [
+            { wch: 18 },
+            { wch: 45 },
+            { wch: 10 }
+        ];
 
-        if (navigator.share) {
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, "Order Items");
+
+        const xlsxArrayBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+        const mimeType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+        const excelFile = new File([xlsxArrayBuffer], fileName, { type: mimeType });
+
+        if (navigator.canShare && navigator.canShare({ files: [excelFile] })) {
             try {
                 await navigator.share({
-                    title: `Order Summary - ${dateStr}`,
-                    text: summaryText
+                    title: `Order List (${dateStr})`,
+                    files: [excelFile]
                 });
                 return;
             } catch (err) {
@@ -2372,18 +2373,16 @@
             }
         }
 
-        try {
-            await navigator.clipboard.writeText(summaryText);
-            showToast("Order summary copied to clipboard!", "success");
-        } catch (err) {
-            const ta = document.createElement("textarea");
-            ta.value = summaryText;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-            showToast("Order summary copied to clipboard!", "success");
-        }
+        const blob = new Blob([xlsxArrayBuffer], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast(`Excel file "${fileName}" downloaded!`, "success");
     }
 
     function exportOrderPDF() {
@@ -2396,7 +2395,7 @@
             return;
         }
 
-        let poRef = prompt("Enter PO Reference / Supplier Name:", "PO_" + new Date().toISOString().slice(0, 10));
+        let poRef = prompt("Enter Branch Code / Name:", "FST" + new Date().toISOString().slice(0, 10));
         if (!poRef) return;
         poRef = poRef.trim();
 
@@ -2408,11 +2407,11 @@
         doc.setTextColor(255, 255, 255);
         doc.setFontSize(16);
         doc.setFont("helvetica", "bold");
-        doc.text("PURCHASE ORDER", 14, 12);
+        doc.text("FLAMINGO STATIONERY", 14, 12);
 
         doc.setFontSize(9);
         doc.setFont("helvetica", "normal");
-        doc.text(`Ref: ${poRef}`, 14, 19);
+        doc.text(`Supplier Code: 1000003373   Branch :  ${poRef}`, 14, 19);
         doc.text(`Date: ${new Date().toLocaleDateString()}`, 196, 12, { align: 'right' });
         doc.text(`Total Line Items: ${transactions.length}`, 196, 19, { align: 'right' });
 
