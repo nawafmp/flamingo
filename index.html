@@ -20,7 +20,7 @@
             /* Default Theme (Ocean Indigo) */
             --md-sys-color-bg: #f0f4f8; 
             --md-sys-color-surface: #ffffff;
-            --md-sys-color-surface-trans: rgba(255, 255, 255, 0.9);
+            --md-sys-color-surface-trans: rgba(255, 255, 255, 0.92);
             --md-sys-color-surface-variant: #e2e8f0;
             --md-sys-color-primary: #0f172a; 
             --md-sys-color-primary-container: #e0f2fe; 
@@ -42,7 +42,7 @@
         body.theme-flamingo {
             --md-sys-color-bg: #f4f8f6; 
             --md-sys-color-surface: #ffffff;
-            --md-sys-color-surface-trans: rgba(255, 255, 255, 0.9);
+            --md-sys-color-surface-trans: rgba(255, 255, 255, 0.92);
             --md-sys-color-surface-variant: #dcf2e5;
             --md-sys-color-primary: #064e3b; 
             --md-sys-color-primary-container: #d1fae5; 
@@ -61,7 +61,7 @@
         body.theme-forest {
             --md-sys-color-bg: #f3f7f4; 
             --md-sys-color-surface: #ffffff;
-            --md-sys-color-surface-trans: rgba(255, 255, 255, 0.9);
+            --md-sys-color-surface-trans: rgba(255, 255, 255, 0.92);
             --md-sys-color-surface-variant: #e0ece4;
             --md-sys-color-primary: #113f26; 
             --md-sys-color-primary-container: #c6ebd7; 
@@ -154,6 +154,26 @@
         }
         
         .container { max-width: 1440px; margin: 0 auto; }
+
+        /* Crisp Vector Icon Utility */
+        .ui-icon {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+        .ui-icon-sm {
+            width: 13px;
+            height: 13px;
+        }
+        .ui-icon-lg {
+            width: 18px;
+            height: 18px;
+        }
         
         .header { 
             display: flex;
@@ -177,12 +197,23 @@
             align-items: center;
             gap: 8px;
         }
-        .header h2 { margin: 0; font-size: 0.95rem; color: var(--md-sys-color-primary); font-weight: 700; display: flex; align-items: center; gap: 6px; }
+        .header-brand-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--md-sys-color-primary);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .header h2 { margin: 0; font-size: 0.95rem; color: var(--md-sys-color-primary); font-weight: 700; display: flex; align-items: center; gap: 6px; letter-spacing: 0.01em; }
 
         .pwa-status-pill {
             font-size: 0.62rem;
             font-weight: 700;
-            padding: 2px 7px;
+            padding: 2px 8px;
             border-radius: 999px;
             background: var(--md-sys-color-primary-container);
             color: var(--md-sys-color-on-primary-container);
@@ -206,7 +237,7 @@
             cursor: pointer;
             display: none;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
         }
         .btn-install-pwa:hover {
             filter: brightness(0.95);
@@ -231,7 +262,7 @@
             align-items: center;
             justify-content: center;
             font-weight: 600;
-            gap: 4px;
+            gap: 6px;
         }
         .btn-toggle-actions:hover {
             filter: brightness(0.96);
@@ -274,6 +305,7 @@
             display: inline-flex !important;
             align-items: center !important;
             justify-content: center !important;
+            gap: 5px !important;
             box-sizing: border-box !important;
             border-radius: 8px !important;
         }
@@ -370,7 +402,7 @@
 
         .card { 
             background: var(--md-sys-color-surface); 
-            padding: 10px; 
+            padding: 12px; 
             border-radius: 14px; 
             border: 1px solid var(--md-sys-color-surface-variant);
             box-shadow: var(--card-shadow);
@@ -389,26 +421,28 @@
             font-weight: 700;
         }
 
-        /* Order Action Rows Styling */
-        .order-controls-grid {
+        /* Clean Flex Stack Inside Order Panel (No <br> spacing hacks) */
+        .order-panel-stack {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 10px;
             width: 100%;
         }
-        .order-action-row-1 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-            width: 100%;
-        }
-        .order-action-row-3 {
+
+        /* Top Action Bar in Order Tab: Saved Orders, Save, Clear, Import Excel */
+        .order-action-bar-top {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 6px;
             width: 100%;
         }
-        .btn-order-primary-row {
+        @media (min-width: 600px) {
+            .order-action-bar-top {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .btn-order-secondary {
             width: 100%;
             height: 36px;
             min-height: 36px;
@@ -426,35 +460,96 @@
             padding: 0 8px;
             white-space: nowrap;
         }
-        .btn-order-primary-row:hover {
+        .btn-order-secondary:hover {
             filter: brightness(0.96);
         }
-        .btn-order-primary-row:active {
+        .btn-order-secondary:active {
             transform: scale(0.98);
         }
 
-        .btn-order-share-row {
+        .btn-order-tonal {
             width: 100%;
-            height: 34px;
-            min-height: 34px;
+            height: 36px;
+            min-height: 36px;
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            border: 1px solid var(--md-sys-color-accent-container);
+            border-radius: 8px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            padding: 0 8px;
+            margin: 0;
+            text-transform: none;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+        }
+        .btn-order-tonal:hover {
+            filter: brightness(0.96);
+        }
+        .btn-order-tonal:active {
+            transform: scale(0.98);
+        }
+
+        /* Bottom Action Row: Primary Solid CTA (Share Excel) + Tonal Secondary (Labels) */
+        .order-action-bar-bottom {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            width: 100%;
+        }
+        .btn-order-primary-cta {
+            width: 100%;
+            height: 38px;
+            min-height: 38px;
             background: var(--md-sys-color-primary);
             color: #ffffff;
             border: none;
             border-radius: 8px;
-            font-size: 0.72rem;
-            font-weight: 600;
+            font-size: 0.76rem;
+            font-weight: 700;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
+            gap: 6px;
             cursor: pointer;
-            padding: 0 6px;
+            padding: 0 10px;
             white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
         }
-        .btn-order-share-row:hover {
+        .btn-order-primary-cta:hover {
             filter: brightness(1.1);
         }
-        .btn-order-share-row:active {
+        .btn-order-primary-cta:active {
+            transform: scale(0.98);
+        }
+
+        .btn-order-secondary-cta {
+            width: 100%;
+            height: 38px;
+            min-height: 38px;
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            border: 1px solid var(--md-sys-color-accent-container);
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            padding: 0 10px;
+            white-space: nowrap;
+        }
+        .btn-order-secondary-cta:hover {
+            filter: brightness(0.96);
+        }
+        .btn-order-secondary-cta:active {
             transform: scale(0.98);
         }
 
@@ -494,7 +589,7 @@
             position: absolute;
             top: 40px;
             left: 0;
-            min-width: 210px;
+            min-width: 220px;
             max-height: 220px;
             overflow-y: auto;
             background: var(--md-sys-color-surface);
@@ -521,11 +616,13 @@
             background: transparent;
             border: none;
             color: var(--md-sys-color-error);
-            font-size: 0.8rem;
             cursor: pointer;
-            padding: 2px 5px;
+            padding: 3px 5px;
             border-radius: 4px;
             line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
         .saved-order-delete-btn:hover { background: var(--md-sys-color-error-container); }
 
@@ -547,7 +644,7 @@
             width: 100%;
             height: 38px;
             padding-right: 74px;
-            padding-left: 32px;
+            padding-left: 34px;
             border-radius: 8px;
             border: 1px solid var(--md-sys-color-outline);
             background-color: var(--md-sys-color-surface);
@@ -562,7 +659,6 @@
             pointer-events: none;
             display: flex;
             align-items: center;
-            font-size: 0.8rem;
         }
         .btn-clear-search {
             position: absolute;
@@ -579,7 +675,6 @@
             align-items: center;
             justify-content: center;
             color: var(--md-sys-color-text-secondary);
-            font-size: 0.7rem;
         }
         .btn-scan-barcode {
             position: absolute;
@@ -595,10 +690,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            color: var(--md-sys-color-primary);
         }
-        .btn-scan-barcode svg { width: 18px; height: 18px; fill: var(--md-sys-color-primary); }
 
-        /* Tab Header Row with Import Excel + Grand Total on Right (Equal Width) */
+        /* Unified Single-Line Tab Header Bar with Grand Total Pill on Right */
         .tab-header-bar {
             display: flex;
             align-items: center;
@@ -606,17 +701,21 @@
             border-bottom: 1px solid var(--md-sys-color-surface-variant);
             margin-bottom: 10px;
             gap: 8px;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
         }
         .tab-container {
             display: flex;
-            gap: 4px;
+            gap: 2px;
             overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .tab-container::-webkit-scrollbar {
+            display: none;
         }
         .tab-btn {
             background: transparent;
             border: none;
-            padding: 8px 12px; 
+            padding: 8px 10px; 
             font-size: 0.75rem;
             font-weight: 600;
             color: var(--md-sys-color-text-secondary);
@@ -626,7 +725,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
+            gap: 5px;
             white-space: nowrap;
         }
         .tab-btn.active { color: var(--md-sys-color-accent); font-weight: 700; }
@@ -643,51 +742,13 @@
             background: var(--md-sys-color-accent-container);
             color: var(--md-sys-color-accent);
             font-size: 0.65rem;
-            padding: 1px 5px;
+            padding: 1px 6px;
             border-radius: 10px;
             font-weight: 700;
         }
 
-        .header-right-tools {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 6px;
-            align-items: stretch;
-            margin-bottom: 4px;
-        }
-
-        .btn-header-import-excel {
-            width: 100%;
-            min-width: 124px;
-            height: 32px;
-            background: var(--md-sys-color-accent);
-            color: #ffffff;
-            border: 1px solid var(--md-sys-color-accent);
-            padding: 0 10px;
-            border-radius: 8px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            cursor: pointer;
-            margin: 0;
-            text-transform: none;
-            letter-spacing: 0.01em;
-            white-space: nowrap;
-        }
-        .btn-header-import-excel:hover {
-            filter: brightness(0.95);
-        }
-        .btn-header-import-excel:active {
-            transform: scale(0.98);
-        }
-
         .header-grand-total-badge {
-            width: 100%;
-            min-width: 124px;
-            height: 32px;
+            height: 30px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -696,11 +757,12 @@
             border: 1px solid var(--md-sys-color-accent-container);
             padding: 0 10px;
             border-radius: 8px;
-            margin: 0;
+            margin-bottom: 3px;
             white-space: nowrap;
+            flex-shrink: 0;
         }
         .header-grand-total-label {
-            font-size: 0.65rem;
+            font-size: 0.64rem;
             text-transform: uppercase;
             color: var(--md-sys-color-on-primary-container);
             font-weight: 700;
@@ -765,6 +827,10 @@
             font-weight: 600;
             cursor: pointer;
             border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
         }
         
         #scanStatus { text-align: center; font-weight: 600; margin-bottom: 8px; min-height: 16px; font-size: 0.75rem; }
@@ -779,30 +845,6 @@
             box-shadow: var(--card-shadow);
             text-align: center;
             flex: 0 0 auto;
-        }
-
-        .order-tab-header {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-bottom: 10px;
-            padding-bottom: 10px;
-            border-bottom: 1px dashed var(--md-sys-color-surface-variant);
-        }
-        .order-tab-title-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .order-tab-title { font-size: 0.8rem; font-weight: 700; color: var(--md-sys-color-primary); }
-        .swipe-hint-badge {
-            font-size: 0.65rem;
-            color: var(--md-sys-color-text-secondary);
-            font-weight: 600;
-            background: var(--md-sys-color-bg);
-            padding: 2px 7px;
-            border-radius: 6px;
         }
 
         .table-container, .inventory-table-container { 
@@ -919,16 +961,25 @@
             top: 0;
             z-index: 10;
             display: grid;
-            grid-template-columns: 36px 1fr 112px;
+            grid-template-columns: 34px 1fr 114px;
             align-items: center;
             background: var(--md-sys-color-bg);
-            padding: 8px 10px;
+            padding: 7px 10px;
             font-size: 0.65rem;
             font-weight: 700;
             color: var(--md-sys-color-text-secondary);
             text-transform: uppercase;
             letter-spacing: 0.04em;
             border-bottom: 1px solid var(--md-sys-color-surface-variant);
+        }
+        .swipe-hint-inline {
+            font-size: 0.62rem;
+            font-weight: 600;
+            color: var(--md-sys-color-text-secondary);
+            text-transform: none;
+            letter-spacing: normal;
+            margin-left: 6px;
+            opacity: 0.85;
         }
         .swipe-order-row {
             position: relative;
@@ -957,7 +1008,7 @@
         .swipe-delete-action-cue {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             opacity: 0.65;
             transform: scale(0.92);
             transition: opacity 0.15s ease, transform 0.15s ease;
@@ -970,7 +1021,7 @@
             position: relative;
             z-index: 2;
             display: grid;
-            grid-template-columns: 36px 1fr 112px;
+            grid-template-columns: 34px 1fr 114px;
             align-items: center;
             padding: 8px 10px;
             background: var(--md-sys-color-surface);
@@ -990,7 +1041,7 @@
             font-size: 0.72rem;
         }
 
-        /* Stacked Order List Cells */
+        /* Stacked Order List Cells with Unit Price Context */
         .order-code-desc-cell {
             display: flex;
             flex-direction: column;
@@ -998,11 +1049,26 @@
             padding-right: 8px;
             min-width: 0;
         }
+        .order-code-price-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
         .order-item-code {
             font-weight: 700;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.76rem;
             color: var(--md-sys-color-primary);
+        }
+        .order-unit-price-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.67rem;
+            font-weight: 600;
+            color: var(--md-sys-color-text-secondary);
+            background: var(--md-sys-color-bg);
+            padding: 1px 5px;
+            border-radius: 4px;
         }
         .order-item-desc {
             font-size: 0.73rem;
@@ -1037,7 +1103,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
+            gap: 5px;
         }
         .btn:active { transform: scale(0.98); }
         
@@ -1055,29 +1121,29 @@
         .text-right { text-align: right; }
         .text-center { text-align: center; }
 
-        /* Floating Scroll Arrow Button */
+        /* Floating Scroll Arrow Button (Unobstructed Placement) */
         .floating-scroll-btn {
             position: fixed;
-            bottom: 20px;
-            right: 40px;
-            width: 44px;
-            height: 44px;
+            bottom: 72px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             background: var(--md-sys-color-primary);
             color: #ffffff;
             border: none;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.22);
             cursor: pointer;
             z-index: 2400;
-            display: flex;
+            display: none;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
-            font-weight: 700;
-            transition: transform 0.2s, background-color 0.2s;
+            transition: transform 0.2s, background-color 0.2s, opacity 0.2s;
+            opacity: 0.9;
         }
         .floating-scroll-btn:hover {
             transform: scale(1.08);
+            opacity: 1;
         }
 
         /* Toast Notifications with Undo Button */
@@ -1133,10 +1199,11 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* Unified Custom Modal Dialogs (Confirm & Save Input) */
         .custom-dialog-backdrop {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(15, 23, 42, 0.4);
+            background: rgba(15, 23, 42, 0.45);
             backdrop-filter: blur(3px);
             z-index: 2500;
             display: none;
@@ -1148,13 +1215,24 @@
             background: var(--md-sys-color-surface);
             border-radius: 14px;
             padding: 16px;
-            max-width: 320px;
+            max-width: 340px;
             width: 100%;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.18);
             border: 1px solid var(--md-sys-color-surface-variant);
         }
-        .custom-dialog h4 { margin: 0 0 6px 0; color: var(--md-sys-color-primary); font-size: 0.9rem; }
+        .custom-dialog h4 { margin: 0 0 6px 0; color: var(--md-sys-color-primary); font-size: 0.92rem; }
         .custom-dialog p { margin: 0 0 12px 0; font-size: 0.78rem; color: var(--md-sys-color-text-secondary); line-height: 1.35; }
+        .custom-dialog-input {
+            width: 100%;
+            height: 38px;
+            margin-bottom: 12px;
+            padding: 8px 10px;
+            border: 1px solid var(--md-sys-color-outline);
+            border-radius: 8px;
+            font-size: 0.82rem;
+            color: var(--md-sys-color-primary);
+            background: var(--md-sys-color-bg);
+        }
         .custom-dialog-actions { display: flex; gap: 8px; justify-content: flex-end; }
 
         /* Print Media Query for Thermal / Barcode Sheet Printing */
@@ -1191,19 +1269,25 @@
 <div class="container">
     <div class="header">
         <div class="header-title-group">
-            <h2>📦 ORDER FORM</h2>
+            <span class="header-brand-icon" aria-hidden="true">
+                <svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </span>
+            <h2>ORDER FORM</h2>
             <span class="pwa-status-pill" id="networkStatusPill">Online</span>
         </div>
         
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <button class="btn-install-pwa" id="btnInstallPwa" onclick="triggerPwaInstall()" title="Install Offline App">
-                📲 Install App
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Install App
             </button>
 
             <!-- Actions Dropdown containing Lot, Theme, Font, CSV, and Controls -->
             <div class="header-actions-wrapper">
                 <button class="btn-toggle-actions" id="btnToggleControls" onclick="toggleControlPanel(event)" title="Toggle Action Panel">
-                    ⚙️ Actions ▼
+                    <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Actions
+                    <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 
                 <div class="actions-popover-panel" id="actionsPopoverMenu">
@@ -1253,11 +1337,15 @@
                         </div>
 
                         <!-- Row 3: CSV Import & Export -->
-                        <label class="btn btn-excel ctrl-item" title="Import CSV" style="cursor: pointer;">
-                            📊 Import
+                        <label class="btn btn-excel ctrl-item" title="Import Catalog CSV" style="cursor: pointer;">
+                            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            Import
                             <input type="file" id="csvInput" accept=".csv" style="display:none;" onchange="importCSV(event)">
                         </label>
-                        <button class="btn btn-export-all ctrl-item" onclick="exportInventoryCSV()">💾 Export</button>
+                        <button class="btn btn-export-all ctrl-item" onclick="exportInventoryCSV()">
+                            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Export
+                        </button>
 
                         <!-- Row 4: Columns Dropdown & Clear Catalog -->
                         <div class="columns-panel-wrapper">
@@ -1271,7 +1359,10 @@
                                 </label>
                             </div>
                         </div>
-                        <button class="btn ctrl-item" style="background: var(--md-sys-color-error-container); color: var(--md-sys-color-error);" onclick="confirmClearInventory()">🗑️ Clear</button>
+                        <button class="btn ctrl-item" style="background: var(--md-sys-color-error-container); color: var(--md-sys-color-error);" onclick="confirmClearInventory()">
+                            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                            Clear
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1287,12 +1378,16 @@
 
                 <div class="filter-search-wrapper" id="searchFieldWrapper">
                     <div class="filter-search-container">
-                        <span class="search-icon-prefix">🔍</span>
+                        <span class="search-icon-prefix">
+                            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </span>
                         <input type="text" id="tableFilter" placeholder="Search Code, Name or Barcode..." oninput="debouncedRenderTable()" onkeydown="handleSearchKeydown(event)">
-                        <button class="btn-clear-search" onclick="clearSearchField()" title="Clear Search">✕</button>
+                        <button class="btn-clear-search" onclick="clearSearchField()" title="Clear Search">
+                            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
                         <button class="btn-scan-barcode" onclick="triggerBarcodeScanner()" title="Scan Barcode">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M4 4h3V2H4c-1.1.0-2 .9-2 2v3h2V4zm16-2h-3v2h3v3h2V4c0-1.1-.9-2-2-2zm2 16h-2v3h-3v2h4c1.1 0 2-.9 2-2v-3zM4 17H2v4c1.1.9 2 2 2 2h3v-2H4v-3zM6 6h2v12H6zm3 0h1v12H9zm3 0h2v12h-2zm3 0h3v12h-3zm4 0h1v12h-1z"/>
+                            <svg class="ui-icon-lg" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                                <path d="M4 4h3V2H4c-1.1 0-2 .9-2 2v3h2V4zm16-2h-3v2h3v3h2V4c0-1.1-.9-2-2-2zm2 16h-2v3h-3v2h4c1.1 0 2-.9 2-2v-3zM4 17H2v4c1.1.9 2 2 2 2h3v-2H4v-3zM6 6h2v12H6zm3 0h1v12H9zm3 0h2v12h-2zm3 0h3v12h-3zm4 0h1v12h-1z"/>
                             </svg>
                         </button>
                     </div>
@@ -1301,7 +1396,8 @@
                 <!-- Regular Filter Quick Action Bar -->
                 <div id="regularQuickActionPanel" style="display: none; margin-bottom: 8px;">
                     <button class="btn" style="background: var(--md-sys-color-accent); color: white; width: 100%;" onclick="addAllRegularItems()">
-                        ➕ Add All Filtered Regular Items to Order (Lot-based)
+                        <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        Add All Filtered Regular Items to Order (Lot-based)
                     </button>
                 </div>
 
@@ -1324,65 +1420,77 @@
 
     <div class="workspace-row">
         <div id="targetWorkspaceCard" class="top-full">
-            <div class="card" style="padding-bottom: 10px;">
+            <div class="card">
+                <!-- Unified Single-Line Tab Bar with Grand Total Pill on Right -->
                 <div class="tab-header-bar">
                     <div class="tab-container">
                         <button class="tab-btn active" id="tabOrderBtn" onclick="switchWorkspaceTab('order')">
-                            📋 Order <span class="tab-badge" id="orderCountBadge">0</span>
+                            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+                            Order <span class="tab-badge" id="orderCountBadge">0</span>
                         </button>
-                        <button class="tab-btn" id="tabEntryBtn" onclick="switchWorkspaceTab('entry')">➕ Product</button>
-                        <button class="tab-btn" id="tabToolkitBtn" onclick="switchWorkspaceTab('toolkit')">🖨️ Barcode</button>
+                        <button class="tab-btn" id="tabEntryBtn" onclick="switchWorkspaceTab('entry')">
+                            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Product
+                        </button>
+                        <button class="tab-btn" id="tabToolkitBtn" onclick="switchWorkspaceTab('toolkit')">
+                            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                            Barcode
+                        </button>
                     </div>
-                    <div class="header-right-tools">
-                        <label class="btn-header-import-excel" title="Import Order Excel (.xlsx / .xls / .csv)">
-                            📥 Import Excel
-                            <input type="file" id="orderExcelInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importOrderExcel(event)">
-                        </label>
-                        <div class="header-grand-total-badge" title="Grand Total (incl. 5% VAT)">
-                            <span class="header-grand-total-label">Grand Total:</span>
-                            <span class="header-grand-total-val" id="footerGrandTotalVal">0.00</span>
-                        </div>
+                    <div class="header-grand-total-badge" title="Grand Total (incl. 5% VAT)">
+                        <span class="header-grand-total-label">Total:</span>
+                        <span class="header-grand-total-val" id="footerGrandTotalVal">0.00</span>
                     </div>
                 </div>
                 
                 <div id="orderTabPanel" class="tab-panel active">
-                    <div class="order-tab-header">
-                        <div class="order-tab-title-row">
-                            <span class="order-tab-title">Procurement Order Items</span>
-                            <span class="swipe-hint-badge">⇄ Slide row to delete</span>
-                        </div>
-                        <div class="order-controls-grid">
-                            <!-- Row 1: Saved Orders, Save, Clear (Same Width & Styling) -->
-                            <div class="order-action-row-1">
-                                <div class="saved-orders-dropdown-wrap">
-                                    <div class="saved-orders-trigger" onclick="toggleSavedOrdersPanel(event)">
-                                        <span id="savedOrdersTriggerLabel">📂 Saved Orders</span>
-                                    </div>
-                                    <div class="saved-orders-panel" id="savedOrdersMenuPanel">
-                                        <div id="savedOrdersListContainer"></div>
-                                    </div>
+                    <div class="order-panel-stack">
+                        <!-- Top Order Action Bar: Saved Orders, Save, Clear, Import Excel -->
+                        <div class="order-action-bar-top">
+                            <div class="saved-orders-dropdown-wrap">
+                                <div class="saved-orders-trigger" onclick="toggleSavedOrdersPanel(event)">
+                                    <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                                    <span id="savedOrdersTriggerLabel">Saved Orders</span>
                                 </div>
-                                <button class="btn-order-primary-row" onclick="promptSaveCurrentOrder()">💾 Save</button>
-                                <button class="btn-order-primary-row" onclick="confirmClearTransactions()">🗑️ Clear</button>
+                                <div class="saved-orders-panel" id="savedOrdersMenuPanel">
+                                    <div id="savedOrdersListContainer"></div>
+                                </div>
                             </div>
+                            <button class="btn-order-secondary" onclick="promptSaveCurrentOrder()">
+                                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                                Save
+                            </button>
+                            <button class="btn-order-secondary" onclick="confirmClearTransactions()">
+                                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                                Clear
+                            </button>
+                            <label class="btn-order-tonal" title="Import Order Excel (.xlsx / .xls / .csv)">
+                                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                Import Excel
+                                <input type="file" id="orderExcelInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importOrderExcel(event)">
+                            </label>
                         </div>
-                    </div>
-                    <div class="order-list-container" id="transactionTable">
-                        <div class="order-list-header">
-                            <div class="text-center">#</div>
-                            <div>Code / Description</div>
-                            <div class="text-center">Qty / Total</div>
+
+                        <!-- Swipeable Order List -->
+                        <div class="order-list-container" id="transactionTable">
+                            <div class="order-list-header">
+                                <div class="text-center">#</div>
+                                <div>Code / Description <span class="swipe-hint-inline">· Slide to delete</span></div>
+                                <div class="text-center">Qty / Total</div>
+                            </div>
+                            <div id="transactionListBody"></div>
                         </div>
-                        <div id="transactionListBody">
-                        
-                        </div>
-                    </div>
-                    <br>
-                    <div>	
-                        <!-- Share Excel & Print Order Barcodes -->
-                        <div class="order-action-row-3">
-                            <button class="btn-order-share-row" onclick="shareOrderSummary()" title="Share Order as Excel (.xlsx)">📤 Share</button>
-                            <button class="btn-order-share-row" onclick="sendOrderToBarcodeLabels()" title="Load Order Items into Barcode Label Printer">🏷️ Labels</button>
+
+                        <!-- Bottom Action Bar: Primary CTA (Share Excel) + Secondary Tonal CTA (Labels) -->
+                        <div class="order-action-bar-bottom">
+                            <button class="btn-order-primary-cta" onclick="shareOrderSummary()" title="Share Order as Excel (.xlsx)">
+                                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                                Share Excel
+                            </button>
+                            <button class="btn-order-secondary-cta" onclick="sendOrderToBarcodeLabels()" title="Load Order Items into Barcode Label Printer">
+                                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                                Print Labels
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -1417,9 +1525,13 @@
                     <div style="display: flex; flex-direction: column; gap: 10px;">
                         
                         <div class="header-controls-left" style="gap: 8px; width:100%; display: flex;">
-                            <button id="btnToggleToolkitScanner" class="camera-btn" style="flex: 2; margin-bottom:0;" onclick="toggleToolkitScanner()">📷 Start Scanner</button>
-                            <label class="btn btn-excel" style="flex: 1; height:38px; min-height:38px;" title="Import Column F">
-                                📊 Import Col F
+                            <button id="btnToggleToolkitScanner" class="camera-btn" style="flex: 2; margin-bottom:0;" onclick="toggleToolkitScanner()">
+                                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                Start Scanner
+                            </button>
+                            <label class="btn btn-excel" style="flex: 1; height:38px; min-height:38px; cursor:pointer;" title="Import Column F">
+                                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                Import Col F
                                 <input type="file" id="toolkitExcelInput" accept=".csv,.txt" style="display:none;" onchange="importToolkitFile(event)">
                             </label>
                         </div>
@@ -1433,9 +1545,16 @@
                         </div>
                         
                         <div class="header-controls-left" style="gap: 8px; display: flex; flex-wrap: wrap;">
-                            <button class="btn btn-save" style="flex: 2; height: 38px; background: var(--md-sys-color-accent);" onclick="generateBarcodes()">⚙️ Render Barcodes</button>
-                            <button class="btn btn-excel" style="flex: 1; height: 38px;" onclick="printBarcodes()">🖨️ Print</button>
-                            <button class="btn" style="flex: 1; height: 38px; background: var(--md-sys-color-error-container); color: var(--md-sys-color-error);" onclick="clearToolkitBox()">🗑️ Reset</button>
+                            <button class="btn btn-save" style="flex: 2; height: 38px; background: var(--md-sys-color-accent);" onclick="generateBarcodes()">
+                                Render Barcodes
+                            </button>
+                            <button class="btn btn-excel" style="flex: 1; height: 38px;" onclick="printBarcodes()">
+                                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                                Print
+                            </button>
+                            <button class="btn" style="flex: 1; height: 38px; background: var(--md-sys-color-error-container); color: var(--md-sys-color-error);" onclick="clearToolkitBox()">
+                                Reset
+                            </button>
                         </div>
 
                         <div id="toolkitOutput"></div>
@@ -1448,7 +1567,9 @@
 </div>
 
 <!-- Floating Scroll Arrow Button -->
-<button id="floatingScrollBtn" class="floating-scroll-btn" onclick="handleFloatingScroll()" title="Scroll">↓</button>
+<button id="floatingScrollBtn" class="floating-scroll-btn" onclick="handleFloatingScroll()" title="Scroll">
+    <svg id="floatingScrollIcon" class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+</button>
 
 <div id="toastContainer"></div>
 
@@ -1464,11 +1585,24 @@
     </div>
 </div>
 
+<!-- Custom Save Order Input Modal Dialog -->
+<div class="custom-dialog-backdrop" id="saveOrderDialogBackdrop">
+    <div class="custom-dialog">
+        <h4>Save Current Order</h4>
+        <p>Enter a name to save this order list for quick loading later:</p>
+        <input type="text" id="saveOrderNameInput" class="custom-dialog-input" placeholder="e.g. Weekly_Restock" onkeydown="handleSaveOrderKeydown(event)">
+        <div class="custom-dialog-actions">
+            <button class="btn" style="background: var(--md-sys-color-surface-variant);" onclick="closeSaveOrderDialog(false)">Cancel</button>
+            <button class="btn" style="background: var(--md-sys-color-primary); color: #fff;" onclick="closeSaveOrderDialog(true)">Save Order</button>
+        </div>
+    </div>
+</div>
+
 <div id="scannerModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(4px); z-index: 2000; flex-direction: column; align-items: center; justify-content: center;">
     <div style="width: 88%; max-width: 360px; background: var(--md-sys-color-surface); border-radius: 14px; padding: 14px; box-sizing: border-box;">
         <h4 style="margin: 0 0 10px 0; color: var(--md-sys-color-primary); font-size: 0.85rem; text-transform: uppercase;">Scan Barcode</h4>
         <div id="interactive-reader" style="width: 100%; border-radius: 8px; overflow: hidden; background: #000;"></div>
-        <button class="btn" style="width: 100%; margin-top: 10px; background: var(--md-sys-color-error-container); color: var(--md-sys-color-error);" onclick="closeBarcodeScanner()">✕ Cancel</button>
+        <button class="btn" style="width: 100%; margin-top: 10px; background: var(--md-sys-color-error-container); color: var(--md-sys-color-error);" onclick="closeBarcodeScanner()">Cancel</button>
     </div>
 </div>
 
@@ -1485,6 +1619,17 @@
     let visibleColumns = {
         id: false,
         actions: false
+    };
+
+    const SVG_ICONS = {
+        plus: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+        edit: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+        trash: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
+        close: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+        arrowDown: '<svg class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>',
+        arrowUp: '<svg class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>',
+        camera: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+        stop: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
     };
 
     const elements = {
@@ -1533,7 +1678,7 @@
 
     function initOfflinePWA() {
         try {
-            const svgIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#006039"/><text x="96" y="122" font-size="92" text-anchor="middle" fill="#ffffff">📦</text></svg>';
+            const svgIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#006039"/><path d="M138 74a8 8 0 0 0-4-6.9l-34-19.6a8 8 0 0 0-8 0L58 67.1A8 8 0 0 0 54 74v44a8 8 0 0 0 4 6.9l34 19.6a8 8 0 0 0 8 0l34-19.6a8 8 0 0 0 4-6.9Z" fill="none" stroke="#ffffff" stroke-width="10"/><path d="M55 70l41 24 41-24M96 146V94" fill="none" stroke="#ffffff" stroke-width="10"/></svg>';
             const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgIcon)));
             const manifestObj = {
                 name: "Order Form & Inventory Manager",
@@ -1667,8 +1812,15 @@
 
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape") {
+                const saveBackdrop = document.getElementById('saveOrderDialogBackdrop');
+                const confirmBackdrop = document.getElementById('confirmDialogBackdrop');
                 const scannerModal = document.getElementById('scannerModal');
-                if (scannerModal && scannerModal.style.display === 'flex') {
+
+                if (saveBackdrop && saveBackdrop.style.display === 'flex') {
+                    closeSaveOrderDialog(false);
+                } else if (confirmBackdrop && confirmBackdrop.style.display === 'flex') {
+                    closeConfirmDialog(false);
+                } else if (scannerModal && scannerModal.style.display === 'flex') {
                     closeBarcodeScanner();
                 } else if (toolkitLiveScanner) {
                     stopToolkitScanner();
@@ -1786,19 +1938,20 @@
 
     function updateFloatingScrollButton() {
         const btn = document.getElementById('floatingScrollBtn');
+        const icon = document.getElementById('floatingScrollIcon');
         if (!btn) return;
         const totalScrollable = document.documentElement.scrollHeight - window.innerHeight;
-        if (totalScrollable <= 0) {
+        if (totalScrollable <= 40) {
             btn.style.display = 'none';
             return;
         }
         btn.style.display = 'flex';
         const scrollMiddle = totalScrollable / 2;
         if (window.scrollY < scrollMiddle) {
-            btn.innerText = '↓';
+            if (icon) icon.outerHTML = '<svg id="floatingScrollIcon" class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>';
             btn.title = 'Scroll to bottom';
         } else {
-            btn.innerText = '↑';
+            if (icon) icon.outerHTML = '<svg id="floatingScrollIcon" class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>';
             btn.title = 'Scroll to top';
         }
     }
@@ -2003,13 +2156,13 @@
                                     <span style="color:var(--price-highlight-text); font-weight:700;">${priceNum}</span> | ${rspNum} (${stockVal})
                                 </span>
                             </div>
-                            <button class="btn btn-plus" title="Add to Order" onclick="addTrans('${i.code}')">➕</button>
+                            <button class="btn btn-plus" title="Add to Order" onclick="addTrans('${i.code}')">${SVG_ICONS.plus}</button>
                         </div>
                     </td>
                     <td class="col-actions" style="display: ${actionsStyle};">
                         <div class="action-cell">
-                            <button class="btn btn-edit" title="Edit" onclick="editItem('${i.barcode}')">✏️</button>
-                            <button class="btn btn-delete" title="Delete" onclick="delItem(${i.uniqueRef})">🗑️</button>
+                            <button class="btn btn-edit" title="Edit" onclick="editItem('${i.barcode}')">${SVG_ICONS.edit}</button>
+                            <button class="btn btn-delete" title="Delete" onclick="delItem(${i.uniqueRef})">${SVG_ICONS.trash}</button>
                         </div>
                     </td>
                 </tr>`;
@@ -2117,8 +2270,8 @@
 
         if (!transactions.length) {
             elements.transactionListBody.innerHTML = `
-                <div style="padding: 18px 12px; text-align: center; font-size: 0.75rem; color: var(--md-sys-color-text-secondary);">
-                    No items in order yet. Tap ➕ on a product above to add.
+                <div style="padding: 20px 12px; text-align: center; font-size: 0.75rem; color: var(--md-sys-color-text-secondary);">
+                    No items in order yet. Tap + on a product above or use Import Excel.
                 </div>`;
             calculateGrandTotal();
             return;
@@ -2132,13 +2285,16 @@
             return `
                 <div class="swipe-order-row" data-ref="${t.ref}">
                     <div class="swipe-delete-bg">
-                        <span class="swipe-delete-action-cue">🗑️ Delete</span>
-                        <span class="swipe-delete-action-cue">Delete 🗑️</span>
+                        <span class="swipe-delete-action-cue">${SVG_ICONS.trash} Delete</span>
+                        <span class="swipe-delete-action-cue">Delete ${SVG_ICONS.trash}</span>
                     </div>
                     <div class="swipe-order-content">
                         <div class="order-row-index">${index + 1}</div>
                         <div class="order-code-desc-cell">
-                            <span class="order-item-code">${t.code}</span>
+                            <div class="order-code-price-row">
+                                <span class="order-item-code">${t.code}</span>
+                                <span class="order-unit-price-tag">@ ${unitPrice.toFixed(2)}</span>
+                            </div>
                             <span class="order-item-desc">${t.desc}</span>
                         </div>
                         <div class="order-qty-total-cell">
@@ -2386,7 +2542,6 @@
         showToast(`Excel file "${fileName}" downloaded!`, "success");
     }
 
-
     function sendOrderToBarcodeLabels() {
         if (!transactions.length) {
             showToast("Order is empty!", "error");
@@ -2425,19 +2580,48 @@
         window.print();
     }
 
+    // Custom Save Order Modal Dialog (Replaces native window.prompt)
     function promptSaveCurrentOrder() {
         if (!transactions.length) {
             showToast("Order is empty!", "error");
             return;
         }
-        let orderName = prompt("Enter a name for this saved order:", "Order_" + new Date().toLocaleDateString());
-        if (!orderName) return;
-        orderName = orderName.trim();
-        
+        const backdrop = document.getElementById('saveOrderDialogBackdrop');
+        const input = document.getElementById('saveOrderNameInput');
+        if (!backdrop || !input) return;
+
+        input.value = "Order_" + new Date().toLocaleDateString();
+        backdrop.style.display = 'flex';
+        setTimeout(() => {
+            input.focus();
+            input.select();
+        }, 40);
+    }
+
+    function handleSaveOrderKeydown(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            closeSaveOrderDialog(true);
+        }
+    }
+
+    function closeSaveOrderDialog(shouldSave) {
+        const backdrop = document.getElementById('saveOrderDialogBackdrop');
+        const input = document.getElementById('saveOrderNameInput');
+        if (backdrop) backdrop.style.display = 'none';
+
+        if (!shouldSave || !input) return;
+
+        const orderName = input.value.trim();
+        if (!orderName) {
+            showToast("Please enter an order name", "error");
+            return;
+        }
+
         savedOrdersMap[orderName] = JSON.parse(JSON.stringify(transactions));
         localStorage.setItem('flamingo_saved_orders_map', JSON.stringify(savedOrdersMap));
         updateSavedOrdersDropdown();
-        showToast(`Order "${orderName}" saved successfully!`, "success");
+        showToast(`Order "${orderName}" saved!`, "success");
     }
 
     function updateSavedOrdersDropdown() {
@@ -2454,7 +2638,7 @@
             html += `
                 <div class="saved-order-row">
                     <span class="saved-order-name" onclick="loadSavedOrder('${k.replace(/'/g, "\\'")}')" title="Click to load">${k} (${savedOrdersMap[k].length})</span>
-                    <button class="saved-order-delete-btn" title="Delete Saved Order" onclick="deleteSavedOrder(event, '${k.replace(/'/g, "\\'")}')">✕</button>
+                    <button class="saved-order-delete-btn" title="Delete Saved Order" onclick="deleteSavedOrder(event, '${k.replace(/'/g, "\\'")}')">${SVG_ICONS.close}</button>
                 </div>`;
         });
         elements.savedOrdersListContainer.innerHTML = html;
@@ -2520,7 +2704,6 @@
                     return;
                 }
 
-                // Auto-detect header row (supports Code, Description, Qty/Quantity or headerless 3-column sheets)
                 let startRow = 0;
                 let codeCol = 0;
                 let descCol = 1;
@@ -2688,7 +2871,7 @@
         }
 
         readerElement.style.display = "block";
-        btn.innerText = "🛑 Stop Camera";
+        btn.innerHTML = `${SVG_ICONS.stop} Stop Camera`;
         btn.style.backgroundColor = "var(--md-sys-color-error)";
         scanStatus.innerText = "Position barcode within viewfinder...";
 
@@ -2725,7 +2908,7 @@
         const readerElement = document.getElementById('toolkitLiveReader');
         const btn = document.getElementById('btnToggleToolkitScanner');
         
-        btn.innerText = "📷 Start Scanner";
+        btn.innerHTML = `${SVG_ICONS.camera} Start Scanner`;
         btn.style.backgroundColor = "var(--md-sys-color-accent)";
         scanStatus.innerText = "";
         readerElement.style.display = "none";
