@@ -933,8 +933,57 @@
         
         #scanStatus { text-align: center; font-weight: 600; margin-bottom: 8px; min-height: 16px; font-size: 0.75rem; }
         #toolkitLiveReader { width: 100%; max-width: 380px; margin: 0 auto 8px auto; border-radius: 10px; overflow: hidden; background: #000; display: none; border: 1px solid var(--md-sys-color-outline); }
-        #toolkitOutput { display: flex; flex-direction: row; align-items: center; overflow-x: auto; gap: 10px; padding: 6px 2px 10px 2px; }
-        
+
+        /* Barcode Carousel Wrapper & Controls */
+        .barcode-carousel-wrapper {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px;
+            background: var(--md-sys-color-bg);
+            border: 1px solid var(--md-sys-color-surface-variant);
+            border-radius: 10px;
+        }
+        .barcode-carousel-wrapper.active {
+            display: flex;
+        }
+        .carousel-nav-btn {
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 8px;
+            border: 1px solid var(--md-sys-color-outline);
+            background: var(--md-sys-color-surface);
+            color: var(--md-sys-color-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .carousel-nav-btn:hover:not(:disabled) {
+            background: var(--md-sys-color-surface-variant);
+        }
+        .carousel-nav-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+        .carousel-stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            overflow: hidden;
+        }
+        #toolkitOutput {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
         .barcode-container {
             background: #fff;
             padding: 8px;
@@ -942,7 +991,22 @@
             border: 1px solid var(--md-sys-color-surface-variant);
             box-shadow: var(--card-shadow);
             text-align: center;
-            flex: 0 0 auto;
+            display: none;
+            max-width: 100%;
+        }
+        .barcode-container.active-slide {
+            display: block;
+        }
+        .barcode-container svg {
+            max-width: 100%;
+            height: auto;
+        }
+        .carousel-counter {
+            margin-top: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--md-sys-color-text-secondary);
         }
 
         .table-container, .inventory-table-container { 
@@ -1352,28 +1416,6 @@
         }
         .custom-dialog-actions { display: flex; gap: 8px; justify-content: flex-end; }
 
-        /* Print Media Query for Thermal / Barcode Sheet Printing */
-        @media print {
-            body * { visibility: hidden; }
-            #toolkitOutput, #toolkitOutput * { visibility: visible; }
-            #toolkitOutput {
-                position: fixed;
-                left: 0;
-                top: 0;
-                width: 100%;
-                display: flex;
-                flex-wrap: wrap;
-                gap: 8px;
-                padding: 4mm;
-                background: #fff;
-            }
-            .barcode-container {
-                box-shadow: none !important;
-                border: 1px solid #cbd5e1 !important;
-                page-break-inside: avoid;
-            }
-        }
-
         @media (min-width: 768px) {
             body { padding: 14px; }
             .form-grid { flex-direction: row; flex-wrap: wrap; }
@@ -1613,15 +1655,15 @@
                             <span>VAT 5%: <strong id="summaryVat">0.00</strong></span>
                         </div>
 
-                        <!-- Bottom Action Bar: Primary CTA (Download Excel) + Secondary Tonal CTA (Print Labels) -->
+                        <!-- Bottom Action Bar: Primary CTA (Download Excel) + Secondary Tonal CTA (Barcode Labels) -->
                         <div class="order-action-bar-bottom">
                             <button class="btn-order-primary-cta" onclick="promptDownloadOrderExcel()" title="Download Order as Excel (.xlsx)">
                                 <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                                 Download Excel
                             </button>
-                            <button class="btn-order-secondary-cta" onclick="sendOrderToBarcodeLabels()" title="Load Order Items into Barcode Label Printer">
+                            <button class="btn-order-secondary-cta" onclick="sendOrderToBarcodeLabels()" title="Load Order Items into Barcode Viewer">
                                 <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-                                Print Labels
+                                View Barcodes
                             </button>
                         </div>
                     </div>
@@ -1656,17 +1698,10 @@
                 <div id="toolkitTabPanel" class="tab-panel">
                     <div style="display: flex; flex-direction: column; gap: 10px;">
                         
-                        <div class="header-controls-left" style="gap: 8px; width:100%; display: flex;">
-                            <button id="btnToggleToolkitScanner" class="camera-btn" style="flex: 2; margin-bottom:0;" onclick="toggleToolkitScanner()">
-                                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                                Start Scanner
-                            </button>
-                            <label class="btn btn-excel" style="flex: 1; height:38px; min-height:38px; cursor:pointer;" title="Import Column F from Excel/CSV">
-                                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                                Import Col F
-                                <input type="file" id="toolkitExcelInput" accept=".xlsx,.xls,.csv,.txt" style="display:none;" onchange="importToolkitFile(event)">
-                            </label>
-                        </div>
+                        <button id="btnToggleToolkitScanner" class="camera-btn" style="width: 100%; margin-bottom: 0;" onclick="toggleToolkitScanner()">
+                            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                            Start Scanner
+                        </button>
                         
                         <div id="toolkitLiveReader"></div>
                         <div id="scanStatus"></div>
@@ -1676,20 +1711,29 @@
                             <textarea id="barcodeInput" rows="3" placeholder="Scanned items appear here..."></textarea>
                         </div>
                         
-                        <div class="header-controls-left" style="gap: 8px; display: flex; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 8px;">
                             <button class="btn btn-save" style="flex: 2; height: 38px; background: var(--md-sys-color-accent); color: var(--md-sys-color-primary-contrast);" onclick="generateBarcodes()">
                                 Render Barcodes
-                            </button>
-                            <button class="btn btn-excel" style="flex: 1; height: 38px;" onclick="printBarcodes()">
-                                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                                Print
                             </button>
                             <button class="btn" style="flex: 1; height: 38px; background: var(--md-sys-color-error-container); color: var(--md-sys-color-error);" onclick="clearToolkitBox()">
                                 Reset
                             </button>
                         </div>
 
-                        <div id="toolkitOutput"></div>
+                        <div id="barcodeCarouselWrapper" class="barcode-carousel-wrapper">
+                            <button type="button" id="btnPrevBarcode" class="carousel-nav-btn" onclick="navigateBarcodeCarousel(-1)" title="Previous Barcode" aria-label="Previous Barcode">
+                                <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                            </button>
+
+                            <div class="carousel-stage">
+                                <div id="toolkitOutput"></div>
+                                <div id="barcodeCarouselCounter" class="carousel-counter">0 / 0</div>
+                            </div>
+
+                            <button type="button" id="btnNextBarcode" class="carousel-nav-btn" onclick="navigateBarcodeCarousel(1)" title="Next Barcode" aria-label="Next Barcode">
+                                <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -1760,6 +1804,8 @@
     let pendingConfirmCallback = null;
     let lastDeletedStack = [];
     let deferredPwaPrompt = null;
+    let currentBarcodeSlideIndex = 0;
+    let scanAudioCtx = null;
 
     let visibleColumns = {
         id: false,
@@ -1800,7 +1846,6 @@
         catalogCountPill: document.getElementById('catalogCountPill'),
         catalogExcelInput: document.getElementById('catalogExcelInput'),
         orderExcelInput: document.getElementById('orderExcelInput'),
-        toolkitExcelInput: document.getElementById('toolkitExcelInput'),
         themeSelector: document.getElementById('themeSelector'),
         fontSelector: document.getElementById('fontSelector'),
         orderCountBadge: document.getElementById('orderCountBadge'),
@@ -1827,6 +1872,36 @@
     let toolkitLiveScanner = null;
     let lastScannedCode = "";
     let throttleTimeout = null;
+
+    function playScanBeep() {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            if (!scanAudioCtx) {
+                scanAudioCtx = new AudioCtx();
+            }
+            if (scanAudioCtx.state === 'suspended') {
+                scanAudioCtx.resume();
+            }
+
+            const osc = scanAudioCtx.createOscillator();
+            const gain = scanAudioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1046.5, scanAudioCtx.currentTime);
+            osc.frequency.setValueAtTime(1318.5, scanAudioCtx.currentTime + 0.06);
+
+            gain.gain.setValueAtTime(0.001, scanAudioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.22, scanAudioCtx.currentTime + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, scanAudioCtx.currentTime + 0.14);
+
+            osc.connect(gain);
+            gain.connect(scanAudioCtx.destination);
+
+            osc.start(scanAudioCtx.currentTime);
+            osc.stop(scanAudioCtx.currentTime + 0.15);
+        } catch (e) {}
+    }
 
     function escapeHTML(str) {
         if (str === null || str === undefined) return "";
@@ -2849,19 +2924,7 @@
         switchWorkspaceTab('toolkit');
         toolkitTextarea.value = labelCodes.join('\n') + '\n';
         generateBarcodes();
-        showToast(`Loaded ${labelCodes.length} order barcodes for printing`, "success");
-    }
-
-    function printBarcodes() {
-        const outputDiv = document.getElementById('toolkitOutput');
-        if (!outputDiv || !outputDiv.children.length) {
-            generateBarcodes();
-        }
-        if (!outputDiv || !outputDiv.children.length) {
-            showToast("No barcodes rendered to print", "error");
-            return;
-        }
-        window.print();
+        showToast(`Loaded ${labelCodes.length} order barcodes`, "success");
     }
 
     // Custom Save Order Modal Dialog
@@ -3198,6 +3261,10 @@
 
     let html5QrcodeScanner = null;
     function triggerBarcodeScanner() {
+        if (!scanAudioCtx && (window.AudioContext || window.webkitAudioContext)) {
+            scanAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
         const modal = document.getElementById('scannerModal');
         modal.style.display = 'flex';
         html5QrcodeScanner = new Html5Qrcode("interactive-reader");
@@ -3207,6 +3274,7 @@
             { facingMode: "environment" }, 
             config,
             (decodedText) => {
+                playScanBeep();
                 elements.tableFilter.value = decodedText.trim();
                 renderTable();
                 closeBarcodeScanner();
@@ -3238,6 +3306,10 @@
             return;
         }
 
+        if (!scanAudioCtx && (window.AudioContext || window.webkitAudioContext)) {
+            scanAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
         readerElement.style.display = "block";
         btn.innerHTML = `${SVG_ICONS.stop} Stop Camera`;
         btn.style.backgroundColor = "var(--md-sys-color-error)";
@@ -3258,6 +3330,7 @@
                 clearTimeout(throttleTimeout);
                 throttleTimeout = setTimeout(() => { lastScannedCode = ""; }, 2500);
 
+                playScanBeep();
                 scanStatus.innerText = `Added: ${scannedClean}`;
 
                 let currentValue = toolkitTextarea.value;
@@ -3291,58 +3364,54 @@
         }
     }
 
-    function importToolkitFile(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-
-        if (typeof XLSX === 'undefined') {
-            showToast("Excel library not loaded yet", "error");
-            if (elements.toolkitExcelInput) elements.toolkitExcelInput.value = "";
-            return;
-        }
-
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            try {
-                const data = new Uint8Array(e.target.result);
-                const workbook = XLSX.read(data, { type: 'array' });
-                const firstSheetName = workbook.SheetNames[0];
-                const worksheet = workbook.Sheets[firstSheetName];
-                const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: "" });
-
-                const targetColumnIndex = 5; // Column F
-                const parsedCodes = [];
-
-                for (let i = 0; i < rows.length; i++) {
-                    const row = rows[i];
-                    if (row && row.length > targetColumnIndex) {
-                        const val = String(row[targetColumnIndex] ?? "").trim();
-                        if (val !== "") parsedCodes.push(val);
-                    }
-                }
-
-                if (parsedCodes.length === 0) {
-                    showToast("No barcode items found in Column F", "error");
-                } else {
-                    let currentVal = toolkitTextarea.value.trim();
-                    if (currentVal.length > 0) currentVal += "\n";
-                    toolkitTextarea.value = currentVal + parsedCodes.join("\n") + "\n";
-                    showToast(`Imported ${parsedCodes.length} barcodes`, "success");
-                    generateBarcodes();
-                }
-            } catch (err) {
-                showToast("Failed to read file", "error");
-            }
-            if (elements.toolkitExcelInput) elements.toolkitExcelInput.value = "";
-        };
-        reader.readAsArrayBuffer(file);
-    }
-
     function clearToolkitBox() {
         stopToolkitScanner();
         toolkitTextarea.value = '';
         document.getElementById('toolkitOutput').innerHTML = '';
+        const wrapper = document.getElementById('barcodeCarouselWrapper');
+        if (wrapper) wrapper.classList.remove('active');
+        currentBarcodeSlideIndex = 0;
         scanStatus.innerText = '';
+    }
+
+    function navigateBarcodeCarousel(step) {
+        const slides = document.querySelectorAll('#toolkitOutput .barcode-container');
+        if (!slides.length) return;
+
+        currentBarcodeSlideIndex += step;
+        if (currentBarcodeSlideIndex < 0) currentBarcodeSlideIndex = 0;
+        if (currentBarcodeSlideIndex >= slides.length) currentBarcodeSlideIndex = slides.length - 1;
+
+        updateBarcodeCarouselView();
+    }
+
+    function updateBarcodeCarouselView() {
+        const slides = document.querySelectorAll('#toolkitOutput .barcode-container');
+        const wrapper = document.getElementById('barcodeCarouselWrapper');
+        const counter = document.getElementById('barcodeCarouselCounter');
+        const prevBtn = document.getElementById('btnPrevBarcode');
+        const nextBtn = document.getElementById('btnNextBarcode');
+
+        if (!slides.length) {
+            if (wrapper) wrapper.classList.remove('active');
+            return;
+        }
+
+        if (wrapper) wrapper.classList.add('active');
+
+        slides.forEach((slide, idx) => {
+            slide.classList.toggle('active-slide', idx === currentBarcodeSlideIndex);
+        });
+
+        if (counter) {
+            counter.innerText = `${currentBarcodeSlideIndex + 1} / ${slides.length}`;
+        }
+        if (prevBtn) {
+            prevBtn.disabled = currentBarcodeSlideIndex === 0;
+        }
+        if (nextBtn) {
+            nextBtn.disabled = currentBarcodeSlideIndex === slides.length - 1;
+        }
     }
 
     function generateBarcodes() {
@@ -3351,9 +3420,11 @@
         outputDiv.innerHTML = '';
 
         const lines = input.split('\n').map(line => line.trim()).filter(line => line !== '');
-        if (lines.length === 0) return;
+        if (lines.length === 0) {
+            updateBarcodeCarouselView();
+            return;
+        }
 
-        // Always render barcode lines in high-contrast dark ink on white label background
         const barcodeInkColor = '#0f172a';
 
         lines.forEach((code, index) => {
@@ -3380,6 +3451,9 @@
                 container.innerHTML = `<p style="color:#e11d48; font-size:11px; margin:0;">Invalid "${escapeHTML(code)}"</p>`;
             }
         });
+
+        currentBarcodeSlideIndex = toolkitLiveScanner ? (lines.length - 1) : 0;
+        updateBarcodeCarouselView();
     }
 
     function scrollToOrders() {
