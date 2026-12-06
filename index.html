@@ -23,6 +23,7 @@
             --md-sys-color-surface-trans: rgba(255, 255, 255, 0.92);
             --md-sys-color-surface-variant: #e2e8f0;
             --md-sys-color-primary: #0f172a; 
+            --md-sys-color-primary-contrast: #ffffff;
             --md-sys-color-primary-container: #e0f2fe; 
             --md-sys-color-on-primary-container: #0369a1;
             --md-sys-color-accent: #0284c7; 
@@ -36,6 +37,31 @@
             --price-highlight-text: #0284c7;
             --card-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
             --card-shadow-hover: 0 10px 20px rgba(15, 23, 42, 0.06);
+            --select-chevron: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        }
+
+        /* Dark Theme (Midnight Slate) */
+        body.theme-dark {
+            --md-sys-color-bg: #0b1120; 
+            --md-sys-color-surface: #1e293b;
+            --md-sys-color-surface-trans: rgba(30, 41, 59, 0.92);
+            --md-sys-color-surface-variant: #334155;
+            --md-sys-color-primary: #f8fafc; 
+            --md-sys-color-primary-contrast: #0f172a;
+            --md-sys-color-primary-container: #0c4a6e; 
+            --md-sys-color-on-primary-container: #7dd3fc;
+            --md-sys-color-accent: #38bdf8; 
+            --md-sys-color-accent-container: #0369a1; 
+            --md-sys-color-error: #fb7185;
+            --md-sys-color-error-container: #4c0519;
+            --md-sys-color-on-error-container: #fda4af;
+            --md-sys-color-outline: #475569; 
+            --md-sys-color-text: #f1f5f9;
+            --md-sys-color-text-secondary: #94a3b8;
+            --price-highlight-text: #38bdf8;
+            --card-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+            --card-shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.45);
+            --select-chevron: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1f5f9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
         }
 
         /* Flamingo Theme (Emerald & Gold) */
@@ -45,6 +71,7 @@
             --md-sys-color-surface-trans: rgba(255, 255, 255, 0.92);
             --md-sys-color-surface-variant: #dcf2e5;
             --md-sys-color-primary: #064e3b; 
+            --md-sys-color-primary-contrast: #ffffff;
             --md-sys-color-primary-container: #d1fae5; 
             --md-sys-color-on-primary-container: #065f46;
             --md-sys-color-accent: #d97706; 
@@ -64,6 +91,7 @@
             --md-sys-color-surface-trans: rgba(255, 255, 255, 0.92);
             --md-sys-color-surface-variant: #e0ece4;
             --md-sys-color-primary: #113f26; 
+            --md-sys-color-primary-contrast: #ffffff;
             --md-sys-color-primary-container: #c6ebd7; 
             --md-sys-color-on-primary-container: #15803d;
             --md-sys-color-accent: #16a34a; 
@@ -83,6 +111,7 @@
             --md-sys-color-surface-trans: rgba(255, 255, 255, 0.92);
             --md-sys-color-surface-variant: #d5e5dc;
             --md-sys-color-primary: #006039; 
+            --md-sys-color-primary-contrast: #ffffff;
             --md-sys-color-primary-container: #c8e6d9; 
             --md-sys-color-on-primary-container: #004d2e;
             --md-sys-color-accent: #006039; 
@@ -102,6 +131,7 @@
             --md-sys-color-surface-trans: rgba(255, 255, 255, 0.92);
             --md-sys-color-surface-variant: #e4e4e7;
             --md-sys-color-primary: #09090b; 
+            --md-sys-color-primary-contrast: #ffffff;
             --md-sys-color-primary-container: #e4e4e7; 
             --md-sys-color-on-primary-container: #18181b;
             --md-sys-color-accent: #18181b; 
@@ -121,6 +151,7 @@
             --md-sys-color-surface-trans: rgba(255, 255, 255, 0.92);
             --md-sys-color-surface-variant: #dbe4ef;
             --md-sys-color-primary: #0f2744; 
+            --md-sys-color-primary-contrast: #ffffff;
             --md-sys-color-primary-container: #cfe0f5; 
             --md-sys-color-on-primary-container: #0b1f36;
             --md-sys-color-accent: #174276; 
@@ -153,7 +184,7 @@
             -moz-osx-font-smoothing: grayscale;
         }
         
-        .container { max-width: 1440px; margin: 0 auto; }
+        .container { max-width: 1480px; margin: 0 auto; }
 
         /* Crisp Vector Icon Utility */
         .ui-icon {
@@ -202,7 +233,7 @@
             height: 28px;
             border-radius: 8px;
             background: var(--md-sys-color-primary);
-            color: #ffffff;
+            color: var(--md-sys-color-primary-contrast);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -227,7 +258,7 @@
 
         .btn-install-pwa {
             background: var(--md-sys-color-accent);
-            color: #ffffff;
+            color: var(--md-sys-color-primary-contrast);
             border: none;
             font-size: 0.72rem;
             font-weight: 700;
@@ -240,6 +271,23 @@
             gap: 5px;
         }
         .btn-install-pwa:hover {
+            filter: brightness(0.95);
+        }
+
+        .btn-theme-quick {
+            background: var(--md-sys-color-surface-variant);
+            border: none;
+            color: var(--md-sys-color-primary);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .btn-theme-quick:hover {
             filter: brightness(0.95);
         }
 
@@ -273,11 +321,11 @@
             position: absolute;
             top: 38px;
             right: 0;
-            width: min(340px, 92vw);
+            width: min(350px, 92vw);
             background: var(--md-sys-color-surface);
             border: 1px solid var(--md-sys-color-surface-variant);
             border-radius: 12px;
-            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
             z-index: 1000;
             padding: 10px;
         }
@@ -342,10 +390,14 @@
             padding: 0 18px 0 2px;
             appearance: none;
             -webkit-appearance: none;
-            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-image: var(--select-chevron);
             background-repeat: no-repeat;
             background-position: right 2px center;
             background-size: 10px;
+        }
+        .actions-select-unit select option {
+            background-color: var(--md-sys-color-surface);
+            color: var(--md-sys-color-text);
         }
 
         .columns-panel-wrapper {
@@ -378,7 +430,7 @@
             background: var(--md-sys-color-surface);
             border: 1px solid var(--md-sys-color-surface-variant);
             border-radius: 8px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
             z-index: 1100;
             padding: 4px 0;
         }
@@ -397,8 +449,41 @@
         .dropdown-item-label:hover { background-color: var(--md-sys-color-bg); }
         .dropdown-item-label input[type="checkbox"] { width: 14px; height: 14px; accent-color: var(--md-sys-color-accent); margin: 0; }
 
-        .workspace-row { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
-        .top-full, .bottom-full { width: 100%; }
+        /* Responsive Split View Layout */
+        .main-split-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .split-pane-catalog,
+        .split-pane-workspace {
+            width: 100%;
+            min-width: 0;
+        }
+
+        @media (min-width: 1024px) {
+            .main-split-layout {
+                display: grid;
+                grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+                gap: 14px;
+                align-items: start;
+            }
+
+            .split-pane-workspace {
+                position: sticky;
+                top: 12px;
+            }
+
+            .inventory-table-container {
+                max-height: calc(100vh - 190px) !important;
+            }
+
+            .order-list-container {
+                max-height: calc(100vh - 285px) !important;
+            }
+        }
 
         .card { 
             background: var(--md-sys-color-surface); 
@@ -419,6 +504,16 @@
             align-items: center;
             justify-content: space-between;
             font-weight: 700;
+        }
+
+        .catalog-count-pill {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--md-sys-color-text-secondary);
+            background: var(--md-sys-color-bg);
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-family: 'JetBrains Mono', monospace;
         }
 
         /* Clean Flex Stack Inside Order Panel */
@@ -507,7 +602,7 @@
             height: 38px;
             min-height: 38px;
             background: var(--md-sys-color-primary);
-            color: #ffffff;
+            color: var(--md-sys-color-primary-contrast);
             border: none;
             border-radius: 8px;
             font-size: 0.76rem;
@@ -519,10 +614,10 @@
             cursor: pointer;
             padding: 0 10px;
             white-space: nowrap;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
         }
         .btn-order-primary-cta:hover {
-            filter: brightness(1.1);
+            filter: brightness(1.06);
         }
         .btn-order-primary-cta:active {
             transform: scale(0.98);
@@ -595,7 +690,7 @@
             background: var(--md-sys-color-surface);
             border: 1px solid var(--md-sys-color-surface-variant);
             border-radius: 8px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
             z-index: 150;
             padding: 4px 0;
         }
@@ -676,6 +771,9 @@
             justify-content: center;
             color: var(--md-sys-color-text-secondary);
         }
+        .filter-search-container input[type="text"]:placeholder-shown + .btn-clear-search {
+            display: none;
+        }
         .btn-scan-barcode {
             position: absolute;
             right: 4px;
@@ -740,7 +838,7 @@
         }
         .tab-badge {
             background: var(--md-sys-color-accent-container);
-            color: var(--md-sys-color-accent);
+            color: var(--md-sys-color-on-primary-container);
             font-size: 0.65rem;
             padding: 1px 6px;
             border-radius: 10px;
@@ -802,7 +900,7 @@
         textarea { resize: vertical; padding: 8px; font-family: 'JetBrains Mono', monospace; }
         
         select {
-            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-image: var(--select-chevron);
             background-repeat: no-repeat;
             background-position: right 10px center;
             background-size: 12px;
@@ -820,7 +918,7 @@
             width: 100%;
             text-align: center;
             background: var(--md-sys-color-accent);
-            color: white;
+            color: var(--md-sys-color-primary-contrast);
             padding: 10px;
             border-radius: 8px;
             font-size: 0.78rem;
@@ -880,7 +978,7 @@
             box-sizing: border-box; 
         }
         
-        tr:hover td { background-color: rgba(0,0,0,0.015); }
+        tr:hover td { background-color: rgba(128, 128, 128, 0.06); }
 
         td.wrap-cell { 
             white-space: normal; 
@@ -949,7 +1047,7 @@
 
         /* Gmail-Style Swipe-to-Delete Order List */
         .order-list-container {
-            max-height: 480px;
+            max-height: 440px;
             overflow-y: auto;
             overflow-x: hidden;
             border-radius: 10px;
@@ -1092,6 +1190,25 @@
             font-size: 0.76rem;
         }
 
+        /* Order Summary Strip */
+        .order-summary-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: var(--md-sys-color-bg);
+            border: 1px solid var(--md-sys-color-surface-variant);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.72rem;
+            color: var(--md-sys-color-text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .order-summary-strip strong {
+            color: var(--md-sys-color-primary);
+        }
+
         .btn { 
             cursor: pointer; 
             border: none; 
@@ -1107,13 +1224,13 @@
         }
         .btn:active { transform: scale(0.98); }
         
-        .btn-save { background: var(--md-sys-color-primary); color: white; width: 100%; height: 38px; }
+        .btn-save { background: var(--md-sys-color-primary); color: var(--md-sys-color-primary-contrast); width: 100%; height: 38px; }
         .btn-cancel { background: var(--md-sys-color-error-container); color: var(--md-sys-color-error); width: 100%; height: 38px; }
-        .btn-plus { background: var(--md-sys-color-accent); color: white; width: 28px; height: 28px; min-height: 28px; padding: 0; border-radius: 6px; }
-        .btn-edit { background: var(--md-sys-color-accent-container); color: var(--md-sys-color-accent); width: 28px; height: 28px; min-height: 28px; padding: 0; border-radius: 6px; }
+        .btn-plus { background: var(--md-sys-color-accent); color: var(--md-sys-color-primary-contrast); width: 28px; height: 28px; min-height: 28px; padding: 0; border-radius: 6px; }
+        .btn-edit { background: var(--md-sys-color-accent-container); color: var(--md-sys-color-on-primary-container); width: 28px; height: 28px; min-height: 28px; padding: 0; border-radius: 6px; }
         .btn-delete { background: var(--md-sys-color-error-container); color: var(--md-sys-color-error); width: 28px; height: 28px; min-height: 28px; padding: 0; border-radius: 6px; }
         .btn-excel { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); font-weight: 700; }
-        .btn-export-all { background: var(--md-sys-color-primary); color: white; }
+        .btn-export-all { background: var(--md-sys-color-primary); color: var(--md-sys-color-primary-contrast); }
 
         .action-cell { display: flex; gap: 4px; align-items: center; }
         .desc-flex-cell { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
@@ -1130,16 +1247,16 @@
             height: 40px;
             border-radius: 50%;
             background: var(--md-sys-color-primary);
-            color: #ffffff;
+            color: var(--md-sys-color-primary-contrast);
             border: none;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.28);
             cursor: pointer;
             z-index: 2400;
             display: none;
             align-items: center;
             justify-content: center;
             transition: transform 0.2s, background-color 0.2s, opacity 0.2s;
-            opacity: 0.9;
+            opacity: 0.92;
         }
         .floating-scroll-btn:hover {
             transform: scale(1.08);
@@ -1164,19 +1281,19 @@
             padding: 8px 12px;
             border-radius: 8px;
             background: var(--md-sys-color-primary);
-            color: #ffffff;
+            color: var(--md-sys-color-primary-contrast);
             font-size: 0.75rem;
             font-weight: 600;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
             animation: slideUp 0.2s ease-out;
         }
-        .toast.success { background: #059669; }
-        .toast.error { background: #e11d48; }
-        .toast.info { background: #0284c7; }
+        .toast.success { background: #059669; color: #ffffff; }
+        .toast.error { background: #e11d48; color: #ffffff; }
+        .toast.info { background: #0284c7; color: #ffffff; }
         .toast-undo-btn {
             background: rgba(255, 255, 255, 0.22);
             color: #ffffff;
@@ -1203,7 +1320,7 @@
         .custom-dialog-backdrop {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(15, 23, 42, 0.45);
+            background: rgba(15, 23, 42, 0.55);
             backdrop-filter: blur(3px);
             z-index: 2500;
             display: none;
@@ -1217,7 +1334,7 @@
             padding: 16px;
             max-width: 340px;
             width: 100%;
-            box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.28);
             border: 1px solid var(--md-sys-color-surface-variant);
         }
         .custom-dialog h4 { margin: 0 0 6px 0; color: var(--md-sys-color-primary); font-size: 0.92rem; }
@@ -1260,7 +1377,7 @@
         @media (min-width: 768px) {
             body { padding: 14px; }
             .form-grid { flex-direction: row; flex-wrap: wrap; }
-            .form-unit { flex: 1 1 calc(25% - 10px); }
+            .form-unit { flex: 1 1 calc(50% - 10px); }
         }
     </style>
 </head>
@@ -1282,7 +1399,12 @@
                 Install App
             </button>
 
-            <!-- Actions Dropdown containing Lot, Theme, Font, CSV, and Controls -->
+            <!-- Quick Dark / Light Theme Toggle -->
+            <button class="btn-theme-quick" id="btnQuickDarkToggle" onclick="toggleQuickDarkMode()" title="Toggle Dark / Light Mode" aria-label="Toggle Dark Mode">
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+
+            <!-- Actions Dropdown containing Lot, Theme, Font, Excel Import/Export, and Controls -->
             <div class="header-actions-wrapper">
                 <button class="btn-toggle-actions" id="btnToggleControls" onclick="toggleControlPanel(event)" title="Toggle Action Panel">
                     <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1307,6 +1429,7 @@
                             <label>Theme:</label>
                             <select id="themeSelector" onchange="setTheme(this.value)">
                                 <option value="default">Ocean</option>
+                                <option value="dark">Midnight Dark</option>
                                 <option value="darkgreen">Dark Green</option>
                                 <option value="black">Black</option>
                                 <option value="darkblue">Dark Blue</option>
@@ -1336,15 +1459,15 @@
                             </select>
                         </div>
 
-                        <!-- Row 3: CSV Import & Export -->
-                        <label class="btn btn-excel ctrl-item" title="Import Catalog CSV" style="cursor: pointer;">
+                        <!-- Row 3: Unified Excel (.xlsx/.xls/.csv) Import & Export -->
+                        <label class="btn btn-excel ctrl-item" title="Import Catalog Excel (.xlsx / .xls / .csv)" style="cursor: pointer;">
                             <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                            Import
-                            <input type="file" id="csvInput" accept=".csv" style="display:none;" onchange="importCSV(event)">
+                            Import Excel
+                            <input type="file" id="catalogExcelInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importCatalogExcel(event)">
                         </label>
-                        <button class="btn btn-export-all ctrl-item" onclick="exportInventoryCSV()">
+                        <button class="btn btn-export-all ctrl-item" onclick="exportInventoryExcel()" title="Export Catalog as Excel (.xlsx)">
                             <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            Export
+                            Export Excel
                         </button>
 
                         <!-- Row 4: Columns Dropdown & Clear Catalog -->
@@ -1369,11 +1492,14 @@
         </div>
     </div>
 
-    <div class="workspace-row">
-        <div class="bottom-full">
+    <!-- Split View Container (Left: Product Catalog, Right: Active Order / Product / Barcode Workspace) -->
+    <div class="main-split-layout">
+        <!-- Left Pane: Product Catalog -->
+        <div class="split-pane-catalog">
             <div class="card">
                 <h3>
                     <span>Product Catalog</span>
+                    <span class="catalog-count-pill" id="catalogCountPill">0 items</span>
                 </h3>
 
                 <div class="filter-search-wrapper" id="searchFieldWrapper">
@@ -1395,7 +1521,7 @@
 
                 <!-- Regular Filter Quick Action Bar -->
                 <div id="regularQuickActionPanel" style="display: none; margin-bottom: 8px;">
-                    <button class="btn" style="background: var(--md-sys-color-accent); color: white; width: 100%;" onclick="addAllRegularItems()">
+                    <button class="btn" style="background: var(--md-sys-color-accent); color: var(--md-sys-color-primary-contrast); width: 100%;" onclick="addAllRegularItems()">
                         <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                         Add All Filtered Regular Items to Order (Lot-based)
                     </button>
@@ -1416,10 +1542,9 @@
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="workspace-row">
-        <div id="targetWorkspaceCard" class="top-full">
+        <!-- Right Pane: Sticky Workspace (Order, Product Entry, Barcode Toolkit) -->
+        <div id="targetWorkspaceCard" class="split-pane-workspace">
             <div class="card">
                 <!-- Unified Single-Line Tab Bar with Grand Total Pill on Right -->
                 <div class="tab-header-bar">
@@ -1465,7 +1590,7 @@
                                 Clear
                             </button>
                             <label class="btn-order-tonal" title="Import Order Excel (.xlsx / .xls / .csv)">
-                                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                                 Import Excel
                                 <input type="file" id="orderExcelInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importOrderExcel(event)">
                             </label>
@@ -1479,6 +1604,13 @@
                                 <div class="text-center">Qty / Total</div>
                             </div>
                             <div id="transactionListBody"></div>
+                        </div>
+
+                        <!-- Order Financial & Piece Breakdown Strip -->
+                        <div class="order-summary-strip" id="orderSummaryStrip">
+                            <span>Pcs: <strong id="summaryTotalPcs">0</strong></span>
+                            <span>Sub: <strong id="summarySubtotal">0.00</strong></span>
+                            <span>VAT 5%: <strong id="summaryVat">0.00</strong></span>
                         </div>
 
                         <!-- Bottom Action Bar: Primary CTA (Download Excel) + Secondary Tonal CTA (Print Labels) -->
@@ -1514,7 +1646,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="form-unit" style="margin-top: 4px; display: flex; gap: 6px; flex-direction: row;">
+                        <div class="form-unit" style="flex: 1 1 100%; margin-top: 4px; display: flex; gap: 6px; flex-direction: row;">
                             <button class="btn btn-save" id="btnSaveItem" onclick="addItem()" style="flex: 2;">Save Product</button>
                             <button class="btn btn-cancel" id="btnCancelEdit" onclick="cancelEdit()" style="flex: 1; display: none;">Cancel</button>
                         </div>
@@ -1529,10 +1661,10 @@
                                 <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
                                 Start Scanner
                             </button>
-                            <label class="btn btn-excel" style="flex: 1; height:38px; min-height:38px; cursor:pointer;" title="Import Column F">
+                            <label class="btn btn-excel" style="flex: 1; height:38px; min-height:38px; cursor:pointer;" title="Import Column F from Excel/CSV">
                                 <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                                 Import Col F
-                                <input type="file" id="toolkitExcelInput" accept=".csv,.txt" style="display:none;" onchange="importToolkitFile(event)">
+                                <input type="file" id="toolkitExcelInput" accept=".xlsx,.xls,.csv,.txt" style="display:none;" onchange="importToolkitFile(event)">
                             </label>
                         </div>
                         
@@ -1545,7 +1677,7 @@
                         </div>
                         
                         <div class="header-controls-left" style="gap: 8px; display: flex; flex-wrap: wrap;">
-                            <button class="btn btn-save" style="flex: 2; height: 38px; background: var(--md-sys-color-accent);" onclick="generateBarcodes()">
+                            <button class="btn btn-save" style="flex: 2; height: 38px; background: var(--md-sys-color-accent); color: var(--md-sys-color-primary-contrast);" onclick="generateBarcodes()">
                                 Render Barcodes
                             </button>
                             <button class="btn btn-excel" style="flex: 1; height: 38px;" onclick="printBarcodes()">
@@ -1579,7 +1711,7 @@
         <h4 id="dialogTitle">Confirmation</h4>
         <p id="dialogMessage">Are you sure you want to proceed?</p>
         <div class="custom-dialog-actions">
-            <button class="btn" style="background: var(--md-sys-color-surface-variant);" onclick="closeConfirmDialog(false)">Cancel</button>
+            <button class="btn" style="background: var(--md-sys-color-surface-variant); color: var(--md-sys-color-primary);" onclick="closeConfirmDialog(false)">Cancel</button>
             <button class="btn" id="dialogConfirmBtn" style="background: var(--md-sys-color-error); color: #fff;" onclick="closeConfirmDialog(true)">Confirm</button>
         </div>
     </div>
@@ -1592,8 +1724,8 @@
         <p>Enter a name to save this order list for quick loading later:</p>
         <input type="text" id="saveOrderNameInput" class="custom-dialog-input" placeholder="e.g. Weekly_Restock" onkeydown="handleSaveOrderKeydown(event)">
         <div class="custom-dialog-actions">
-            <button class="btn" style="background: var(--md-sys-color-surface-variant);" onclick="closeSaveOrderDialog(false)">Cancel</button>
-            <button class="btn" style="background: var(--md-sys-color-primary); color: #fff;" onclick="closeSaveOrderDialog(true)">Save Order</button>
+            <button class="btn" style="background: var(--md-sys-color-surface-variant); color: var(--md-sys-color-primary);" onclick="closeSaveOrderDialog(false)">Cancel</button>
+            <button class="btn" style="background: var(--md-sys-color-primary); color: var(--md-sys-color-primary-contrast);" onclick="closeSaveOrderDialog(true)">Save Order</button>
         </div>
     </div>
 </div>
@@ -1605,8 +1737,8 @@
         <p>Enter the file name for your Excel order export:</p>
         <input type="text" id="downloadExcelNameInput" class="custom-dialog-input" placeholder="e.g. Order_List_2026-12-06" onkeydown="handleDownloadExcelKeydown(event)">
         <div class="custom-dialog-actions">
-            <button class="btn" style="background: var(--md-sys-color-surface-variant);" onclick="closeDownloadExcelDialog(false)">Cancel</button>
-            <button class="btn" style="background: var(--md-sys-color-primary); color: #fff;" onclick="closeDownloadExcelDialog(true)">Download</button>
+            <button class="btn" style="background: var(--md-sys-color-surface-variant); color: var(--md-sys-color-primary);" onclick="closeDownloadExcelDialog(false)">Cancel</button>
+            <button class="btn" style="background: var(--md-sys-color-primary); color: var(--md-sys-color-primary-contrast);" onclick="closeDownloadExcelDialog(true)">Download</button>
         </div>
     </div>
 </div>
@@ -1642,7 +1774,9 @@
         arrowDown: '<svg class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>',
         arrowUp: '<svg class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>',
         camera: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
-        stop: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
+        stop: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+        moon: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+        sun: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
     };
 
     const elements = {
@@ -1660,7 +1794,11 @@
         inventoryTbody: document.querySelector("#inventoryTable tbody"),
         transactionListBody: document.getElementById('transactionListBody'),
         footerGrandTotalVal: document.getElementById('footerGrandTotalVal'),
-        csvInput: document.getElementById('csvInput'),
+        summaryTotalPcs: document.getElementById('summaryTotalPcs'),
+        summarySubtotal: document.getElementById('summarySubtotal'),
+        summaryVat: document.getElementById('summaryVat'),
+        catalogCountPill: document.getElementById('catalogCountPill'),
+        catalogExcelInput: document.getElementById('catalogExcelInput'),
         orderExcelInput: document.getElementById('orderExcelInput'),
         toolkitExcelInput: document.getElementById('toolkitExcelInput'),
         themeSelector: document.getElementById('themeSelector'),
@@ -1671,7 +1809,8 @@
         savedOrdersListContainer: document.getElementById('savedOrdersListContainer'),
         regularQuickActionPanel: document.getElementById('regularQuickActionPanel'),
         networkStatusPill: document.getElementById('networkStatusPill'),
-        btnInstallPwa: document.getElementById('btnInstallPwa')
+        btnInstallPwa: document.getElementById('btnInstallPwa'),
+        btnQuickDarkToggle: document.getElementById('btnQuickDarkToggle')
     };
 
     const calcEl = {
@@ -1688,6 +1827,16 @@
     let toolkitLiveScanner = null;
     let lastScannedCode = "";
     let throttleTimeout = null;
+
+    function escapeHTML(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
 
     function initOfflinePWA() {
         try {
@@ -1714,10 +1863,15 @@
 
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
             const swCode = [
-                "const CACHE_NAME = 'order-form-offline-v1';",
+                "const CACHE_NAME = 'order-form-offline-v2';",
+                "const CDN_ASSETS = [",
+                "    'https://unpkg.com/html5-qrcode',",
+                "    'https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js',",
+                "    'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'",
+                "];",
                 "self.addEventListener('install', (e) => {",
                 "    self.skipWaiting();",
-                "    e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll([self.location.href]).catch(() => {})));",
+                "    e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll([self.location.href, ...CDN_ASSETS]).catch(() => {})));",
                 "});",
                 "self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });",
                 "self.addEventListener('fetch', (e) => {",
@@ -1799,6 +1953,27 @@
         renderTransactions(); 
         updateSavedOrdersDropdown();
         updateFloatingScrollButton();
+
+        // Delegated Click Handlers for Catalog Table
+        elements.inventoryTbody.addEventListener('click', (e) => {
+            const addBtn = e.target.closest('.btn-plus');
+            if (addBtn) {
+                const code = addBtn.getAttribute('data-code');
+                if (code) addTrans(code);
+                return;
+            }
+            const editBtn = e.target.closest('.btn-edit');
+            if (editBtn) {
+                const barcode = editBtn.getAttribute('data-barcode');
+                if (barcode) editItem(barcode);
+                return;
+            }
+            const delBtn = e.target.closest('.btn-delete');
+            if (delBtn) {
+                const ref = parseFloat(delBtn.getAttribute('data-ref'));
+                if (!isNaN(ref)) delItem(ref);
+            }
+        });
         
         document.addEventListener("click", (e) => {
             const menu = document.getElementById("columnVisibilityMenu");
@@ -1922,17 +2097,38 @@
         }
     }
 
+    function toggleQuickDarkMode() {
+        const currentTheme = localStorage.getItem('flamingo_app_theme') || 'default';
+        if (currentTheme === 'dark') {
+            const prevLight = localStorage.getItem('flamingo_prev_light_theme') || 'default';
+            setTheme(prevLight);
+        } else {
+            localStorage.setItem('flamingo_prev_light_theme', currentTheme);
+            setTheme('dark');
+        }
+    }
+
     function setTheme(themeName) {
-        document.body.classList.remove('theme-flamingo', 'theme-forest', 'theme-darkgreen', 'theme-black', 'theme-darkblue');
+        document.body.classList.remove('theme-dark', 'theme-flamingo', 'theme-forest', 'theme-darkgreen', 'theme-black', 'theme-darkblue');
         if (themeName !== 'default') {
             document.body.classList.add('theme-' + themeName);
         }
         localStorage.setItem('flamingo_app_theme', themeName);
+        if (themeName !== 'dark') {
+            localStorage.setItem('flamingo_prev_light_theme', themeName);
+        }
         if (elements.themeSelector) elements.themeSelector.value = themeName;
+        if (elements.btnQuickDarkToggle) {
+            elements.btnQuickDarkToggle.innerHTML = themeName === 'dark' ? SVG_ICONS.sun : SVG_ICONS.moon;
+            elements.btnQuickDarkToggle.title = themeName === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+        }
         const metaTheme = document.getElementById('metaThemeColor');
         if (metaTheme) {
-            const primaryColor = getComputedStyle(document.body).getPropertyValue('--md-sys-color-primary').trim();
-            if (primaryColor) metaTheme.setAttribute('content', primaryColor);
+            const bgColor = getComputedStyle(document.body).getPropertyValue('--md-sys-color-bg').trim();
+            if (bgColor) metaTheme.setAttribute('content', bgColor);
+        }
+        if (toolkitTextarea && toolkitTextarea.value.trim()) {
+            generateBarcodes();
         }
     }
 
@@ -2060,7 +2256,10 @@
             if (elements.btnSaveItem) elements.btnSaveItem.innerText = "Update Product";
             if (elements.btnCancelEdit) elements.btnCancelEdit.style.display = "inline-flex";
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.innerWidth < 1024) {
+                const targetCard = document.getElementById('targetWorkspaceCard');
+                if (targetCard) targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
     }
 
@@ -2143,6 +2342,20 @@
 
     function renderTable() {
         const filtered = getFilteredInventory();
+        if (elements.catalogCountPill) {
+            elements.catalogCountPill.innerText = `${filtered.length} / ${inventory.length}`;
+        }
+
+        if (filtered.length === 0) {
+            elements.inventoryTbody.innerHTML = `
+                <tr>
+                    <td colspan="4" style="text-align:center; padding: 24px 12px; color: var(--md-sys-color-text-secondary); font-size: 0.78rem;">
+                        No products match your search or filter. Use <strong>Actions → Import Excel</strong> or the <strong>Product</strong> tab to add items.
+                    </td>
+                </tr>`;
+            return;
+        }
+
         let htmlBuffer = '';
 
         filtered.forEach(i => {
@@ -2155,30 +2368,35 @@
 
             const priceNum = Number(i.price).toFixed(2);
             const rspNum = Number(i.rsp).toFixed(2);
-            const stockVal = i.stock || "0";
+            const stockVal = escapeHTML(i.stock || "0");
+            const safeId = escapeHTML(i.id);
+            const safeCode = escapeHTML(i.code);
+            const safeBarcode = escapeHTML(i.barcode);
+            const safeDesc = escapeHTML(i.desc);
+            const safeStatus = escapeHTML(i.status || "Active");
 
             htmlBuffer += `
                 <tr>
-                    <td class="col-id" style="display: ${idStyle}; font-family:'JetBrains Mono', monospace;">${i.id}</td>
+                    <td class="col-id" style="display: ${idStyle}; font-family:'JetBrains Mono', monospace;">${safeId}</td>
                     <td>
-                        <div style="font-weight:700; font-family:'JetBrains Mono', monospace; font-size:0.75rem;">${i.code}</div>
-                        <span class="sub-meta-text">${i.barcode}</span>
+                        <div style="font-weight:700; font-family:'JetBrains Mono', monospace; font-size:0.75rem;">${safeCode}</div>
+                        <span class="sub-meta-text">${safeBarcode}</span>
                     </td>
                     <td class="wrap-cell">
                         <div class="desc-flex-cell">
                             <div>
-                                <span class="${dotClass}" title="${i.status}"></span>${i.desc}
+                                <span class="${dotClass}" title="${safeStatus}"></span>${safeDesc}
                                 <span class="sub-meta-text">
                                     <span style="color:var(--price-highlight-text); font-weight:700;">${priceNum}</span> | ${rspNum} (${stockVal})
                                 </span>
                             </div>
-                            <button class="btn btn-plus" title="Add to Order" onclick="addTrans('${i.code}')">${SVG_ICONS.plus}</button>
+                            <button class="btn btn-plus" title="Add to Order" data-code="${safeCode}">${SVG_ICONS.plus}</button>
                         </div>
                     </td>
                     <td class="col-actions" style="display: ${actionsStyle};">
                         <div class="action-cell">
-                            <button class="btn btn-edit" title="Edit" onclick="editItem('${i.barcode}')">${SVG_ICONS.edit}</button>
-                            <button class="btn btn-delete" title="Delete" onclick="delItem(${i.uniqueRef})">${SVG_ICONS.trash}</button>
+                            <button class="btn btn-edit" title="Edit" data-barcode="${safeBarcode}">${SVG_ICONS.edit}</button>
+                            <button class="btn btn-delete" title="Delete" data-ref="${i.uniqueRef}">${SVG_ICONS.trash}</button>
                         </div>
                     </td>
                 </tr>`;
@@ -2287,7 +2505,7 @@
         if (!transactions.length) {
             elements.transactionListBody.innerHTML = `
                 <div style="padding: 20px 12px; text-align: center; font-size: 0.75rem; color: var(--md-sys-color-text-secondary);">
-                    No items in order yet. Tap + on a product above or use Import Excel.
+                    No items in order yet. Tap + on a product in the catalog or use Import Excel.
                 </div>`;
             calculateGrandTotal();
             return;
@@ -2297,6 +2515,8 @@
             const currentItem = inventory.find(i => i.code === t.code);
             const unitPrice = currentItem ? Number(currentItem.price) : (Number(t.price) || 0);
             const lineTotal = unitPrice * Number(t.qty);
+            const safeCode = escapeHTML(t.code);
+            const safeDesc = escapeHTML(t.desc);
             
             return `
                 <div class="swipe-order-row" data-ref="${t.ref}">
@@ -2308,10 +2528,10 @@
                         <div class="order-row-index">${index + 1}</div>
                         <div class="order-code-desc-cell">
                             <div class="order-code-price-row">
-                                <span class="order-item-code">${t.code}</span>
+                                <span class="order-item-code">${safeCode}</span>
                                 <span class="order-unit-price-tag">@ ${unitPrice.toFixed(2)}</span>
                             </div>
-                            <span class="order-item-desc">${t.desc}</span>
+                            <span class="order-item-desc">${safeDesc}</span>
                         </div>
                         <div class="order-qty-total-cell">
                             <div class="stepper-container">
@@ -2439,17 +2659,24 @@
     }
 
     function calculateGrandTotal() {
-        let subtotal = 0;
+        let subtotalCents = 0;
+        let totalPcs = 0;
         transactions.forEach(t => {
             const currentItem = inventory.find(i => i.code === t.code);
             const unitPrice = currentItem ? Number(currentItem.price) : (Number(t.price) || 0);
-            subtotal += unitPrice * (Number(t.qty) || 0);
+            const qty = Number(t.qty) || 0;
+            totalPcs += qty;
+            subtotalCents += Math.round(unitPrice * 100) * qty;
         });
         
+        const subtotal = subtotalCents / 100;
         const vatTotal = subtotal * 0.05;
         const netGrandTotal = subtotal + vatTotal;
 
         if (elements.footerGrandTotalVal) elements.footerGrandTotalVal.innerText = netGrandTotal.toFixed(2);
+        if (elements.summaryTotalPcs) elements.summaryTotalPcs.innerText = totalPcs;
+        if (elements.summarySubtotal) elements.summarySubtotal.innerText = subtotal.toFixed(2);
+        if (elements.summaryVat) elements.summaryVat.innerText = vatTotal.toFixed(2);
     }
 
     function remTrans(ref) { 
@@ -2692,10 +2919,12 @@
 
         let html = '';
         keys.forEach(k => {
+            const safeKey = escapeHTML(k);
+            const jsKey = k.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
             html += `
                 <div class="saved-order-row">
-                    <span class="saved-order-name" onclick="loadSavedOrder('${k.replace(/'/g, "\\'")}')" title="Click to load">${k} (${savedOrdersMap[k].length})</span>
-                    <button class="saved-order-delete-btn" title="Delete Saved Order" onclick="deleteSavedOrder(event, '${k.replace(/'/g, "\\'")}')">${SVG_ICONS.close}</button>
+                    <span class="saved-order-name" onclick="loadSavedOrder('${jsKey}')" title="Click to load">${safeKey} (${savedOrdersMap[k].length})</span>
+                    <button class="saved-order-delete-btn" title="Delete Saved Order" onclick="deleteSavedOrder(event, '${jsKey}')">${SVG_ICONS.close}</button>
                 </div>`;
         });
         elements.savedOrdersListContainer.innerHTML = html;
@@ -2721,19 +2950,156 @@
         });
     }
 
-    function exportInventoryCSV() {
+    // Unified Catalog Excel Export (.xlsx)
+    function exportInventoryExcel() {
         const filtered = getFilteredInventory();
         if (!filtered.length) return showToast("No inventory items matching current filter to export!", "error");
-        let csv = "ID,Code,Barcode,Description,Price,RSP,Stock,Status\n";
-        filtered.forEach(i => {
-            csv += `"${i.id}","${i.code}","${i.barcode}","${i.desc}","${i.price}","${i.rsp}","${i.stock}","${i.status}"\n`;
-        });
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        if (typeof XLSX === 'undefined') return showToast("Excel library not loaded yet", "error");
+
+        const sheetData = filtered.map(i => ({
+            ID: i.id || "",
+            Code: i.code || "",
+            Barcode: i.barcode || "",
+            Description: i.desc || "",
+            Price: Number(parseFloat(i.price || 0).toFixed(2)),
+            RSP: Number(parseFloat(i.rsp || 0).toFixed(2)),
+            Stock: isNaN(Number(i.stock)) ? (i.stock || 0) : Number(i.stock),
+            Status: i.status || "Active"
+        }));
+
+        const worksheet = XLSX.utils.json_to_sheet(sheetData);
+        worksheet['!cols'] = [
+            { wch: 10 }, // ID
+            { wch: 16 }, // Code
+            { wch: 18 }, // Barcode
+            { wch: 42 }, // Description
+            { wch: 12 }, // Price
+            { wch: 12 }, // RSP
+            { wch: 10 }, // Stock
+            { wch: 12 }  // Status
+        ];
+
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, "Product Catalog");
+
+        const dateStr = new Date().toISOString().slice(0, 10);
+        const fileName = `Product_Catalog_${dateStr}.xlsx`;
+        const xlsxArrayBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+        const blob = new Blob([xlsxArrayBuffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = `Filtered_Inventory_Backup_${new Date().toLocaleDateString()}.csv`;
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
         link.click();
-        showToast("Filtered inventory exported", "success");
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast(`Exported ${filtered.length} products to ${fileName}`, "success");
+    }
+
+    // Unified Catalog Excel/CSV Import (.xlsx, .xls, .csv)
+    function importCatalogExcel(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        if (typeof XLSX === 'undefined') {
+            showToast("Excel library not loaded yet", "error");
+            if (elements.catalogExcelInput) elements.catalogExcelInput.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            try {
+                const data = new Uint8Array(e.target.result);
+                const workbook = XLSX.read(data, { type: 'array' });
+                const firstSheetName = workbook.SheetNames[0];
+                const worksheet = workbook.Sheets[firstSheetName];
+                const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: "" });
+
+                if (!rows || rows.length === 0) {
+                    showToast("File is empty", "error");
+                    if (elements.catalogExcelInput) elements.catalogExcelInput.value = "";
+                    return;
+                }
+
+                // Default positional mapping: ID, Code, Barcode, Description, Price, RSP, Stock, Status
+                let startRow = 0;
+                let colMap = { id: 0, code: 1, barcode: 2, desc: 3, price: 4, rsp: 5, stock: 6, status: 7 };
+
+                const firstRowLower = rows[0].map(cell => String(cell).trim().toLowerCase());
+                const hasHeader = firstRowLower.some(h =>
+                    h === 'code' || h === 'item code' || h === 'sku' ||
+                    h === 'barcode' || h === 'ean' || h === 'description'
+                );
+
+                if (hasHeader) {
+                    startRow = 1;
+                    const idxId = firstRowLower.findIndex(h => h === 'id' || h === 'item id');
+                    const idxCode = firstRowLower.findIndex(h => h === 'code' || h === 'item code' || h === 'sku');
+                    const idxBarcode = firstRowLower.findIndex(h => h === 'barcode' || h === 'ean' || h === 'upc');
+                    const idxDesc = firstRowLower.findIndex(h => h === 'description' || h === 'desc' || h === 'item name' || h === 'name');
+                    const idxPrice = firstRowLower.findIndex(h => h === 'price' || h === 'cost' || h === 'cost price' || h === 'unit price');
+                    const idxRsp = firstRowLower.findIndex(h => h === 'rsp' || h === 'retail' || h === 'selling price');
+                    const idxStock = firstRowLower.findIndex(h => h === 'stock' || h === 'qty' || h === 'quantity' || h === 'available');
+                    const idxStatus = firstRowLower.findIndex(h => h === 'status' || h === 'state');
+
+                    if (idxId !== -1) colMap.id = idxId;
+                    if (idxCode !== -1) colMap.code = idxCode;
+                    if (idxBarcode !== -1) colMap.barcode = idxBarcode;
+                    if (idxDesc !== -1) colMap.desc = idxDesc;
+                    if (idxPrice !== -1) colMap.price = idxPrice;
+                    if (idxRsp !== -1) colMap.rsp = idxRsp;
+                    if (idxStock !== -1) colMap.stock = idxStock;
+                    if (idxStatus !== -1) colMap.status = idxStatus;
+                }
+
+                const timestampBase = Date.now();
+                const newItems = [];
+
+                for (let i = startRow; i < rows.length; i++) {
+                    const row = rows[i];
+                    if (!row || row.length === 0) continue;
+
+                    const code = String(row[colMap.code] ?? "").trim().toUpperCase();
+                    const barcode = String(row[colMap.barcode] ?? "").trim();
+                    if (!code && !barcode) continue;
+
+                    const finalCode = code || barcode;
+                    const finalBarcode = barcode || code;
+                    const rawPrice = String(row[colMap.price] ?? "0").replace(/,/g, '').trim();
+                    const rawRsp = String(row[colMap.rsp] ?? "0").replace(/,/g, '').trim();
+                    const rawStatus = String(row[colMap.status] ?? "").trim();
+                    const normalizedStatus = ["Active", "Regular", "Blocked"].find(s => s.toLowerCase() === rawStatus.toLowerCase()) || "Active";
+
+                    newItems.push({
+                        uniqueRef: timestampBase + i + Math.random(),
+                        id: String(row[colMap.id] ?? "").trim(),
+                        code: finalCode,
+                        barcode: finalBarcode,
+                        desc: String(row[colMap.desc] ?? "").trim(),
+                        price: (parseFloat(rawPrice) || 0).toFixed(2),
+                        rsp: (parseFloat(rawRsp) || 0).toFixed(2),
+                        stock: String(row[colMap.stock] ?? "").trim() || "0",
+                        status: normalizedStatus
+                    });
+                }
+
+                if (newItems.length > 0) {
+                    const barcodeSet = new Set(newItems.map(item => item.barcode));
+                    inventory = inventory.filter(i => !barcodeSet.has(i.barcode)).concat(newItems);
+                    sync();
+                    renderTransactions();
+                    showToast(`Imported ${newItems.length} catalog items!`, "success");
+                } else {
+                    showToast("No valid product rows found in file", "error");
+                }
+            } catch (err) {
+                showToast("Failed to parse catalog file", "error");
+            }
+            if (elements.catalogExcelInput) elements.catalogExcelInput.value = "";
+        };
+        reader.readAsArrayBuffer(file);
     }
 
     function importOrderExcel(event) {
@@ -2830,61 +3196,6 @@
         reader.readAsArrayBuffer(file);
     }
 
-    function parseCSVLine(text) {
-        let p = '', r = [];
-        let q = false;
-        for (let i = 0; i < text.length; i++) {
-            let c = text[i];
-            if (c === '"') { q = !q; }
-            else if (c === ',' && !q) { r.push(p); p = ''; }
-            else { p += c; }
-        }
-        r.push(p);
-        return r;
-    }
-
-    function importCSV(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            const lines = e.target.result.split(/\r?\n/);
-            if(lines.length <= 1) return;
-
-            let timestampBase = Date.now();
-            let newItems = [];
-
-            for (let i = 1; i < lines.length; i++) {
-                const lineClean = lines[i].trim();
-                if (!lineClean) continue; 
-                
-                const c = parseCSVLine(lineClean);
-                if (c.length >= 6) {
-                    newItems.push({
-                        uniqueRef: timestampBase + i,
-                        id: (c[0] || "").trim(), 
-                        code: (c[1] || "").trim().toUpperCase(),
-                        barcode: (c[2] || "").trim(), 
-                        desc: (c[3] || "").trim(),
-                        price: parseFloat((c[4] || "0").trim()).toFixed(2), 
-                        rsp: parseFloat((c[5] || "0").trim()).toFixed(2), 
-                        stock: (c[6] || "").trim() || "0", 
-                        status: (c[7] || "").trim() || "Active"
-                    });
-                }
-            }
-
-            if(newItems.length > 0) {
-                const barcodeMap = new Set(newItems.map(item => item.barcode));
-                inventory = inventory.filter(i => !barcodeMap.has(i.barcode)).concat(newItems);
-                sync();
-                showToast(`Imported ${newItems.length} items!`, "success");
-            }
-            if(elements.csvInput) elements.csvInput.value = "";
-        };
-        reader.readAsText(file);
-    }
-
     let html5QrcodeScanner = null;
     function triggerBarcodeScanner() {
         const modal = document.getElementById('scannerModal');
@@ -2930,6 +3241,7 @@
         readerElement.style.display = "block";
         btn.innerHTML = `${SVG_ICONS.stop} Stop Camera`;
         btn.style.backgroundColor = "var(--md-sys-color-error)";
+        btn.style.color = "#ffffff";
         scanStatus.innerText = "Position barcode within viewfinder...";
 
         toolkitLiveScanner = new Html5Qrcode("toolkitLiveReader");
@@ -2967,6 +3279,7 @@
         
         btn.innerHTML = `${SVG_ICONS.camera} Start Scanner`;
         btn.style.backgroundColor = "var(--md-sys-color-accent)";
+        btn.style.color = "var(--md-sys-color-primary-contrast)";
         scanStatus.innerText = "";
         readerElement.style.display = "none";
 
@@ -2982,34 +3295,47 @@
         const file = event.target.files[0];
         if (!file) return;
 
+        if (typeof XLSX === 'undefined') {
+            showToast("Excel library not loaded yet", "error");
+            if (elements.toolkitExcelInput) elements.toolkitExcelInput.value = "";
+            return;
+        }
+
         const reader = new FileReader();
         reader.onload = (e) => {
-            const lines = e.target.result.split(/\r?\n/);
-            let parsedCodes = [];
-            const targetColumnIndex = 5; 
+            try {
+                const data = new Uint8Array(e.target.result);
+                const workbook = XLSX.read(data, { type: 'array' });
+                const firstSheetName = workbook.SheetNames[0];
+                const worksheet = workbook.Sheets[firstSheetName];
+                const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: "" });
 
-            for (let i = 0; i < lines.length; i++) {
-                const lineClean = lines[i].trim();
-                if (!lineClean) continue; 
-                const segments = parseCSVLine(lineClean);
-                if (segments.length > targetColumnIndex) {
-                    const targetCodeValue = segments[targetColumnIndex].replace(/^["']|["']$/g, '').trim();
-                    if (targetCodeValue !== "") parsedCodes.push(targetCodeValue);
+                const targetColumnIndex = 5; // Column F
+                const parsedCodes = [];
+
+                for (let i = 0; i < rows.length; i++) {
+                    const row = rows[i];
+                    if (row && row.length > targetColumnIndex) {
+                        const val = String(row[targetColumnIndex] ?? "").trim();
+                        if (val !== "") parsedCodes.push(val);
+                    }
                 }
-            }
 
-            if (parsedCodes.length === 0) {
-                showToast("No barcode items found in Column F", "error");
-            } else {
-                let currentVal = toolkitTextarea.value.trim();
-                if (currentVal.length > 0) currentVal += "\n";
-                toolkitTextarea.value = currentVal + parsedCodes.join("\n") + "\n";
-                showToast(`Imported ${parsedCodes.length} barcodes`, "success");
-                generateBarcodes();
+                if (parsedCodes.length === 0) {
+                    showToast("No barcode items found in Column F", "error");
+                } else {
+                    let currentVal = toolkitTextarea.value.trim();
+                    if (currentVal.length > 0) currentVal += "\n";
+                    toolkitTextarea.value = currentVal + parsedCodes.join("\n") + "\n";
+                    showToast(`Imported ${parsedCodes.length} barcodes`, "success");
+                    generateBarcodes();
+                }
+            } catch (err) {
+                showToast("Failed to read file", "error");
             }
             if (elements.toolkitExcelInput) elements.toolkitExcelInput.value = "";
         };
-        reader.readAsText(file);
+        reader.readAsArrayBuffer(file);
     }
 
     function clearToolkitBox() {
@@ -3027,7 +3353,8 @@
         const lines = input.split('\n').map(line => line.trim()).filter(line => line !== '');
         if (lines.length === 0) return;
 
-        const currentThemeColor = getComputedStyle(document.body).getPropertyValue('--md-sys-color-primary').trim() || '#0f172a';
+        // Always render barcode lines in high-contrast dark ink on white label background
+        const barcodeInkColor = '#0f172a';
 
         lines.forEach((code, index) => {
             const container = document.createElement('div');
@@ -3042,7 +3369,7 @@
             try {
                 JsBarcode("#barcode-render-" + index, code, {
                     format: "CODE128",
-                    lineColor: currentThemeColor,
+                    lineColor: barcodeInkColor,
                     width: 2,
                     height: 50,
                     displayValue: true,
@@ -3050,7 +3377,7 @@
                     margin: 6
                 });
             } catch (error) {
-                container.innerHTML = `<p style="color:var(--md-sys-color-error); font-size:11px; margin:0;">Invalid "${code}"</p>`;
+                container.innerHTML = `<p style="color:#e11d48; font-size:11px; margin:0;">Invalid "${escapeHTML(code)}"</p>`;
             }
         });
     }
