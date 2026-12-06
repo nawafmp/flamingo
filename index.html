@@ -421,7 +421,7 @@
             font-weight: 700;
         }
 
-        /* Clean Flex Stack Inside Order Panel (No <br> spacing hacks) */
+        /* Clean Flex Stack Inside Order Panel */
         .order-panel-stack {
             display: flex;
             flex-direction: column;
@@ -495,7 +495,7 @@
             transform: scale(0.98);
         }
 
-        /* Bottom Action Row: Primary Solid CTA (Share Excel) + Tonal Secondary (Labels) */
+        /* Bottom Action Row: Primary Solid CTA (Download Excel) + Tonal Secondary (Print Labels) */
         .order-action-bar-bottom {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -1199,7 +1199,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Unified Custom Modal Dialogs (Confirm & Save Input) */
+        /* Unified Custom Modal Dialogs (Confirm, Save Input, Download File Name) */
         .custom-dialog-backdrop {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -1465,7 +1465,7 @@
                                 Clear
                             </button>
                             <label class="btn-order-tonal" title="Import Order Excel (.xlsx / .xls / .csv)">
-                                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                                 Import Excel
                                 <input type="file" id="orderExcelInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importOrderExcel(event)">
                             </label>
@@ -1481,11 +1481,11 @@
                             <div id="transactionListBody"></div>
                         </div>
 
-                        <!-- Bottom Action Bar: Primary CTA (Share Excel) + Secondary Tonal CTA (Labels) -->
+                        <!-- Bottom Action Bar: Primary CTA (Download Excel) + Secondary Tonal CTA (Print Labels) -->
                         <div class="order-action-bar-bottom">
-                            <button class="btn-order-primary-cta" onclick="shareOrderSummary()" title="Share Order as Excel (.xlsx)">
-                                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                                Share Excel
+                            <button class="btn-order-primary-cta" onclick="promptDownloadOrderExcel()" title="Download Order as Excel (.xlsx)">
+                                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                Download Excel
                             </button>
                             <button class="btn-order-secondary-cta" onclick="sendOrderToBarcodeLabels()" title="Load Order Items into Barcode Label Printer">
                                 <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
@@ -1594,6 +1594,19 @@
         <div class="custom-dialog-actions">
             <button class="btn" style="background: var(--md-sys-color-surface-variant);" onclick="closeSaveOrderDialog(false)">Cancel</button>
             <button class="btn" style="background: var(--md-sys-color-primary); color: #fff;" onclick="closeSaveOrderDialog(true)">Save Order</button>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Download Excel File Name Modal Dialog -->
+<div class="custom-dialog-backdrop" id="downloadExcelDialogBackdrop">
+    <div class="custom-dialog">
+        <h4>Download Excel File</h4>
+        <p>Enter the file name for your Excel order export:</p>
+        <input type="text" id="downloadExcelNameInput" class="custom-dialog-input" placeholder="e.g. Order_List_2026-12-06" onkeydown="handleDownloadExcelKeydown(event)">
+        <div class="custom-dialog-actions">
+            <button class="btn" style="background: var(--md-sys-color-surface-variant);" onclick="closeDownloadExcelDialog(false)">Cancel</button>
+            <button class="btn" style="background: var(--md-sys-color-primary); color: #fff;" onclick="closeDownloadExcelDialog(true)">Download</button>
         </div>
     </div>
 </div>
@@ -1813,11 +1826,14 @@
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape") {
                 const saveBackdrop = document.getElementById('saveOrderDialogBackdrop');
+                const downloadBackdrop = document.getElementById('downloadExcelDialogBackdrop');
                 const confirmBackdrop = document.getElementById('confirmDialogBackdrop');
                 const scannerModal = document.getElementById('scannerModal');
 
                 if (saveBackdrop && saveBackdrop.style.display === 'flex') {
                     closeSaveOrderDialog(false);
+                } else if (downloadBackdrop && downloadBackdrop.style.display === 'flex') {
+                    closeDownloadExcelDialog(false);
                 } else if (confirmBackdrop && confirmBackdrop.style.display === 'flex') {
                     closeConfirmDialog(false);
                 } else if (scannerModal && scannerModal.style.display === 'flex') {
@@ -2485,7 +2501,14 @@
         });
     }
 
-    async function shareOrderSummary() {
+    function toProperCase(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+            .toLowerCase()
+            .replace(/(?:^|[\s\-\/\\(\[])([a-z])/g, (match) => match.toUpperCase());
+    }
+
+    function promptDownloadOrderExcel() {
         if (!transactions.length) {
             showToast("Order is empty!", "error");
             return;
@@ -2495,12 +2518,60 @@
             return;
         }
 
-        const dateStr = new Date().toISOString().slice(0, 10);
-        const fileName = `Order_List_${dateStr}.xlsx`;
+        const backdrop = document.getElementById('downloadExcelDialogBackdrop');
+        const input = document.getElementById('downloadExcelNameInput');
+        if (!backdrop || !input) return;
 
-        const sheetData = transactions.map(t => ({
-            Code: t.code,
-            Description: t.desc,
+        const dateStr = new Date().toISOString().slice(0, 10);
+        input.value = `Order_List_${dateStr}`;
+        backdrop.style.display = 'flex';
+        setTimeout(() => {
+            input.focus();
+            input.select();
+        }, 40);
+    }
+
+    function handleDownloadExcelKeydown(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            closeDownloadExcelDialog(true);
+        }
+    }
+
+    function closeDownloadExcelDialog(shouldDownload) {
+        const backdrop = document.getElementById('downloadExcelDialogBackdrop');
+        const input = document.getElementById('downloadExcelNameInput');
+        if (backdrop) backdrop.style.display = 'none';
+
+        if (!shouldDownload || !input) return;
+
+        let rawFileName = input.value.trim();
+        if (!rawFileName) {
+            showToast("Please enter a file name", "error");
+            return;
+        }
+
+        rawFileName = rawFileName.replace(/[<>:"/\\|?*]+/g, '_');
+        const fileName = rawFileName.toLowerCase().endsWith('.xlsx') ? rawFileName : `${rawFileName}.xlsx`;
+
+        downloadOrderExcel(fileName);
+    }
+
+    function downloadOrderExcel(fileName) {
+        if (!transactions.length) {
+            showToast("Order is empty!", "error");
+            return;
+        }
+        if (typeof XLSX === 'undefined') {
+            showToast("Excel library not loaded yet", "error");
+            return;
+        }
+
+        const sortedTransactions = [...transactions].sort((a, b) => (Number(b.qty) || 0) - (Number(a.qty) || 0));
+
+        const sheetData = sortedTransactions.map(t => ({
+            Code: toProperCase(t.code),
+            Description: toProperCase(t.desc),
             Qty: Number(t.qty) || 0
         }));
 
@@ -2516,20 +2587,6 @@
 
         const xlsxArrayBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
         const mimeType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-        const excelFile = new File([xlsxArrayBuffer], fileName, { type: mimeType });
-
-        if (navigator.canShare && navigator.canShare({ files: [excelFile] })) {
-            try {
-                await navigator.share({
-                    title: `Order List (${dateStr})`,
-                    files: [excelFile]
-                });
-                return;
-            } catch (err) {
-                if (err && err.name === 'AbortError') return;
-            }
-        }
-
         const blob = new Blob([xlsxArrayBuffer], { type: mimeType });
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
@@ -2580,7 +2637,7 @@
         window.print();
     }
 
-    // Custom Save Order Modal Dialog (Replaces native window.prompt)
+    // Custom Save Order Modal Dialog
     function promptSaveCurrentOrder() {
         if (!transactions.length) {
             showToast("Order is empty!", "error");
