@@ -178,7 +178,7 @@
         body { 
             background: var(--md-sys-color-bg); 
             margin: 0; 
-            padding: 8px; 
+            padding: 8px 8px 76px 8px; /* Bottom clearance for sticky mobile bar */
             color: var(--md-sys-color-text);
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
@@ -464,6 +464,9 @@
         }
 
         @media (min-width: 1024px) {
+            body {
+                padding: 14px;
+            }
             .main-split-layout {
                 display: grid;
                 grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -477,11 +480,16 @@
             }
 
             .inventory-table-container {
-                max-height: calc(100vh - 190px) !important;
+                max-height: calc(100vh - 225px) !important;
             }
 
             .order-list-container {
                 max-height: calc(100vh - 285px) !important;
+            }
+
+            /* Hide mobile bottom bar on desktop split-screen */
+            .mobile-order-bar {
+                display: none !important;
             }
         }
 
@@ -495,6 +503,7 @@
         
         h3 { 
             margin-top: 0; 
+            margin-bottom: 10px;
             color: var(--md-sys-color-primary); 
             font-size: 0.82rem; 
             border-bottom: 1px solid var(--md-sys-color-surface-variant); 
@@ -504,6 +513,7 @@
             align-items: center;
             justify-content: space-between;
             font-weight: 700;
+            gap: 8px;
         }
 
         .catalog-count-pill {
@@ -514,6 +524,128 @@
             padding: 2px 8px;
             border-radius: 999px;
             font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Surfaced Quick Controls Bar (Lot Size + Status Filter Pills) */
+        .catalog-quick-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        @media (min-width: 640px) {
+            .catalog-quick-controls {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .pill-group-wrap {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 1px;
+        }
+        .pill-group-wrap::-webkit-scrollbar {
+            display: none;
+        }
+
+        .pill-group-label {
+            font-size: 0.64rem;
+            font-weight: 700;
+            color: var(--md-sys-color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-right: 2px;
+            flex-shrink: 0;
+        }
+
+        .quick-pill {
+            border: 1px solid var(--md-sys-color-outline);
+            background: var(--md-sys-color-bg);
+            color: var(--md-sys-color-text-secondary);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 999px;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: inherit;
+        }
+        .quick-pill:hover {
+            border-color: var(--md-sys-color-accent);
+            color: var(--md-sys-color-primary);
+        }
+        .quick-pill.active {
+            background: var(--md-sys-color-primary);
+            color: var(--md-sys-color-primary-contrast);
+            border-color: var(--md-sys-color-primary);
+        }
+        .quick-pill.lot-pill {
+            font-family: 'JetBrains Mono', monospace;
+            padding: 4px 8px;
+        }
+        .quick-pill.lot-pill.active {
+            background: var(--md-sys-color-accent);
+            border-color: var(--md-sys-color-accent);
+            color: var(--md-sys-color-primary-contrast);
+        }
+
+        .pill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .pill-dot.green { background: #10b981; }
+        .pill-dot.orange { background: #f59e0b; }
+        .pill-dot.red { background: #ef4444; }
+
+        /* Empty Catalog Onboarding Card */
+        .empty-catalog-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 28px 16px;
+            gap: 10px;
+        }
+        .empty-catalog-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .empty-catalog-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--md-sys-color-primary);
+            margin: 0;
+        }
+        .empty-catalog-sub {
+            font-size: 0.74rem;
+            color: var(--md-sys-color-text-secondary);
+            max-width: 320px;
+            line-height: 1.4;
+            margin: 0;
+        }
+        .empty-catalog-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 4px;
         }
 
         /* Clean Flex Stack Inside Order Panel */
@@ -590,7 +722,7 @@
             transform: scale(0.98);
         }
 
-        /* Bottom Action Row: Primary Solid CTA (Download Excel) + Tonal Secondary (Print Labels) */
+        /* Bottom Action Row: Primary Solid CTA (Download Excel) + Tonal Secondary (View Barcodes) */
         .order-action-bar-bottom {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -1302,41 +1434,82 @@
         .text-right { text-align: right; }
         .text-center { text-align: center; }
 
-        /* Floating Scroll Arrow Button (Unobstructed Placement) */
-        .floating-scroll-btn {
+        /* Sticky Mobile Bottom Order Bar */
+        .mobile-order-bar {
             position: fixed;
-            bottom: 72px;
-            right: 16px;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 2300;
+            background: var(--md-sys-color-surface-trans);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid var(--md-sys-color-surface-variant);
+            box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.12);
+            padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .mobile-bar-metrics {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            min-width: 0;
+        }
+        .mobile-bar-sub {
+            font-size: 0.67rem;
+            font-weight: 600;
+            color: var(--md-sys-color-text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            white-space: nowrap;
+        }
+        .mobile-bar-total {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--md-sys-color-primary);
+            font-family: 'JetBrains Mono', monospace;
+            white-space: nowrap;
+        }
+        .mobile-bar-cta {
             background: var(--md-sys-color-primary);
             color: var(--md-sys-color-primary-contrast);
             border: none;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.28);
-            cursor: pointer;
-            z-index: 2400;
-            display: none;
+            border-radius: 10px;
+            height: 38px;
+            padding: 0 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.2s, background-color 0.2s, opacity 0.2s;
-            opacity: 0.92;
+            gap: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
         }
-        .floating-scroll-btn:hover {
-            transform: scale(1.08);
-            opacity: 1;
+        .mobile-bar-cta:active {
+            transform: scale(0.97);
         }
 
         /* Toast Notifications with Undo Button */
         #toastContainer {
             position: fixed;
-            bottom: 12px;
+            bottom: 66px;
             right: 12px;
             z-index: 3000;
             display: flex;
             flex-direction: column;
             gap: 6px;
             pointer-events: none;
+        }
+        @media (min-width: 1024px) {
+            #toastContainer {
+                bottom: 14px;
+            }
         }
         .toast {
             pointer-events: auto;
@@ -1417,7 +1590,6 @@
         .custom-dialog-actions { display: flex; gap: 8px; justify-content: flex-end; }
 
         @media (min-width: 768px) {
-            body { padding: 14px; }
             .form-grid { flex-direction: row; flex-wrap: wrap; }
             .form-unit { flex: 1 1 calc(50% - 10px); }
         }
@@ -1446,7 +1618,7 @@
                 <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             </button>
 
-            <!-- Actions Dropdown containing Lot, Theme, Font, Excel Import/Export, and Controls -->
+            <!-- Actions Dropdown (Theme, Font, Excel Import/Export, Columns, Clear) -->
             <div class="header-actions-wrapper">
                 <button class="btn-toggle-actions" id="btnToggleControls" onclick="toggleControlPanel(event)" title="Toggle Action Panel">
                     <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1456,17 +1628,7 @@
                 
                 <div class="actions-popover-panel" id="actionsPopoverMenu">
                     <div class="actions-grid">
-                        <!-- Row 1: Lot & Theme -->
-                        <div class="actions-select-unit">
-                            <label>Lot:</label>
-                            <select id="lotSizeSelector">
-                                <option value="1">1 pc</option>
-                                <option value="6">6 pcs</option>
-                                <option value="12" selected>12 pcs</option>
-                                <option value="24">24 pcs</option>
-                            </select>
-                        </div>
-
+                        <!-- Row 1: Theme & Font -->
                         <div class="actions-select-unit">
                             <label>Theme:</label>
                             <select id="themeSelector" onchange="setTheme(this.value)">
@@ -1480,7 +1642,6 @@
                             </select>
                         </div>
 
-                        <!-- Row 2: Font & Status Filter -->
                         <div class="actions-select-unit">
                             <label>Font:</label>
                             <select id="fontSelector" onchange="setFont(this.value)">
@@ -1491,17 +1652,7 @@
                             </select>
                         </div>
 
-                        <div class="actions-select-unit">
-                            <label>Status:</label>
-                            <select id="statusFilter" onchange="renderTable()">
-                                <option value="All">All Status</option>
-                                <option value="Active">Active & Regular</option>
-                                <option value="Regular">Regular Only</option>
-                                <option value="Blocked">Blocked</option>
-                            </select>
-                        </div>
-
-                        <!-- Row 3: Unified Excel (.xlsx/.xls/.csv) Import & Export -->
+                        <!-- Row 2: Unified Excel (.xlsx/.xls/.csv) Import & Export -->
                         <label class="btn btn-excel ctrl-item" title="Import Catalog Excel (.xlsx / .xls / .csv)" style="cursor: pointer;">
                             <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                             Import Excel
@@ -1512,7 +1663,7 @@
                             Export Excel
                         </button>
 
-                        <!-- Row 4: Columns Dropdown & Clear Catalog -->
+                        <!-- Row 3: Columns Dropdown & Clear Catalog -->
                         <div class="columns-panel-wrapper">
                             <button class="dropdown-trigger-btn" onclick="toggleVisibilityDropdown(event)">Columns</button>
                             <div class="dropdown-menu-panel" id="columnVisibilityMenu">
@@ -1537,12 +1688,37 @@
     <!-- Split View Container (Left: Product Catalog, Right: Active Order / Product / Barcode Workspace) -->
     <div class="main-split-layout">
         <!-- Left Pane: Product Catalog -->
-        <div class="split-pane-catalog">
+        <div class="split-pane-catalog" id="catalogCardSection">
             <div class="card">
                 <h3>
                     <span>Product Catalog</span>
                     <span class="catalog-count-pill" id="catalogCountPill">0 items</span>
                 </h3>
+
+                <!-- Surfaced One-Tap Status Filter & Lot Size Pills -->
+                <div class="catalog-quick-controls">
+                    <div class="pill-group-wrap" role="group" aria-label="Filter by Status">
+                        <span class="pill-group-label">Status:</span>
+                        <button type="button" class="quick-pill status-pill active" data-status="Active" onclick="setStatusFilter('Active')">
+                            <span class="pill-dot green"></span>Active
+                        </button>
+                        <button type="button" class="quick-pill status-pill" data-status="Regular" onclick="setStatusFilter('Regular')">
+                            <span class="pill-dot orange"></span>Regular
+                        </button>
+                        <button type="button" class="quick-pill status-pill" data-status="All" onclick="setStatusFilter('All')">All</button>
+                        <button type="button" class="quick-pill status-pill" data-status="Blocked" onclick="setStatusFilter('Blocked')">
+                            <span class="pill-dot red"></span>Blocked
+                        </button>
+                    </div>
+
+                    <div class="pill-group-wrap" role="group" aria-label="Select Lot Size">
+                        <span class="pill-group-label">Lot:</span>
+                        <button type="button" class="quick-pill lot-pill" data-lot="1" onclick="setLotSize(1)">+1</button>
+                        <button type="button" class="quick-pill lot-pill" data-lot="6" onclick="setLotSize(6)">+6</button>
+                        <button type="button" class="quick-pill lot-pill active" data-lot="12" onclick="setLotSize(12)">+12</button>
+                        <button type="button" class="quick-pill lot-pill" data-lot="24" onclick="setLotSize(24)">+24</button>
+                    </div>
+                </div>
 
                 <div class="filter-search-wrapper" id="searchFieldWrapper">
                     <div class="filter-search-container">
@@ -1742,10 +1918,17 @@
     </div>
 </div>
 
-<!-- Floating Scroll Arrow Button -->
-<button id="floatingScrollBtn" class="floating-scroll-btn" onclick="handleFloatingScroll()" title="Scroll">
-    <svg id="floatingScrollIcon" class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
-</button>
+<!-- Sticky Mobile Bottom Bar (Live Order Summary + One-Tap Jump) -->
+<div class="mobile-order-bar" id="mobileOrderBar">
+    <div class="mobile-bar-metrics">
+        <span class="mobile-bar-sub" id="mobileBarSummary">0 items · 0 pcs</span>
+        <span class="mobile-bar-total">Total: <span id="mobileBarTotalVal">0.00</span></span>
+    </div>
+    <button type="button" class="mobile-bar-cta" id="mobileBarJumpBtn" onclick="handleMobileOrderJump()">
+        <span id="mobileBarJumpLabel">View Order</span>
+        <svg id="mobileBarJumpIcon" class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+    </button>
+</div>
 
 <div id="toastContainer"></div>
 
@@ -1807,6 +1990,9 @@
     let currentBarcodeSlideIndex = 0;
     let scanAudioCtx = null;
 
+    let currentStatusFilter = 'Active';
+    let currentLotSize = 12;
+
     let visibleColumns = {
         id: false,
         actions: false
@@ -1817,8 +2003,6 @@
         edit: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
         trash: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
         close: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
-        arrowDown: '<svg class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>',
-        arrowUp: '<svg class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>',
         camera: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
         stop: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
         moon: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
@@ -1835,8 +2019,6 @@
         stock: document.getElementById('stock'),
         status: document.getElementById('status'),
         tableFilter: document.getElementById('tableFilter'),
-        statusFilter: document.getElementById('statusFilter'),
-        lotSizeSelector: document.getElementById('lotSizeSelector'),
         inventoryTbody: document.querySelector("#inventoryTable tbody"),
         transactionListBody: document.getElementById('transactionListBody'),
         footerGrandTotalVal: document.getElementById('footerGrandTotalVal'),
@@ -1855,7 +2037,10 @@
         regularQuickActionPanel: document.getElementById('regularQuickActionPanel'),
         networkStatusPill: document.getElementById('networkStatusPill'),
         btnInstallPwa: document.getElementById('btnInstallPwa'),
-        btnQuickDarkToggle: document.getElementById('btnQuickDarkToggle')
+        btnQuickDarkToggle: document.getElementById('btnQuickDarkToggle'),
+        mobileBarSummary: document.getElementById('mobileBarSummary'),
+        mobileBarTotalVal: document.getElementById('mobileBarTotalVal'),
+        mobileBarJumpLabel: document.getElementById('mobileBarJumpLabel')
     };
 
     const calcEl = {
@@ -2016,7 +2201,12 @@
     window.onload = () => { 
         initOfflinePWA();
 
-        if (elements.statusFilter) elements.statusFilter.value = "Active";
+        const savedLot = parseInt(localStorage.getItem('flamingo_lot_size'), 10);
+        if ([1, 6, 12, 24].includes(savedLot)) {
+            setLotSize(savedLot, true);
+        }
+
+        setStatusFilter('Active', true);
 
         const savedTheme = localStorage.getItem('flamingo_app_theme') || 'default';
         setTheme(savedTheme);
@@ -2027,7 +2217,7 @@
         renderTable(); 
         renderTransactions(); 
         updateSavedOrdersDropdown();
-        updateFloatingScrollButton();
+        updateMobileBarState();
 
         // Delegated Click Handlers for Catalog Table
         elements.inventoryTbody.addEventListener('click', (e) => {
@@ -2069,9 +2259,8 @@
             }
         });
 
-        window.addEventListener("scroll", () => {
-            updateFloatingScrollButton();
-        });
+        window.addEventListener("scroll", updateMobileBarState, { passive: true });
+        window.addEventListener("resize", updateMobileBarState, { passive: true });
 
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape") {
@@ -2104,6 +2293,80 @@
             }
         });
     };
+
+    /* Surfaced Quick Pill Controls */
+    function setStatusFilter(statusVal, skipRender = false) {
+        currentStatusFilter = statusVal;
+        document.querySelectorAll('.status-pill').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-status') === statusVal);
+        });
+        if (!skipRender) renderTable();
+    }
+
+    function setLotSize(lotVal, silent = false) {
+        currentLotSize = parseInt(lotVal, 10) || 12;
+        localStorage.setItem('flamingo_lot_size', String(currentLotSize));
+        document.querySelectorAll('.lot-pill').forEach(btn => {
+            btn.classList.toggle('active', parseInt(btn.getAttribute('data-lot'), 10) === currentLotSize);
+        });
+        if (!silent) {
+            showToast(`Lot increment set to +${currentLotSize} pcs`, 'info');
+        }
+    }
+
+    /* Sample Catalog Loader for Empty State Onboarding */
+    function loadSampleCatalog() {
+        const now = Date.now();
+        const sampleItems = [
+            { uniqueRef: now + 1, id: "1001", code: "NB-A4-100", barcode: "6291100100011", desc: "A4 Spiral Notebook 100 Sheets Ruled 70 GSM", price: "4.50", rsp: "7.50", stock: "240", status: "Regular" },
+            { uniqueRef: now + 2, id: "1002", code: "PEN-GEL-05", barcode: "6291100100028", desc: "0.5mm Fine Gel Ink Pen Blue (Box of 12)", price: "8.25", rsp: "14.00", stock: "180", status: "Regular" },
+            { uniqueRef: now + 3, id: "1003", code: "FLD-PP-A4", barcode: "6291100100035", desc: "A4 Clear PP Document Folder Heavy Duty", price: "1.80", rsp: "3.50", stock: "500", status: "Active" },
+            { uniqueRef: now + 4, id: "1004", code: "MRK-WB-4C", barcode: "6291100100042", desc: "Whiteboard Marker Chisel Tip 4-Color Set", price: "6.00", rsp: "10.50", stock: "95", status: "Active" },
+            { uniqueRef: now + 5, id: "1005", code: "STP-HD-24", barcode: "6291100100059", desc: "Heavy Duty Metal Stapler No. 24/6", price: "11.50", rsp: "19.00", stock: "60", status: "Active" },
+            { uniqueRef: now + 6, id: "1006", code: "STK-NT-3X3", barcode: "6291100100066", desc: "Neon Sticky Notes Pad 3x3 Inch 100 Sheets", price: "2.10", rsp: "4.00", stock: "310", status: "Regular" }
+        ];
+        inventory = sampleItems;
+        sync();
+        showToast("Loaded 6 sample stationery products!", "success");
+    }
+
+    /* Sticky Mobile Bottom Bar Logic */
+    function isViewportInWorkspace() {
+        const workspaceCard = document.getElementById('targetWorkspaceCard');
+        if (!workspaceCard) return false;
+        const rect = workspaceCard.getBoundingClientRect();
+        return rect.top < window.innerHeight * 0.55;
+    }
+
+    function updateMobileBarState() {
+        const iconEl = document.getElementById('mobileBarJumpIcon');
+        if (!elements.mobileBarJumpLabel || !iconEl) return;
+
+        if (isViewportInWorkspace()) {
+            elements.mobileBarJumpLabel.innerText = "Back to Catalog";
+            iconEl.innerHTML = '<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>';
+        } else {
+            elements.mobileBarJumpLabel.innerText = "View Order";
+            iconEl.innerHTML = '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>';
+        }
+    }
+
+    function handleMobileOrderJump() {
+        if (isViewportInWorkspace()) {
+            const catalogSection = document.getElementById('catalogCardSection');
+            if (catalogSection) {
+                catalogSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        } else {
+            switchWorkspaceTab('order');
+            const targetCard = document.getElementById('targetWorkspaceCard');
+            if (targetCard) {
+                targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+    }
 
     function showToast(message, type = 'info', undoCallback = null) {
         const container = document.getElementById('toastContainer');
@@ -2212,35 +2475,6 @@
         document.body.classList.add('font-' + fontName);
         localStorage.setItem('flamingo_app_font', fontName);
         if (elements.fontSelector) elements.fontSelector.value = fontName;
-    }
-
-    function handleFloatingScroll() {
-        const scrollMiddle = (document.documentElement.scrollHeight - window.innerHeight) / 2;
-        if (window.scrollY < scrollMiddle) {
-            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
-        } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    }
-
-    function updateFloatingScrollButton() {
-        const btn = document.getElementById('floatingScrollBtn');
-        const icon = document.getElementById('floatingScrollIcon');
-        if (!btn) return;
-        const totalScrollable = document.documentElement.scrollHeight - window.innerHeight;
-        if (totalScrollable <= 40) {
-            btn.style.display = 'none';
-            return;
-        }
-        btn.style.display = 'flex';
-        const scrollMiddle = totalScrollable / 2;
-        if (window.scrollY < scrollMiddle) {
-            if (icon) icon.outerHTML = '<svg id="floatingScrollIcon" class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>';
-            btn.title = 'Scroll to bottom';
-        } else {
-            if (icon) icon.outerHTML = '<svg id="floatingScrollIcon" class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>';
-            btn.title = 'Scroll to top';
-        }
     }
 
     function toggleControlPanel(event) {
@@ -2394,10 +2628,10 @@
     function getFilteredInventory() {
         const filterInput = elements.tableFilter.value.toLowerCase().trim();
         const searchTokens = filterInput.split(/\s+/).filter(t => t.length > 0);
-        const stat = elements.statusFilter.value;
+        const stat = currentStatusFilter;
 
         if (elements.regularQuickActionPanel) {
-            elements.regularQuickActionPanel.style.display = (stat === "Regular") ? "block" : "none";
+            elements.regularQuickActionPanel.style.display = (stat === "Regular" && inventory.length > 0) ? "block" : "none";
         }
 
         return inventory.filter(i => {
@@ -2421,11 +2655,36 @@
             elements.catalogCountPill.innerText = `${filtered.length} / ${inventory.length}`;
         }
 
+        if (inventory.length === 0) {
+            elements.inventoryTbody.innerHTML = `
+                <tr>
+                    <td colspan="4" style="padding: 0; border-bottom: none;">
+                        <div class="empty-catalog-card">
+                            <div class="empty-catalog-icon">
+                                <svg class="ui-icon-lg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            </div>
+                            <p class="empty-catalog-title">Your Product Catalog is Empty</p>
+                            <p class="empty-catalog-sub">Import your Excel/CSV price list to start building orders, or load sample stationery items to test the workflow.</p>
+                            <div class="empty-catalog-actions">
+                                <button type="button" class="btn btn-export-all" onclick="document.getElementById('catalogExcelInput').click()">
+                                    <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                    Import Catalog Excel
+                                </button>
+                                <button type="button" class="btn btn-excel" onclick="loadSampleCatalog()">
+                                    Load Sample Data
+                                </button>
+                            </div>
+                        </div>
+                    </td>
+                </tr>`;
+            return;
+        }
+
         if (filtered.length === 0) {
             elements.inventoryTbody.innerHTML = `
                 <tr>
                     <td colspan="4" style="text-align:center; padding: 24px 12px; color: var(--md-sys-color-text-secondary); font-size: 0.78rem;">
-                        No products match your search or filter. Use <strong>Actions → Import Excel</strong> or the <strong>Product</strong> tab to add items.
+                        No products match your current search or <strong>${escapeHTML(currentStatusFilter)}</strong> filter.
                     </td>
                 </tr>`;
             return;
@@ -2465,7 +2724,7 @@
                                     <span style="color:var(--price-highlight-text); font-weight:700;">${priceNum}</span> | ${rspNum} (${stockVal})
                                 </span>
                             </div>
-                            <button class="btn btn-plus" title="Add to Order" data-code="${safeCode}">${SVG_ICONS.plus}</button>
+                            <button class="btn btn-plus" title="Add +${currentLotSize} to Order" data-code="${safeCode}">${SVG_ICONS.plus}</button>
                         </div>
                     </td>
                     <td class="col-actions" style="display: ${actionsStyle};">
@@ -2484,7 +2743,7 @@
         const item = inventory.find(i => i.code === code);
         if (!item) return;
 
-        const lotIncrement = parseInt(elements.lotSizeSelector.value) || 12;
+        const lotIncrement = currentLotSize || 12;
 
         const existingIndex = transactions.findIndex(t => t.code === item.code);
         if (existingIndex !== -1) {
@@ -2512,7 +2771,7 @@
             return;
         }
 
-        const lotIncrement = parseInt(elements.lotSizeSelector.value) || 12;
+        const lotIncrement = currentLotSize || 12;
 
         filtered.forEach(item => {
             if (item.status === "Regular") {
@@ -2532,7 +2791,7 @@
         });
 
         syncTransactions();
-        showToast(`Added all regular items (Lot: ${lotIncrement})`, "success");
+        showToast(`Added all regular items (Lot: +${lotIncrement})`, "success");
     }
 
     function changeQtyStep(ref, delta) {
@@ -2747,11 +3006,21 @@
         const subtotal = subtotalCents / 100;
         const vatTotal = subtotal * 0.05;
         const netGrandTotal = subtotal + vatTotal;
+        const formattedGrand = netGrandTotal.toFixed(2);
 
-        if (elements.footerGrandTotalVal) elements.footerGrandTotalVal.innerText = netGrandTotal.toFixed(2);
+        if (elements.footerGrandTotalVal) elements.footerGrandTotalVal.innerText = formattedGrand;
         if (elements.summaryTotalPcs) elements.summaryTotalPcs.innerText = totalPcs;
         if (elements.summarySubtotal) elements.summarySubtotal.innerText = subtotal.toFixed(2);
         if (elements.summaryVat) elements.summaryVat.innerText = vatTotal.toFixed(2);
+
+        // Sync Mobile Bottom Bar
+        if (elements.mobileBarSummary) {
+            const itemWord = transactions.length === 1 ? 'item' : 'items';
+            elements.mobileBarSummary.innerText = `${transactions.length} ${itemWord} · ${totalPcs} pcs`;
+        }
+        if (elements.mobileBarTotalVal) {
+            elements.mobileBarTotalVal.innerText = formattedGrand;
+        }
     }
 
     function remTrans(ref) { 
@@ -3454,12 +3723,6 @@
 
         currentBarcodeSlideIndex = toolkitLiveScanner ? (lines.length - 1) : 0;
         updateBarcodeCarouselView();
-    }
-
-    function scrollToOrders() {
-        switchWorkspaceTab('order');
-        const container = document.getElementById('targetWorkspaceCard');
-        if (container) container.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 </script>
 
