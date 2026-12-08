@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" type="text/javascript"></script>
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
@@ -20,7 +20,6 @@
             /* Default Theme (Ocean Indigo) */
             --md-sys-color-bg: #f0f4f8; 
             --md-sys-color-surface: #ffffff;
-            --md-sys-color-surface-elevated: #f8fafc;
             --md-sys-color-surface-trans: rgba(255, 255, 255, 0.92);
             --md-sys-color-surface-variant: #e2e8f0;
             --md-sys-color-primary: #0f172a; 
@@ -41,15 +40,14 @@
             --select-chevron: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
         }
 
-        /* Refined Dark Theme (Midnight Slate - Layered Elevation & Subtle Borders) */
+        /* Dark Theme (Midnight Slate) */
         body.theme-dark {
             --md-sys-color-bg: #0b1120; 
-            --md-sys-color-surface: #131c31;
-            --md-sys-color-surface-elevated: #1e293b;
-            --md-sys-color-surface-trans: rgba(19, 28, 49, 0.92);
-            --md-sys-color-surface-variant: #263349;
+            --md-sys-color-surface: #1e293b;
+            --md-sys-color-surface-trans: rgba(30, 41, 59, 0.92);
+            --md-sys-color-surface-variant: #334155;
             --md-sys-color-primary: #f8fafc; 
-            --md-sys-color-primary-contrast: #0b1120;
+            --md-sys-color-primary-contrast: #0f172a;
             --md-sys-color-primary-container: #0c4a6e; 
             --md-sys-color-on-primary-container: #7dd3fc;
             --md-sys-color-accent: #38bdf8; 
@@ -57,12 +55,12 @@
             --md-sys-color-error: #fb7185;
             --md-sys-color-error-container: #4c0519;
             --md-sys-color-on-error-container: #fda4af;
-            --md-sys-color-outline: rgba(255, 255, 255, 0.11); 
+            --md-sys-color-outline: #475569; 
             --md-sys-color-text: #f1f5f9;
             --md-sys-color-text-secondary: #94a3b8;
             --price-highlight-text: #38bdf8;
-            --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
-            --card-shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.52);
+            --card-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+            --card-shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.45);
             --select-chevron: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1f5f9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
         }
 
@@ -70,7 +68,6 @@
         body.theme-flamingo {
             --md-sys-color-bg: #f4f8f6; 
             --md-sys-color-surface: #ffffff;
-            --md-sys-color-surface-elevated: #f8fbf9;
             --md-sys-color-surface-trans: rgba(255, 255, 255, 0.92);
             --md-sys-color-surface-variant: #dcf2e5;
             --md-sys-color-primary: #064e3b; 
@@ -91,7 +88,6 @@
         body.theme-forest {
             --md-sys-color-bg: #f3f7f4; 
             --md-sys-color-surface: #ffffff;
-            --md-sys-color-surface-elevated: #f8fbf9;
             --md-sys-color-surface-trans: rgba(255, 255, 255, 0.92);
             --md-sys-color-surface-variant: #e0ece4;
             --md-sys-color-primary: #113f26; 
@@ -112,7 +108,6 @@
         body.theme-darkgreen {
             --md-sys-color-bg: #f2f7f4; 
             --md-sys-color-surface: #ffffff;
-            --md-sys-color-surface-elevated: #f7fbf8;
             --md-sys-color-surface-trans: rgba(255, 255, 255, 0.92);
             --md-sys-color-surface-variant: #d5e5dc;
             --md-sys-color-primary: #006039; 
@@ -133,7 +128,6 @@
         body.theme-black {
             --md-sys-color-bg: #f4f4f5; 
             --md-sys-color-surface: #ffffff;
-            --md-sys-color-surface-elevated: #fafafa;
             --md-sys-color-surface-trans: rgba(255, 255, 255, 0.92);
             --md-sys-color-surface-variant: #e4e4e7;
             --md-sys-color-primary: #09090b; 
@@ -154,7 +148,6 @@
         body.theme-darkblue {
             --md-sys-color-bg: #f0f4f9; 
             --md-sys-color-surface: #ffffff;
-            --md-sys-color-surface-elevated: #f8fafc;
             --md-sys-color-surface-trans: rgba(255, 255, 255, 0.92);
             --md-sys-color-surface-variant: #dbe4ef;
             --md-sys-color-primary: #0f2744; 
@@ -179,21 +172,16 @@
 
         * {
             box-sizing: border-box;
-        }
-
-        .tabular-num {
-            font-variant-numeric: tabular-nums;
+            transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         body { 
             background: var(--md-sys-color-bg); 
             margin: 0; 
             padding: 8px; 
-            padding-bottom: 68px;
             color: var(--md-sys-color-text);
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-            transition: background-color 0.2s ease, color 0.2s ease;
         }
         
         .container { max-width: 1480px; margin: 0 auto; }
@@ -228,7 +216,7 @@
             -webkit-backdrop-filter: blur(10px);
             padding: 8px 12px; 
             border-radius: 12px; 
-            border: 1px solid var(--md-sys-color-outline);
+            border: 1px solid var(--md-sys-color-surface-variant);
             box-shadow: var(--card-shadow);
             position: relative;
             z-index: 500;
@@ -287,8 +275,8 @@
         }
 
         .btn-theme-quick {
-            background: var(--md-sys-color-surface-elevated);
-            border: 1px solid var(--md-sys-color-outline);
+            background: var(--md-sys-color-surface-variant);
+            border: none;
             color: var(--md-sys-color-primary);
             width: 32px;
             height: 32px;
@@ -310,8 +298,8 @@
         }
 
         .btn-toggle-actions {
-            background: var(--md-sys-color-surface-elevated);
-            border: 1px solid var(--md-sys-color-outline);
+            background: var(--md-sys-color-surface-variant);
+            border: none;
             color: var(--md-sys-color-primary);
             font-size: 0.75rem;
             cursor: pointer;
@@ -335,9 +323,9 @@
             right: 0;
             width: min(350px, 92vw);
             background: var(--md-sys-color-surface);
-            border: 1px solid var(--md-sys-color-outline);
+            border: 1px solid var(--md-sys-color-surface-variant);
             border-radius: 12px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
             z-index: 1000;
             padding: 10px;
         }
@@ -376,7 +364,7 @@
             display: flex;
             align-items: center;
             gap: 4px;
-            background: var(--md-sys-color-surface-elevated);
+            background: var(--md-sys-color-bg);
             border: 1px solid var(--md-sys-color-outline);
             border-radius: 8px;
             padding: 0 6px;
@@ -418,7 +406,7 @@
         }
 
         .dropdown-trigger-btn {
-            background: var(--md-sys-color-surface-elevated);
+            background: var(--md-sys-color-surface);
             border: 1px solid var(--md-sys-color-outline);
             font-weight: 600;
             color: var(--md-sys-color-primary);
@@ -440,9 +428,9 @@
             left: 0;
             width: 160px;
             background: var(--md-sys-color-surface);
-            border: 1px solid var(--md-sys-color-outline);
+            border: 1px solid var(--md-sys-color-surface-variant);
             border-radius: 8px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.24);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
             z-index: 1100;
             padding: 4px 0;
         }
@@ -458,7 +446,7 @@
             cursor: pointer;
             margin: 0;
         }
-        .dropdown-item-label:hover { background-color: var(--md-sys-color-surface-elevated); }
+        .dropdown-item-label:hover { background-color: var(--md-sys-color-bg); }
         .dropdown-item-label input[type="checkbox"] { width: 14px; height: 14px; accent-color: var(--md-sys-color-accent); margin: 0; }
 
         /* Responsive Split View Layout */
@@ -476,9 +464,6 @@
         }
 
         @media (min-width: 1024px) {
-            body {
-                padding-bottom: 14px;
-            }
             .main-split-layout {
                 display: grid;
                 grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -492,15 +477,11 @@
             }
 
             .inventory-table-container {
-                max-height: calc(100vh - 220px) !important;
+                max-height: calc(100vh - 190px) !important;
             }
 
             .order-list-container {
                 max-height: calc(100vh - 285px) !important;
-            }
-
-            .mobile-sticky-order-bar {
-                display: none !important;
             }
         }
 
@@ -508,13 +489,12 @@
             background: var(--md-sys-color-surface); 
             padding: 12px; 
             border-radius: 14px; 
-            border: 1px solid var(--md-sys-color-outline);
+            border: 1px solid var(--md-sys-color-surface-variant);
             box-shadow: var(--card-shadow);
         }
         
         h3 { 
             margin-top: 0; 
-            margin-bottom: 10px;
             color: var(--md-sys-color-primary); 
             font-size: 0.82rem; 
             border-bottom: 1px solid var(--md-sys-color-surface-variant); 
@@ -523,104 +503,17 @@
             display: flex; 
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
             font-weight: 700;
-            flex-wrap: wrap;
-        }
-
-        .catalog-header-right {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        /* Persistent Quick Lot-Size Selector Chip */
-        .lot-chip-group {
-            display: inline-flex;
-            align-items: center;
-            background: var(--md-sys-color-surface-elevated);
-            border: 1px solid var(--md-sys-color-outline);
-            border-radius: 999px;
-            padding: 2px;
-            gap: 2px;
-        }
-        .lot-chip-label {
-            font-size: 0.62rem;
-            font-weight: 700;
-            color: var(--md-sys-color-text-secondary);
-            text-transform: uppercase;
-            padding: 0 5px 0 6px;
-            letter-spacing: 0.03em;
-        }
-        .lot-chip-btn {
-            border: none;
-            background: transparent;
-            color: var(--md-sys-color-text-secondary);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.66rem;
-            font-weight: 700;
-            padding: 2px 7px;
-            border-radius: 999px;
-            cursor: pointer;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-        .lot-chip-btn:hover {
-            color: var(--md-sys-color-primary);
-        }
-        .lot-chip-btn.active {
-            background: var(--md-sys-color-primary);
-            color: var(--md-sys-color-primary-contrast);
         }
 
         .catalog-count-pill {
-            font-size: 0.66rem;
+            font-size: 0.68rem;
             font-weight: 700;
             color: var(--md-sys-color-text-secondary);
-            background: var(--md-sys-color-surface-elevated);
-            border: 1px solid var(--md-sys-color-outline);
+            background: var(--md-sys-color-bg);
             padding: 2px 8px;
             border-radius: 999px;
             font-family: 'JetBrains Mono', monospace;
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* Quick-Filter Status Chips Above Catalog Table */
-        .quick-status-chips {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            overflow-x: auto;
-            scrollbar-width: none;
-            margin-bottom: 8px;
-            padding-bottom: 2px;
-        }
-        .quick-status-chips::-webkit-scrollbar {
-            display: none;
-        }
-        .status-filter-chip {
-            border: 1px solid var(--md-sys-color-outline);
-            background: var(--md-sys-color-surface-elevated);
-            color: var(--md-sys-color-text-secondary);
-            font-size: 0.69rem;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 999px;
-            cursor: pointer;
-            white-space: nowrap;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            transition: all 0.15s ease;
-        }
-        .status-filter-chip:hover {
-            border-color: var(--md-sys-color-accent);
-            color: var(--md-sys-color-primary);
-        }
-        .status-filter-chip.active {
-            background: var(--md-sys-color-primary-container);
-            border-color: var(--md-sys-color-accent);
-            color: var(--md-sys-color-on-primary-container);
-            font-weight: 700;
         }
 
         /* Clean Flex Stack Inside Order Panel */
@@ -648,7 +541,7 @@
             width: 100%;
             height: 36px;
             min-height: 36px;
-            background: var(--md-sys-color-surface-elevated);
+            background: var(--md-sys-color-surface-variant);
             color: var(--md-sys-color-primary);
             border: 1px solid var(--md-sys-color-outline);
             border-radius: 8px;
@@ -697,7 +590,7 @@
             transform: scale(0.98);
         }
 
-        /* Bottom Action Row: Primary Solid CTA (Download Excel) + Tonal Secondary (View Barcodes) */
+        /* Bottom Action Row: Primary Solid CTA (Download Excel) + Tonal Secondary (Print Labels) */
         .order-action-bar-bottom {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -761,7 +654,7 @@
             width: 100%;
             height: 36px;
             min-height: 36px;
-            background: var(--md-sys-color-surface-elevated);
+            background: var(--md-sys-color-surface-variant);
             border: 1px solid var(--md-sys-color-outline);
             border-radius: 8px;
             padding: 0 8px;
@@ -795,9 +688,9 @@
             max-height: 220px;
             overflow-y: auto;
             background: var(--md-sys-color-surface);
-            border: 1px solid var(--md-sys-color-outline);
+            border: 1px solid var(--md-sys-color-surface-variant);
             border-radius: 8px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.24);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
             z-index: 150;
             padding: 4px 0;
         }
@@ -812,7 +705,7 @@
             cursor: pointer;
             gap: 8px;
         }
-        .saved-order-row:hover { background-color: var(--md-sys-color-surface-elevated); }
+        .saved-order-row:hover { background-color: var(--md-sys-color-bg); }
         .saved-order-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
         .saved-order-delete-btn {
             background: transparent;
@@ -849,8 +742,8 @@
             padding-left: 34px;
             border-radius: 8px;
             border: 1px solid var(--md-sys-color-outline);
-            background-color: var(--md-sys-color-surface-elevated);
-            font-size: 0.82rem;
+            background-color: var(--md-sys-color-surface);
+            font-size: 0.8rem;
         }
         .search-icon-prefix {
             position: absolute;
@@ -950,7 +843,6 @@
             padding: 1px 6px;
             border-radius: 10px;
             font-weight: 700;
-            font-variant-numeric: tabular-nums;
         }
 
         .header-grand-total-badge {
@@ -979,7 +871,6 @@
             color: var(--md-sys-color-primary);
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.82rem;
-            font-variant-numeric: tabular-nums;
         }
 
         .form-grid { display: flex; flex-direction: column; gap: 10px; width: 100%; }
@@ -1000,8 +891,8 @@
             padding: 8px 10px; 
             border: 1px solid var(--md-sys-color-outline); 
             border-radius: 8px; 
-            font-size: 0.82rem; 
-            background: var(--md-sys-color-surface-elevated); 
+            font-size: 0.8rem; 
+            background: var(--md-sys-color-surface); 
             color: var(--md-sys-color-primary);
             font-family: inherit;
         }
@@ -1043,18 +934,16 @@
         #scanStatus { text-align: center; font-weight: 600; margin-bottom: 8px; min-height: 16px; font-size: 0.75rem; }
         #toolkitLiveReader { width: 100%; max-width: 380px; margin: 0 auto 8px auto; border-radius: 10px; overflow: hidden; background: #000; display: none; border: 1px solid var(--md-sys-color-outline); }
 
-        /* Barcode Carousel Wrapper & Touch-Swipe Stage */
+        /* Barcode Carousel Wrapper & Controls */
         .barcode-carousel-wrapper {
             display: none;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
             padding: 8px;
-            background: var(--md-sys-color-surface-elevated);
-            border: 1px solid var(--md-sys-color-outline);
+            background: var(--md-sys-color-bg);
+            border: 1px solid var(--md-sys-color-surface-variant);
             border-radius: 10px;
-            touch-action: pan-y;
-            user-select: none;
         }
         .barcode-carousel-wrapper.active {
             display: flex;
@@ -1088,10 +977,6 @@
             justify-content: center;
             min-width: 0;
             overflow: hidden;
-            cursor: grab;
-        }
-        .carousel-stage:active {
-            cursor: grabbing;
         }
         #toolkitOutput {
             display: flex;
@@ -1122,7 +1007,6 @@
             font-weight: 700;
             font-family: 'JetBrains Mono', monospace;
             color: var(--md-sys-color-text-secondary);
-            font-variant-numeric: tabular-nums;
         }
 
         .table-container, .inventory-table-container { 
@@ -1130,7 +1014,7 @@
             max-height: 480px; 
             overflow-y: auto; 
             border-radius: 10px;
-            border: 1px solid var(--md-sys-color-outline);
+            border: 1px solid var(--md-sys-color-surface-variant);
         }
         
         table { width: 100%; border-collapse: collapse; }
@@ -1138,7 +1022,7 @@
         th { 
             position: sticky; 
             top: 0; 
-            background: var(--md-sys-color-surface-elevated); 
+            background: var(--md-sys-color-bg); 
             text-align: left; 
             padding: 8px 10px; 
             font-size: 0.65rem; 
@@ -1146,7 +1030,7 @@
             color: var(--md-sys-color-text-secondary); 
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            border-bottom: 1px solid var(--md-sys-color-outline); 
+            border-bottom: 1px solid var(--md-sys-color-surface-variant); 
             z-index: 10; 
             white-space: nowrap; 
         }
@@ -1160,29 +1044,6 @@
         
         tr:hover td { background-color: rgba(128, 128, 128, 0.06); }
 
-        /* In-Order Catalog Row Accent & Badge */
-        tr.catalog-in-order td:first-child {
-            box-shadow: inset 3px 0 0 var(--md-sys-color-accent);
-        }
-        tr.catalog-in-order td {
-            background-color: rgba(2, 132, 199, 0.04);
-        }
-        .in-order-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.62rem;
-            font-weight: 700;
-            padding: 1px 6px;
-            border-radius: 999px;
-            background: var(--md-sys-color-primary-container);
-            color: var(--md-sys-color-on-primary-container);
-            border: 1px solid var(--md-sys-color-accent-container);
-            margin-top: 3px;
-            font-variant-numeric: tabular-nums;
-        }
-
         td.wrap-cell { 
             white-space: normal; 
             word-break: break-word; 
@@ -1195,11 +1056,6 @@
             color: var(--md-sys-color-text-secondary); 
             font-family: 'JetBrains Mono', monospace; 
             margin-top: 2px; 
-            font-variant-numeric: tabular-nums;
-        }
-        .stock-zero-tag {
-            color: var(--md-sys-color-error);
-            font-weight: 700;
         }
 
         .col-id, .col-actions { display: none; }
@@ -1224,11 +1080,11 @@
             align-items: center;
             border: 1px solid var(--md-sys-color-outline);
             border-radius: 6px;
-            background: var(--md-sys-color-surface-elevated);
+            background: var(--md-sys-color-surface);
             overflow: hidden;
         }
         .stepper-btn {
-            background: var(--md-sys-color-surface);
+            background: var(--md-sys-color-bg);
             border: none;
             width: 26px;
             height: 28px;
@@ -1243,14 +1099,12 @@
         }
         .stepper-btn:hover { background: var(--md-sys-color-surface-variant); }
         .stepper-input {
-            width: 40px !important;
+            width: 38px !important;
             height: 28px !important;
             border: none !important;
-            background: transparent !important;
             text-align: center;
             font-weight: 700;
             font-family: 'JetBrains Mono', monospace;
-            font-variant-numeric: tabular-nums;
             padding: 0 !important;
             font-size: 0.78rem;
         }
@@ -1261,7 +1115,7 @@
             overflow-y: auto;
             overflow-x: hidden;
             border-radius: 10px;
-            border: 1px solid var(--md-sys-color-outline);
+            border: 1px solid var(--md-sys-color-surface-variant);
             background: var(--md-sys-color-surface);
         }
         .order-list-header {
@@ -1271,14 +1125,14 @@
             display: grid;
             grid-template-columns: 34px 1fr 114px;
             align-items: center;
-            background: var(--md-sys-color-surface-elevated);
+            background: var(--md-sys-color-bg);
             padding: 7px 10px;
             font-size: 0.65rem;
             font-weight: 700;
             color: var(--md-sys-color-text-secondary);
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            border-bottom: 1px solid var(--md-sys-color-outline);
+            border-bottom: 1px solid var(--md-sys-color-surface-variant);
         }
         .swipe-hint-inline {
             font-size: 0.62rem;
@@ -1347,10 +1201,9 @@
             color: var(--md-sys-color-text-secondary);
             font-weight: 700;
             font-size: 0.72rem;
-            font-variant-numeric: tabular-nums;
         }
 
-        /* Stacked Order List Cells with Unit Price Context & Quick-Add Chips */
+        /* Stacked Order List Cells with Unit Price Context */
         .order-code-desc-cell {
             display: flex;
             flex-direction: column;
@@ -1375,11 +1228,9 @@
             font-size: 0.67rem;
             font-weight: 600;
             color: var(--md-sys-color-text-secondary);
-            background: var(--md-sys-color-surface-elevated);
-            border: 1px solid var(--md-sys-color-outline);
+            background: var(--md-sys-color-bg);
             padding: 1px 5px;
             border-radius: 4px;
-            font-variant-numeric: tabular-nums;
         }
         .order-item-desc {
             font-size: 0.73rem;
@@ -1387,31 +1238,6 @@
             line-height: 1.3;
             white-space: normal;
             word-break: break-word;
-        }
-        .quick-qty-chips-row {
-            display: none;
-            align-items: center;
-            gap: 4px;
-            margin-top: 4px;
-            flex-wrap: wrap;
-        }
-        .swipe-order-row.expanded .quick-qty-chips-row {
-            display: flex;
-        }
-        .mini-qty-chip {
-            border: 1px solid var(--md-sys-color-outline);
-            background: var(--md-sys-color-surface-elevated);
-            color: var(--md-sys-color-primary);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.65rem;
-            font-weight: 700;
-            padding: 2px 7px;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        .mini-qty-chip:hover {
-            background: var(--md-sys-color-primary-container);
-            border-color: var(--md-sys-color-accent);
         }
 
         .order-qty-total-cell {
@@ -1426,49 +1252,6 @@
             color: var(--price-highlight-text);
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.76rem;
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* Empty State Styling */
-        .empty-state-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 28px 16px;
-            gap: 10px;
-            color: var(--md-sys-color-text-secondary);
-        }
-        .empty-state-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            background: var(--md-sys-color-surface-elevated);
-            border: 1px solid var(--md-sys-color-outline);
-            color: var(--md-sys-color-accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .empty-state-title {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--md-sys-color-primary);
-            margin: 0;
-        }
-        .empty-state-sub {
-            font-size: 0.73rem;
-            max-width: 280px;
-            line-height: 1.4;
-            margin: 0;
-        }
-        .empty-state-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-top: 2px;
         }
 
         /* Order Summary Strip */
@@ -1478,14 +1261,13 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 8px;
-            background: var(--md-sys-color-surface-elevated);
-            border: 1px solid var(--md-sys-color-outline);
+            background: var(--md-sys-color-bg);
+            border: 1px solid var(--md-sys-color-surface-variant);
             border-radius: 8px;
             padding: 6px 10px;
             font-size: 0.72rem;
             color: var(--md-sys-color-text-secondary);
             font-family: 'JetBrains Mono', monospace;
-            font-variant-numeric: tabular-nums;
         }
         .order-summary-strip strong {
             color: var(--md-sys-color-primary);
@@ -1508,8 +1290,7 @@
         
         .btn-save { background: var(--md-sys-color-primary); color: var(--md-sys-color-primary-contrast); width: 100%; height: 38px; }
         .btn-cancel { background: var(--md-sys-color-error-container); color: var(--md-sys-color-error); width: 100%; height: 38px; }
-        .btn-plus { background: var(--md-sys-color-accent); color: var(--md-sys-color-primary-contrast); width: 28px; height: 28px; min-height: 28px; padding: 0; border-radius: 6px; flex-shrink: 0; }
-        .btn-plus.has-qty { background: var(--md-sys-color-primary); }
+        .btn-plus { background: var(--md-sys-color-accent); color: var(--md-sys-color-primary-contrast); width: 28px; height: 28px; min-height: 28px; padding: 0; border-radius: 6px; }
         .btn-edit { background: var(--md-sys-color-accent-container); color: var(--md-sys-color-on-primary-container); width: 28px; height: 28px; min-height: 28px; padding: 0; border-radius: 6px; }
         .btn-delete { background: var(--md-sys-color-error-container); color: var(--md-sys-color-error); width: 28px; height: 28px; min-height: 28px; padding: 0; border-radius: 6px; }
         .btn-excel { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); font-weight: 700; }
@@ -1521,84 +1302,25 @@
         .text-right { text-align: right; }
         .text-center { text-align: center; }
 
-        /* Sticky Bottom Order Pill Bar on Mobile (< 1024px) */
-        .mobile-sticky-order-bar {
-            position: fixed;
-            bottom: 10px;
-            left: 10px;
-            right: 10px;
-            z-index: 2300;
-            background: var(--md-sys-color-surface-trans);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--md-sys-color-outline);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-            border-radius: 14px;
-            padding: 8px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-        .mobile-order-bar-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 1px;
-            min-width: 0;
-        }
-        .mobile-order-bar-counts {
-            font-size: 0.68rem;
-            font-weight: 600;
-            color: var(--md-sys-color-text-secondary);
-            font-family: 'JetBrains Mono', monospace;
-            font-variant-numeric: tabular-nums;
-        }
-        .mobile-order-bar-total {
-            font-size: 0.86rem;
-            font-weight: 700;
-            color: var(--md-sys-color-primary);
-            font-family: 'JetBrains Mono', monospace;
-            font-variant-numeric: tabular-nums;
-        }
-        .btn-mobile-view-order {
-            background: var(--md-sys-color-primary);
-            color: var(--md-sys-color-primary-contrast);
-            border: none;
-            border-radius: 10px;
-            height: 36px;
-            padding: 0 14px;
-            font-size: 0.76rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .btn-mobile-view-order:active {
-            transform: scale(0.97);
-        }
-
         /* Floating Scroll Arrow Button (Unobstructed Placement) */
         .floating-scroll-btn {
             position: fixed;
             bottom: 72px;
             right: 16px;
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
-            background: var(--md-sys-color-surface);
-            color: var(--md-sys-color-primary);
-            border: 1px solid var(--md-sys-color-outline);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+            background: var(--md-sys-color-primary);
+            color: var(--md-sys-color-primary-contrast);
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.28);
             cursor: pointer;
-            z-index: 2350;
+            z-index: 2400;
             display: none;
             align-items: center;
             justify-content: center;
-            transition: transform 0.2s, opacity 0.2s;
-            opacity: 0.94;
+            transition: transform 0.2s, background-color 0.2s, opacity 0.2s;
+            opacity: 0.92;
         }
         .floating-scroll-btn:hover {
             transform: scale(1.08);
@@ -1608,21 +1330,13 @@
         /* Toast Notifications with Undo Button */
         #toastContainer {
             position: fixed;
-            bottom: 72px;
+            bottom: 12px;
             right: 12px;
             z-index: 3000;
             display: flex;
             flex-direction: column;
             gap: 6px;
             pointer-events: none;
-        }
-        @media (min-width: 1024px) {
-            #toastContainer {
-                bottom: 14px;
-            }
-            .floating-scroll-btn {
-                bottom: 20px;
-            }
         }
         .toast {
             pointer-events: auto;
@@ -1666,11 +1380,11 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Unified Custom Modal Dialogs (Bottom-Sheet on Mobile < 600px) */
+        /* Unified Custom Modal Dialogs (Confirm, Save Input, Download File Name) */
         .custom-dialog-backdrop {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(15, 23, 42, 0.58);
+            background: rgba(15, 23, 42, 0.55);
             backdrop-filter: blur(3px);
             z-index: 2500;
             display: none;
@@ -1680,49 +1394,25 @@
         }
         .custom-dialog {
             background: var(--md-sys-color-surface);
-            border-radius: 16px;
-            padding: 18px;
-            max-width: 360px;
+            border-radius: 14px;
+            padding: 16px;
+            max-width: 340px;
             width: 100%;
-            box-shadow: 0 12px 32px rgba(0,0,0,0.32);
-            border: 1px solid var(--md-sys-color-outline);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+            border: 1px solid var(--md-sys-color-surface-variant);
         }
-        @media (max-width: 599px) {
-            .custom-dialog-backdrop {
-                align-items: flex-end;
-                padding: 0;
-            }
-            .custom-dialog {
-                max-width: 100%;
-                border-radius: 20px 20px 0 0;
-                padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)) 16px;
-                border-bottom: none;
-                animation: sheetSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-            }
-            .custom-dialog-actions {
-                display: grid !important;
-                grid-template-columns: 1fr 1fr;
-            }
-            .custom-dialog-actions .btn {
-                height: 42px;
-            }
-        }
-        @keyframes sheetSlideUp {
-            from { transform: translateY(100%); }
-            to { transform: translateY(0); }
-        }
-        .custom-dialog h4 { margin: 0 0 6px 0; color: var(--md-sys-color-primary); font-size: 0.94rem; }
+        .custom-dialog h4 { margin: 0 0 6px 0; color: var(--md-sys-color-primary); font-size: 0.92rem; }
         .custom-dialog p { margin: 0 0 12px 0; font-size: 0.78rem; color: var(--md-sys-color-text-secondary); line-height: 1.35; }
         .custom-dialog-input {
             width: 100%;
-            height: 40px;
+            height: 38px;
             margin-bottom: 12px;
             padding: 8px 10px;
             border: 1px solid var(--md-sys-color-outline);
             border-radius: 8px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--md-sys-color-primary);
-            background: var(--md-sys-color-surface-elevated);
+            background: var(--md-sys-color-bg);
         }
         .custom-dialog-actions { display: flex; gap: 8px; justify-content: flex-end; }
 
@@ -1769,7 +1459,7 @@
                         <!-- Row 1: Lot & Theme -->
                         <div class="actions-select-unit">
                             <label>Lot:</label>
-                            <select id="lotSizeSelector" onchange="syncLotChips(this.value)">
+                            <select id="lotSizeSelector">
                                 <option value="1">1 pc</option>
                                 <option value="6">6 pcs</option>
                                 <option value="12" selected>12 pcs</option>
@@ -1803,11 +1493,10 @@
 
                         <div class="actions-select-unit">
                             <label>Status:</label>
-                            <select id="statusFilter" onchange="setCatalogStatusFilter(this.value)">
+                            <select id="statusFilter" onchange="renderTable()">
                                 <option value="All">All Status</option>
                                 <option value="Active">Active & Regular</option>
                                 <option value="Regular">Regular Only</option>
-                                <option value="OutOfStock">Out of Stock</option>
                                 <option value="Blocked">Blocked</option>
                             </select>
                         </div>
@@ -1852,17 +1541,7 @@
             <div class="card">
                 <h3>
                     <span>Product Catalog</span>
-                    <div class="catalog-header-right">
-                        <!-- Persistent Lot-Size Selector Chip -->
-                        <div class="lot-chip-group" role="group" aria-label="Lot Size">
-                            <span class="lot-chip-label">Lot</span>
-                            <button type="button" class="lot-chip-btn" data-lot="1" onclick="setQuickLotSize(1)">1</button>
-                            <button type="button" class="lot-chip-btn" data-lot="6" onclick="setQuickLotSize(6)">6</button>
-                            <button type="button" class="lot-chip-btn active" data-lot="12" onclick="setQuickLotSize(12)">12</button>
-                            <button type="button" class="lot-chip-btn" data-lot="24" onclick="setQuickLotSize(24)">24</button>
-                        </div>
-                        <span class="catalog-count-pill" id="catalogCountPill">0 items</span>
-                    </div>
+                    <span class="catalog-count-pill" id="catalogCountPill">0 items</span>
                 </h3>
 
                 <div class="filter-search-wrapper" id="searchFieldWrapper">
@@ -1880,15 +1559,6 @@
                             </svg>
                         </button>
                     </div>
-                </div>
-
-                <!-- Quick-Filter Status Chips Above Table -->
-                <div class="quick-status-chips" id="quickStatusChips" role="tablist" aria-label="Catalog Status Filters">
-                    <button type="button" class="status-filter-chip" data-status="All" onclick="setCatalogStatusFilter('All')">All</button>
-                    <button type="button" class="status-filter-chip active" data-status="Active" onclick="setCatalogStatusFilter('Active')">Active</button>
-                    <button type="button" class="status-filter-chip" data-status="Regular" onclick="setCatalogStatusFilter('Regular')">Regular</button>
-                    <button type="button" class="status-filter-chip" data-status="OutOfStock" onclick="setCatalogStatusFilter('OutOfStock')">Out of Stock</button>
-                    <button type="button" class="status-filter-chip" data-status="Blocked" onclick="setCatalogStatusFilter('Blocked')">Blocked</button>
                 </div>
 
                 <!-- Regular Filter Quick Action Bar -->
@@ -1972,7 +1642,7 @@
                         <div class="order-list-container" id="transactionTable">
                             <div class="order-list-header">
                                 <div class="text-center">#</div>
-                                <div>Code / Description <span class="swipe-hint-inline">· Tap for +lot · Slide to delete</span></div>
+                                <div>Code / Description <span class="swipe-hint-inline">· Slide to delete</span></div>
                                 <div class="text-center">Qty / Total</div>
                             </div>
                             <div id="transactionListBody"></div>
@@ -2003,11 +1673,11 @@
                     <div class="form-grid">
                         <div class="form-unit"><div class="form-group"><label>Item ID</label><input type="text" id="itemID"></div></div>
                         <div class="form-unit"><div class="form-group"><label>Code *</label><input type="text" id="itemCode"></div></div>
-                        <div class="form-unit"><div class="form-group"><label>Barcode *</label><input type="text" id="barcode" inputmode="numeric"></div></div>
-                        <div class="form-unit"><div class="form-group"><label>Stock</label><input type="number" id="stock" inputmode="numeric" placeholder="0"></div></div>
+                        <div class="form-unit"><div class="form-group"><label>Barcode *</label><input type="text" id="barcode"></div></div>
+                        <div class="form-unit"><div class="form-group"><label>Stock</label><input type="number" id="stock" placeholder="0"></div></div>
                         <div class="form-unit"><div class="form-group"><label>Description</label><input type="text" id="description"></div></div>
-                        <div class="form-unit"><div class="form-group"><label>Cost Price</label><input type="number" id="price" inputmode="decimal" step="0.01"></div></div>
-                        <div class="form-unit"><div class="form-group"><label>RSP</label><input type="number" id="rsp" inputmode="decimal" step="0.01"></div></div>
+                        <div class="form-unit"><div class="form-group"><label>Cost Price</label><input type="number" id="price" step="0.01"></div></div>
+                        <div class="form-unit"><div class="form-group"><label>RSP</label><input type="number" id="rsp" step="0.01"></div></div>
                         <div class="form-unit">
                             <div class="form-group">
                                 <label>Status</label>
@@ -2055,7 +1725,7 @@
                                 <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
                             </button>
 
-                            <div class="carousel-stage" id="barcodeCarouselStage">
+                            <div class="carousel-stage">
                                 <div id="toolkitOutput"></div>
                                 <div id="barcodeCarouselCounter" class="carousel-counter">0 / 0</div>
                             </div>
@@ -2070,18 +1740,6 @@
             </div>
         </div>
     </div>
-</div>
-
-<!-- Sticky Bottom Order Bar on Mobile (< 1024px) -->
-<div class="mobile-sticky-order-bar" id="mobileStickyOrderBar">
-    <div class="mobile-order-bar-meta">
-        <span class="mobile-order-bar-counts" id="mobileBarCounts">0 Items · 0 Pcs</span>
-        <span class="mobile-order-bar-total" id="mobileBarTotal">0.00</span>
-    </div>
-    <button type="button" class="btn-mobile-view-order" onclick="scrollToOrders()">
-        View Order
-        <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </button>
 </div>
 
 <!-- Floating Scroll Arrow Button -->
@@ -2130,7 +1788,7 @@
 </div>
 
 <div id="scannerModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(4px); z-index: 2000; flex-direction: column; align-items: center; justify-content: center;">
-    <div style="width: 88%; max-width: 360px; background: var(--md-sys-color-surface); border-radius: 14px; padding: 14px; box-sizing: border-box; border: 1px solid var(--md-sys-color-outline);">
+    <div style="width: 88%; max-width: 360px; background: var(--md-sys-color-surface); border-radius: 14px; padding: 14px; box-sizing: border-box;">
         <h4 style="margin: 0 0 10px 0; color: var(--md-sys-color-primary); font-size: 0.85rem; text-transform: uppercase;">Scan Barcode</h4>
         <div id="interactive-reader" style="width: 100%; border-radius: 8px; overflow: hidden; background: #000;"></div>
         <button class="btn" style="width: 100%; margin-top: 10px; background: var(--md-sys-color-error-container); color: var(--md-sys-color-error);" onclick="closeBarcodeScanner()">Cancel</button>
@@ -2141,8 +1799,6 @@
     let inventory = JSON.parse(localStorage.getItem('flamingo_db_v3')) || [];
     let transactions = JSON.parse(localStorage.getItem('flamingo_trans_v3')) || [];
     let savedOrdersMap = JSON.parse(localStorage.getItem('flamingo_saved_orders_map')) || {};
-    let inventoryByCode = new Map();
-    let orderQtyByCode = new Map();
     let editingUniqueRef = null;
     let searchDebounceTimer = null;
     let pendingConfirmCallback = null;
@@ -2166,10 +1822,7 @@
         camera: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
         stop: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
         moon: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
-        sun: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
-        box: '<svg class="ui-icon-lg" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>',
-        clipboard: '<svg class="ui-icon-lg" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>',
-        upload: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>'
+        sun: '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
     };
 
     const elements = {
@@ -2202,9 +1855,7 @@
         regularQuickActionPanel: document.getElementById('regularQuickActionPanel'),
         networkStatusPill: document.getElementById('networkStatusPill'),
         btnInstallPwa: document.getElementById('btnInstallPwa'),
-        btnQuickDarkToggle: document.getElementById('btnQuickDarkToggle'),
-        mobileBarCounts: document.getElementById('mobileBarCounts'),
-        mobileBarTotal: document.getElementById('mobileBarTotal')
+        btnQuickDarkToggle: document.getElementById('btnQuickDarkToggle')
     };
 
     const calcEl = {
@@ -2221,14 +1872,6 @@
     let toolkitLiveScanner = null;
     let lastScannedCode = "";
     let throttleTimeout = null;
-
-    function rebuildIndexes() {
-        inventoryByCode = new Map(inventory.map(i => [i.code, i]));
-        orderQtyByCode = new Map();
-        transactions.forEach(t => {
-            orderQtyByCode.set(t.code, (orderQtyByCode.get(t.code) || 0) + (Number(t.qty) || 0));
-        });
-    }
 
     function playScanBeep() {
         try {
@@ -2295,9 +1938,9 @@
 
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
             const swCode = [
-                "const CACHE_NAME = 'order-form-offline-v3';",
+                "const CACHE_NAME = 'order-form-offline-v2';",
                 "const CDN_ASSETS = [",
-                "    'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js',",
+                "    'https://unpkg.com/html5-qrcode',",
                 "    'https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js',",
                 "    'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'",
                 "];",
@@ -2370,36 +2013,10 @@
         }
     }
 
-    function setQuickLotSize(val) {
-        if (elements.lotSizeSelector) {
-            elements.lotSizeSelector.value = String(val);
-        }
-        syncLotChips(val);
-    }
-
-    function syncLotChips(val) {
-        const strVal = String(val);
-        document.querySelectorAll('.lot-chip-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.lot === strVal);
-        });
-    }
-
-    function setCatalogStatusFilter(statusVal) {
-        if (elements.statusFilter) {
-            elements.statusFilter.value = statusVal;
-        }
-        document.querySelectorAll('.status-filter-chip').forEach(chip => {
-            chip.classList.toggle('active', chip.dataset.status === statusVal);
-        });
-        renderTable();
-    }
-
-    function initApp() {
+    window.onload = () => { 
         initOfflinePWA();
-        rebuildIndexes();
 
-        setCatalogStatusFilter("Active");
-        syncLotChips(elements.lotSizeSelector ? elements.lotSizeSelector.value : 12);
+        if (elements.statusFilter) elements.statusFilter.value = "Active";
 
         const savedTheme = localStorage.getItem('flamingo_app_theme') || 'default';
         setTheme(savedTheme);
@@ -2411,7 +2028,6 @@
         renderTransactions(); 
         updateSavedOrdersDropdown();
         updateFloatingScrollButton();
-        initBarcodeCarouselSwipe();
 
         // Delegated Click Handlers for Catalog Table
         elements.inventoryTbody.addEventListener('click', (e) => {
@@ -2433,24 +2049,6 @@
                 if (!isNaN(ref)) delItem(ref);
             }
         });
-
-        // Delegated Click Handler for Saved Orders Dropdown
-        if (elements.savedOrdersListContainer) {
-            elements.savedOrdersListContainer.addEventListener('click', (e) => {
-                const delBtn = e.target.closest('.saved-order-delete-btn');
-                if (delBtn) {
-                    e.stopPropagation();
-                    const orderName = delBtn.getAttribute('data-order');
-                    if (orderName) deleteSavedOrder(orderName);
-                    return;
-                }
-                const row = e.target.closest('.saved-order-row');
-                if (row) {
-                    const orderName = row.getAttribute('data-order');
-                    if (orderName) loadSavedOrder(orderName);
-                }
-            });
-        }
         
         document.addEventListener("click", (e) => {
             const menu = document.getElementById("columnVisibilityMenu");
@@ -2473,33 +2071,9 @@
 
         window.addEventListener("scroll", () => {
             updateFloatingScrollButton();
-        }, { passive: true });
+        });
 
         document.addEventListener("keydown", (e) => {
-            if ((e.key === "/" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) &&
-                !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
-                e.preventDefault();
-                if (elements.tableFilter) {
-                    elements.tableFilter.focus();
-                    elements.tableFilter.select();
-                }
-                return;
-            }
-
-            if (e.altKey && ["1", "2", "3"].includes(e.key)) {
-                e.preventDefault();
-                if (e.key === "1") switchWorkspaceTab("order");
-                if (e.key === "2") switchWorkspaceTab("entry");
-                if (e.key === "3") switchWorkspaceTab("toolkit");
-                return;
-            }
-
-            if (calcEl.toolkitPanel && calcEl.toolkitPanel.classList.contains("active") &&
-                !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
-                if (e.key === "ArrowLeft") navigateBarcodeCarousel(-1);
-                if (e.key === "ArrowRight") navigateBarcodeCarousel(1);
-            }
-
             if (e.key === "Escape") {
                 const saveBackdrop = document.getElementById('saveOrderDialogBackdrop');
                 const downloadBackdrop = document.getElementById('downloadExcelDialogBackdrop');
@@ -2529,13 +2103,7 @@
                 }
             }
         });
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initApp);
-    } else {
-        initApp();
-    }
+    };
 
     function showToast(message, type = 'info', undoCallback = null) {
         const container = document.getElementById('toastContainer');
@@ -2591,7 +2159,7 @@
         clearTimeout(searchDebounceTimer);
         searchDebounceTimer = setTimeout(() => {
             renderTable();
-        }, 140);
+        }, 150);
     }
 
     function handleSearchKeydown(e) {
@@ -2682,7 +2250,6 @@
     }
 
     function sync() {
-        rebuildIndexes();
         localStorage.setItem('flamingo_db_v3', JSON.stringify(inventory));
         localStorage.setItem('flamingo_trans_v3', JSON.stringify(transactions));
         renderTable();
@@ -2797,7 +2364,7 @@
             status: elements.status.value
         };
 
-        inventory = inventory.filter(i => i.barcode !== item.barcode && i.code !== item.code && i.uniqueRef !== item.uniqueRef);
+        inventory = inventory.filter(i => i.barcode !== item.barcode && i.uniqueRef !== item.uniqueRef);
         inventory.push(item);
         sync();
         clearEntryForm();
@@ -2838,8 +2405,6 @@
                 if (i.status !== "Active" && i.status !== "Regular") return false;
             } else if (stat === "Regular") {
                 if (i.status !== "Regular") return false;
-            } else if (stat === "OutOfStock") {
-                if ((parseFloat(i.stock) || 0) > 0) return false;
             } else if (stat === "Blocked") {
                 if (i.status !== "Blocked") return false;
             }
@@ -2856,51 +2421,19 @@
             elements.catalogCountPill.innerText = `${filtered.length} / ${inventory.length}`;
         }
 
-        if (inventory.length === 0) {
-            elements.inventoryTbody.innerHTML = `
-                <tr>
-                    <td colspan="4" style="padding: 0;">
-                        <div class="empty-state-box">
-                            <div class="empty-state-icon">${SVG_ICONS.box}</div>
-                            <p class="empty-state-title">Your Product Catalog is Empty</p>
-                            <p class="empty-state-sub">Import an Excel/CSV price list or add your first SKU manually to start building orders.</p>
-                            <div class="empty-state-actions">
-                                <button type="button" class="btn btn-excel" onclick="document.getElementById('catalogExcelInput').click()">
-                                    ${SVG_ICONS.upload} Import Catalog Excel
-                                </button>
-                                <button type="button" class="btn btn-order-secondary" onclick="switchWorkspaceTab('entry')">
-                                    ${SVG_ICONS.plus} Add First Product
-                                </button>
-                            </div>
-                        </div>
-                    </td>
-                </tr>`;
-            return;
-        }
-
         if (filtered.length === 0) {
             elements.inventoryTbody.innerHTML = `
                 <tr>
-                    <td colspan="4" style="padding: 0;">
-                        <div class="empty-state-box">
-                            <p class="empty-state-title">No Matching Products</p>
-                            <p class="empty-state-sub">No items match your active search query or status filter.</p>
-                            <div class="empty-state-actions">
-                                <button type="button" class="btn btn-order-secondary" onclick="clearSearchField(); setCatalogStatusFilter('All');">
-                                    Reset Filters
-                                </button>
-                            </div>
-                        </div>
+                    <td colspan="4" style="text-align:center; padding: 24px 12px; color: var(--md-sys-color-text-secondary); font-size: 0.78rem;">
+                        No products match your search or filter. Use <strong>Actions → Import Excel</strong> or the <strong>Product</strong> tab to add items.
                     </td>
                 </tr>`;
             return;
         }
 
-        const RENDER_LIMIT = 200;
-        const visibleSlice = filtered.slice(0, RENDER_LIMIT);
         let htmlBuffer = '';
 
-        visibleSlice.forEach(i => {
+        filtered.forEach(i => {
             let dotClass = 'status-dot green';
             if (i.status === 'Blocked') dotClass = 'status-dot red';
             else if (i.status === 'Regular') dotClass = 'status-dot orange';
@@ -2910,18 +2443,7 @@
 
             const priceNum = Number(i.price).toFixed(2);
             const rspNum = Number(i.rsp).toFixed(2);
-            const numericStock = parseFloat(i.stock) || 0;
             const stockVal = escapeHTML(i.stock || "0");
-            const stockMarkup = numericStock <= 0
-                ? `<span class="stock-zero-tag">0 stock</span>`
-                : `(${stockVal})`;
-
-            const inOrderQty = orderQtyByCode.get(i.code) || 0;
-            const rowInOrderClass = inOrderQty > 0 ? 'catalog-in-order' : '';
-            const inOrderBadgeMarkup = inOrderQty > 0
-                ? `<span class="in-order-pill">${inOrderQty} in order</span>`
-                : '';
-
             const safeId = escapeHTML(i.id);
             const safeCode = escapeHTML(i.code);
             const safeBarcode = escapeHTML(i.barcode);
@@ -2929,22 +2451,21 @@
             const safeStatus = escapeHTML(i.status || "Active");
 
             htmlBuffer += `
-                <tr class="${rowInOrderClass}">
+                <tr>
                     <td class="col-id" style="display: ${idStyle}; font-family:'JetBrains Mono', monospace;">${safeId}</td>
                     <td>
                         <div style="font-weight:700; font-family:'JetBrains Mono', monospace; font-size:0.75rem;">${safeCode}</div>
                         <span class="sub-meta-text">${safeBarcode}</span>
-                        ${inOrderBadgeMarkup}
                     </td>
                     <td class="wrap-cell">
                         <div class="desc-flex-cell">
                             <div>
                                 <span class="${dotClass}" title="${safeStatus}"></span>${safeDesc}
                                 <span class="sub-meta-text">
-                                    <span style="color:var(--price-highlight-text); font-weight:700;">${priceNum}</span> | ${rspNum} ${stockMarkup}
+                                    <span style="color:var(--price-highlight-text); font-weight:700;">${priceNum}</span> | ${rspNum} (${stockVal})
                                 </span>
                             </div>
-                            <button class="btn btn-plus ${inOrderQty > 0 ? 'has-qty' : ''}" title="Add to Order" data-code="${safeCode}">${SVG_ICONS.plus}</button>
+                            <button class="btn btn-plus" title="Add to Order" data-code="${safeCode}">${SVG_ICONS.plus}</button>
                         </div>
                     </td>
                     <td class="col-actions" style="display: ${actionsStyle};">
@@ -2955,21 +2476,12 @@
                     </td>
                 </tr>`;
         });
-
-        if (filtered.length > RENDER_LIMIT) {
-            htmlBuffer += `
-                <tr>
-                    <td colspan="4" style="text-align:center; padding: 10px; font-size: 0.72rem; color: var(--md-sys-color-text-secondary);">
-                        Showing first ${RENDER_LIMIT} of ${filtered.length} matching items — type in search to narrow results.
-                    </td>
-                </tr>`;
-        }
         
         elements.inventoryTbody.innerHTML = htmlBuffer;
     }
 
     function addTrans(code) {
-        const item = inventoryByCode.get(code) || inventory.find(i => i.code === code);
+        const item = inventory.find(i => i.code === code);
         if (!item) return;
 
         const lotIncrement = parseInt(elements.lotSizeSelector.value) || 12;
@@ -3040,17 +2552,15 @@
         const t = transactions.find(item => item.ref === ref);
         if (t) { 
             t.qty = Math.max(1, parseInt(val) || 1); 
-            rebuildIndexes();
             localStorage.setItem('flamingo_trans_v3', JSON.stringify(transactions)); 
             calculateGrandTotal();
-            renderTable();
             
             const rowTotalSpan = document.getElementById(`row-total-${ref}`);
             const inputField = document.getElementById(`qty-input-${ref}`);
             if(inputField) inputField.value = t.qty;
 
             if(rowTotalSpan) {
-                const currentItem = inventoryByCode.get(t.code);
+                const currentItem = inventory.find(i => i.code === t.code);
                 const unitPrice = currentItem ? Number(currentItem.price) : (Number(t.price) || 0);
                 rowTotalSpan.innerText = (unitPrice * Number(t.qty)).toFixed(2);
             }
@@ -3058,10 +2568,8 @@
     }
 
     function syncTransactions() {
-        rebuildIndexes();
         localStorage.setItem('flamingo_trans_v3', JSON.stringify(transactions));
         renderTransactions();
-        renderTable();
     }
 
     function renderTransactions() {
@@ -3071,22 +2579,15 @@
 
         if (!transactions.length) {
             elements.transactionListBody.innerHTML = `
-                <div class="empty-state-box">
-                    <div class="empty-state-icon">${SVG_ICONS.clipboard}</div>
-                    <p class="empty-state-title">Active Order is Empty</p>
-                    <p class="empty-state-sub">Tap <strong>+</strong> on any product in the catalog or import an existing Excel order list.</p>
-                    <div class="empty-state-actions">
-                        <button type="button" class="btn btn-order-tonal" onclick="document.getElementById('orderExcelInput').click()">
-                            ${SVG_ICONS.upload} Import Order Excel
-                        </button>
-                    </div>
+                <div style="padding: 20px 12px; text-align: center; font-size: 0.75rem; color: var(--md-sys-color-text-secondary);">
+                    No items in order yet. Tap + on a product in the catalog or use Import Excel.
                 </div>`;
             calculateGrandTotal();
             return;
         }
 
         elements.transactionListBody.innerHTML = transactions.map((t, index) => {
-            const currentItem = inventoryByCode.get(t.code);
+            const currentItem = inventory.find(i => i.code === t.code);
             const unitPrice = currentItem ? Number(currentItem.price) : (Number(t.price) || 0);
             const lineTotal = unitPrice * Number(t.qty);
             const safeCode = escapeHTML(t.code);
@@ -3106,17 +2607,11 @@
                                 <span class="order-unit-price-tag">@ ${unitPrice.toFixed(2)}</span>
                             </div>
                             <span class="order-item-desc">${safeDesc}</span>
-                            <div class="quick-qty-chips-row">
-                                <button type="button" class="mini-qty-chip" onclick="event.stopPropagation(); changeQtyStep(${t.ref}, 1)">+1</button>
-                                <button type="button" class="mini-qty-chip" onclick="event.stopPropagation(); changeQtyStep(${t.ref}, 6)">+6</button>
-                                <button type="button" class="mini-qty-chip" onclick="event.stopPropagation(); changeQtyStep(${t.ref}, 12)">+12</button>
-                                <button type="button" class="mini-qty-chip" onclick="event.stopPropagation(); changeQtyStep(${t.ref}, 24)">+24</button>
-                            </div>
                         </div>
                         <div class="order-qty-total-cell">
                             <div class="stepper-container">
                                 <button class="stepper-btn" onclick="changeQtyStep(${t.ref}, -1)">−</button>
-                                <input type="number" id="qty-input-${t.ref}" class="stepper-input" inputmode="numeric" value="${t.qty}" min="1" onchange="updateQty(${t.ref}, this.value)">
+                                <input type="number" id="qty-input-${t.ref}" class="stepper-input" value="${t.qty}" min="1" onchange="updateQty(${t.ref}, this.value)">
                                 <button class="stepper-btn" onclick="changeQtyStep(${t.ref}, 1)">+</button>
                             </div>
                             <span class="order-item-total" id="row-total-${t.ref}">${lineTotal.toFixed(2)}</span>
@@ -3142,7 +2637,7 @@
             let vibrated = false;
 
             const onStart = (clientX, clientY, target) => {
-                if (target.closest('.stepper-container') || target.closest('.mini-qty-chip')) return;
+                if (target.closest('.stepper-container')) return;
                 startX = clientX;
                 startY = clientY;
                 currentX = 0;
@@ -3184,15 +2679,12 @@
                 }
             };
 
-            const onEnd = (target) => {
+            const onEnd = () => {
                 if (!isDragging) return;
                 isDragging = false;
 
                 if (!isHorizontalSwipe) {
                     row.classList.remove('threshold-reached');
-                    if (Math.abs(currentX) < 5 && target && !target.closest('.stepper-container') && !target.closest('.mini-qty-chip')) {
-                        row.classList.toggle('expanded');
-                    }
                     return;
                 }
 
@@ -3223,16 +2715,15 @@
                 }
             }, { passive: false });
 
-            content.addEventListener('touchend', (e) => onEnd(e.target));
-            content.addEventListener('touchcancel', () => onEnd(null));
+            content.addEventListener('touchend', onEnd);
+            content.addEventListener('touchcancel', onEnd);
 
             content.addEventListener('mousedown', (e) => {
                 if (e.button !== 0) return;
-                const downTarget = e.target;
-                onStart(e.clientX, e.clientY, downTarget);
+                onStart(e.clientX, e.clientY, e.target);
                 const handleMouseMove = (ev) => onMove(ev.clientX, ev.clientY, ev);
                 const handleMouseUp = () => {
-                    onEnd(downTarget);
+                    onEnd();
                     window.removeEventListener('mousemove', handleMouseMove);
                     window.removeEventListener('mouseup', handleMouseUp);
                 };
@@ -3246,7 +2737,7 @@
         let subtotalCents = 0;
         let totalPcs = 0;
         transactions.forEach(t => {
-            const currentItem = inventoryByCode.get(t.code);
+            const currentItem = inventory.find(i => i.code === t.code);
             const unitPrice = currentItem ? Number(currentItem.price) : (Number(t.price) || 0);
             const qty = Number(t.qty) || 0;
             totalPcs += qty;
@@ -3261,13 +2752,6 @@
         if (elements.summaryTotalPcs) elements.summaryTotalPcs.innerText = totalPcs;
         if (elements.summarySubtotal) elements.summarySubtotal.innerText = subtotal.toFixed(2);
         if (elements.summaryVat) elements.summaryVat.innerText = vatTotal.toFixed(2);
-
-        if (elements.mobileBarCounts) {
-            elements.mobileBarCounts.innerText = `${transactions.length} ${transactions.length === 1 ? 'Item' : 'Items'} · ${totalPcs} Pcs`;
-        }
-        if (elements.mobileBarTotal) {
-            elements.mobileBarTotal.innerText = netGrandTotal.toFixed(2);
-        }
     }
 
     function remTrans(ref) { 
@@ -3425,7 +2909,7 @@
 
         const labelCodes = [];
         transactions.forEach(t => {
-            const catalogItem = inventoryByCode.get(t.code);
+            const catalogItem = inventory.find(i => i.code === t.code);
             const targetBarcode = (catalogItem && catalogItem.barcode) ? catalogItem.barcode : t.code;
             if (targetBarcode) {
                 labelCodes.push(targetBarcode);
@@ -3499,10 +2983,11 @@
         let html = '';
         keys.forEach(k => {
             const safeKey = escapeHTML(k);
+            const jsKey = k.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
             html += `
-                <div class="saved-order-row" data-order="${safeKey}">
-                    <span class="saved-order-name" title="Click to load">${safeKey} (${savedOrdersMap[k].length})</span>
-                    <button type="button" class="saved-order-delete-btn" data-order="${safeKey}" title="Delete Saved Order">${SVG_ICONS.close}</button>
+                <div class="saved-order-row">
+                    <span class="saved-order-name" onclick="loadSavedOrder('${jsKey}')" title="Click to load">${safeKey} (${savedOrdersMap[k].length})</span>
+                    <button class="saved-order-delete-btn" title="Delete Saved Order" onclick="deleteSavedOrder(event, '${jsKey}')">${SVG_ICONS.close}</button>
                 </div>`;
         });
         elements.savedOrdersListContainer.innerHTML = html;
@@ -3518,7 +3003,8 @@
         if (panel) panel.classList.remove("show");
     }
 
-    function deleteSavedOrder(orderName) {
+    function deleteSavedOrder(event, orderName) {
+        event.stopPropagation();
         openConfirmDialog("Delete Saved Order", `Are you sure you want to delete the saved order "${orderName}"?`, () => {
             delete savedOrdersMap[orderName];
             localStorage.setItem('flamingo_saved_orders_map', JSON.stringify(savedOrdersMap));
@@ -3664,8 +3150,7 @@
 
                 if (newItems.length > 0) {
                     const barcodeSet = new Set(newItems.map(item => item.barcode));
-                    const codeSet = new Set(newItems.map(item => item.code));
-                    inventory = inventory.filter(i => !barcodeSet.has(i.barcode) && !codeSet.has(i.code)).concat(newItems);
+                    inventory = inventory.filter(i => !barcodeSet.has(i.barcode)).concat(newItems);
                     sync();
                     renderTransactions();
                     showToast(`Imported ${newItems.length} catalog items!`, "success");
@@ -3740,7 +3225,7 @@
 
                     if (!code || isNaN(qty) || qty <= 0) continue;
 
-                    const catalogItem = inventoryByCode.get(code) || inventory.find(item => item.code === code || item.barcode === code);
+                    const catalogItem = inventory.find(item => item.code === code || item.barcode === code);
                     const finalCode = catalogItem ? catalogItem.code : code;
                     const finalDesc = catalogItem ? catalogItem.desc : descFromSheet;
                     const finalPrice = catalogItem ? catalogItem.price : "0.00";
@@ -3887,30 +3372,6 @@
         if (wrapper) wrapper.classList.remove('active');
         currentBarcodeSlideIndex = 0;
         scanStatus.innerText = '';
-    }
-
-    function initBarcodeCarouselSwipe() {
-        const wrapper = document.getElementById('barcodeCarouselWrapper');
-        if (!wrapper) return;
-
-        let touchStartX = 0;
-        let touchStartY = 0;
-
-        wrapper.addEventListener('touchstart', (e) => {
-            if (e.touches.length === 1) {
-                touchStartX = e.touches[0].clientX;
-                touchStartY = e.touches[0].clientY;
-            }
-        }, { passive: true });
-
-        wrapper.addEventListener('touchend', (e) => {
-            if (e.changedTouches.length !== 1) return;
-            const dx = e.changedTouches[0].clientX - touchStartX;
-            const dy = e.changedTouches[0].clientY - touchStartY;
-            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-                navigateBarcodeCarousel(dx < 0 ? 1 : -1);
-            }
-        }, { passive: true });
     }
 
     function navigateBarcodeCarousel(step) {
